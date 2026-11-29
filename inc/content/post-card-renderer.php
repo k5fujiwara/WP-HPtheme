@@ -59,6 +59,9 @@ function mytheme_render_post_tile(int $post_id = 0, array $args = []): void {
         : 0;
 
     $classes = ['post-tile', $theme_class];
+    if ( ! has_post_thumbnail($post_id) ) {
+        $classes[] = 'post-tile--no-thumb';
+    }
     if ( $args['variant'] !== '' ) {
         $classes[] = 'post-tile--' . sanitize_html_class((string) $args['variant']);
     }
@@ -80,7 +83,6 @@ function mytheme_render_post_tile(int $post_id = 0, array $args = []): void {
                 <?php else : ?>
                     <span class="post-tile__cover" aria-hidden="true">
                         <span class="post-tile__cover-label"><?php echo esc_html($theme_label); ?></span>
-                        <span class="post-tile__cover-title"><?php echo esc_html($title); ?></span>
                     </span>
                 <?php endif; ?>
             </div>

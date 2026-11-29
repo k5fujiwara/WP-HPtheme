@@ -4,11 +4,9 @@ get_header();
 
 $paged = max( 1, (int) get_query_var( 'paged' ) );
 
-$allowed_cats = [
-    'education'        => '教育',
-    'programming'      => 'プログラミング',
-    'self-development' => '自己啓発',
-];
+$allowed_cats = function_exists('mytheme_get_learning_column_legacy_category_theme_map')
+    ? mytheme_get_learning_column_legacy_category_theme_map()
+    : [];
 
 $cat_meta = function_exists('mytheme_get_column_category_meta') ? mytheme_get_column_category_meta() : [];
 $theme_meta = function_exists('mytheme_get_learning_column_themes') ? mytheme_get_learning_column_themes() : [];
@@ -47,10 +45,8 @@ $query_args = [
 ];
 if ( $selected_cat !== '' ) {
     $query_args['category_name'] = $selected_cat;
-} elseif ( $selected_theme !== '' && function_exists('mytheme_get_learning_column_theme_post_ids') ) {
-    $theme_post_ids = mytheme_get_learning_column_theme_post_ids($selected_theme);
-    $query_args['post__in'] = ! empty($theme_post_ids) ? $theme_post_ids : [0];
-    $query_args['orderby'] = 'post__in';
+} elseif ( $selected_theme !== '' ) {
+    $query_args['category_name'] = $selected_theme;
 }
 
 $q = new WP_Query([
@@ -77,7 +73,10 @@ $active_theme = $selected_theme !== ''
     <div class="page-body">
         <div class="lc-search">
             <?php get_search_form(); ?>
-            <a class="lc-search__dictionary" href="<?php echo esc_url(function_exists('mytheme_get_dictionary_archive_url') ? mytheme_get_dictionary_archive_url() : home_url('/dictionary/')); ?>">用語辞書から探す</a>
+            <a class="lc-search__dictionary" href="<?php echo esc_url(function_exists('mytheme_get_dictionary_archive_url') ? mytheme_get_dictionary_archive_url() : home_url('/dictionary/')); ?>">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15.5A2.5 2.5 0 0 0 17.5 16H4z"></path><path d="M6.5 3v13"></path><path d="M8.5 7H16"></path><path d="M8.5 11H14"></path></svg>
+                <span>用語辞書から探す</span>
+            </a>
         </div>
 
         <nav class="learning-column-filters" aria-label="テーマで絞り込み">
@@ -128,19 +127,33 @@ $active_theme = $selected_theme !== ''
                     $rank = 0;
             ?>
                 <section class="lc-popular" aria-labelledby="lc-popular-title">
-                    <h2 id="lc-popular-title" class="lc-section-title">よく読まれている記事</h2>
+                    <h2 id="lc-popular-title" class="lc-section-title">よく読まれている記事<span class="lc-section-title__note">TOP <?php echo esc_html((string) count($popular->posts)); ?></span></h2>
                     <ol class="lc-popular__list">
                         <?php foreach ( $popular->posts as $popular_post ) : $rank++; $pid = (int) (is_object($popular_post) ? $popular_post->ID : $popular_post); ?>
-                            <li class="lc-popular__item">
+                            <?php
+                            $popular_theme = function_exists('mytheme_get_learning_column_theme_meta') ? mytheme_get_learning_column_theme_meta($pid) : [];
+                            $popular_theme_slug = (string) ($popular_theme['slug'] ?? 'review-required');
+                            $popular_theme_label = $popular_theme_slug === 'review-required' ? '学習コラム' : (string) ($popular_theme['label'] ?? '学習コラム');
+                            $popular_theme_class = $popular_theme_slug === 'review-required' ? '' : (string) ($popular_theme['class'] ?? '');
+                            ?>
+                            <li class="lc-popular__item <?php echo esc_attr($popular_theme_class); ?>">
                                 <a class="lc-popular__link" href="<?php echo esc_url(get_permalink($pid)); ?>">
-                                    <span class="lc-popular__rank" aria-hidden="true"><?php echo esc_html((string) $rank); ?></span>
-                                    <span class="lc-popular__title"><?php echo esc_html(get_the_title($pid)); ?></span>
+                                    <span class="lc-popular__rank"><span class="screen-reader-text">第</span><?php echo esc_html((string) $rank); ?><span class="screen-reader-text">位</span></span>
+                                    <span class="lc-popular__body">
+                                        <span class="lc-popular__theme"><?php echo esc_html($popular_theme_label); ?></span>
+                                        <span class="lc-popular__title"><?php echo esc_html(get_the_title($pid)); ?></span>
+                                    </span>
+                                    <svg class="lc-popular__arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg>
                                 </a>
                             </li>
                         <?php endforeach; ?>
                     </ol>
                 </section>
-                <h2 class="lc-section-title">新着順</h2>
+                <?php
+                $range_from = ($paged - 1) * (int) $query_args['posts_per_page'] + 1;
+                $range_to   = min((int) $q->found_posts, $range_from + (int) $q->post_count - 1);
+                ?>
+                <h2 class="lc-section-title">新着順<?php if ( $q->found_posts > 0 ) : ?><span class="lc-section-title__note"><?php echo esc_html($range_from . '–' . $range_to . ' / ' . (int) $q->found_posts . '件'); ?></span><?php endif; ?></h2>
             <?php
                 endif;
             endif;
@@ -161,6 +174,9 @@ $active_theme = $selected_theme !== ''
                         'base'    => trailingslashit($base_url) . '%_%',
                         'format'  => user_trailingslashit('page/%#%/'),
                         'add_args'=> $selected_cat !== '' ? ['cat' => $selected_cat] : ($selected_theme !== '' ? ['theme' => $selected_theme] : []),
+                        'prev_text' => '‹ 前へ',
+                        'next_text' => '次へ ›',
+                        'mid_size'  => 1,
                     ]);
                     ?>
                 </div>

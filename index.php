@@ -151,7 +151,7 @@ $cat_meta = function_exists('mytheme_get_column_category_meta') ? mytheme_get_co
                 </div>
 
                 <div class="pagination">
-                    <?php the_posts_pagination(); ?>
+                    <?php the_posts_pagination(['prev_text' => '‹ 前へ', 'next_text' => '次へ ›', 'mid_size' => 1]); ?>
                 </div>
             </div>
         </article>

@@ -1295,3 +1295,309 @@
   font-weight: 400;
   line-height: 1.85;
 }
+
+/* ===== 2026-11 v3: PC から SP へ自然に繋がる一覧 ===== */
+
+/* 検索バー + 用語辞書（PC: 横並び / SP: 縦積み） */
+.lc-search {
+  flex-wrap: nowrap;
+  gap: 12px;
+  margin: 8px 0 20px;
+}
+
+.lc-search .search-form {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.lc-search .search-field {
+  border-width: 1px;
+  font-size: 1rem;
+  min-height: 46px;
+  min-width: 0;
+  padding: 10px 14px;
+}
+
+.lc-search .search-submit {
+  flex: none;
+  min-height: 46px;
+  min-width: 52px;
+  padding: 0 16px;
+}
+
+.page-content:not(.legal-page) .page-body a.lc-search__dictionary {
+  align-items: center;
+  background: var(--surface, #fffefb);
+  border: 1px solid var(--line-strong, #c9c3b4);
+  border-radius: 6px;
+  color: var(--brand, #1f3a68);
+  display: inline-flex;
+  flex: none;
+  font-size: 0.9rem;
+  gap: 8px;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0 16px;
+  text-decoration: none;
+}
+
+.page-content:not(.legal-page) .page-body a.lc-search__dictionary::after {
+  content: "›";
+  font-size: 1.15rem;
+  line-height: 1;
+}
+
+.page-content:not(.legal-page) .page-body a.lc-search__dictionary:hover {
+  border-color: var(--brand, #1f3a68);
+  color: var(--brand-dark, #142646);
+}
+
+/* テーマタブ：常に1行。はみ出す分は横スクロール */
+.learning-column-filters {
+  -webkit-overflow-scrolling: touch;
+  flex-wrap: nowrap;
+  gap: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.learning-column-filters::-webkit-scrollbar {
+  display: none;
+}
+
+.page-content:not(.legal-page) .page-body .learning-column-filters__item,
+.learning-column-filters__item {
+  color: var(--ink-3, #737885);
+  flex: none;
+  min-height: 44px;
+  padding: 0 8px;
+}
+
+.page-content:not(.legal-page) .page-body .learning-column-filters__item.is-active,
+.learning-column-filters__item.is-active {
+  border-bottom-color: var(--red-pen, #c0392b);
+  color: var(--ink, #1b1f27);
+}
+
+.learning-column-filters__item.is-active .lc-filter-count {
+  color: var(--red-pen, #c0392b);
+  font-weight: 700;
+}
+
+/* セクション見出し：右端に補足（TOP 3 / 件数） */
+.page-content:not(.legal-page) .page-body h2.lc-section-title {
+  align-items: baseline;
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+}
+
+.lc-section-title__note {
+  color: var(--ink-3, #737885);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+/* よく読まれている記事：1記事1カード */
+.page-content:not(.legal-page) .page-body ol.lc-popular__list {
+  display: grid;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.page-content:not(.legal-page) .page-body li.lc-popular__item {
+  border: 0;
+}
+
+.lc-popular__item { --tile-fg: var(--brand, #1f3a68); }
+.lc-popular__item.is-theme-education-learning { --tile-fg: var(--theme-education-text, #8a4b14); }
+.lc-popular__item.is-theme-ai-programming { --tile-fg: var(--theme-ai-text, #1e4f8f); }
+.lc-popular__item.is-theme-information-data { --tile-fg: var(--theme-data-text, #11645a); }
+.lc-popular__item.is-theme-qualification-career { --tile-fg: var(--theme-career-text, #805b10); }
+.lc-popular__item.is-theme-learning-work { --tile-fg: var(--theme-work-text, #5b4a8f); }
+
+.page-content:not(.legal-page) .page-body a.lc-popular__link {
+  background: var(--surface, #fffefb);
+  border: 1px solid var(--line, #e2ded3);
+  border-radius: 8px;
+  gap: 16px;
+  min-height: 64px;
+  padding: 14px 16px 14px 18px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.page-content:not(.legal-page) .page-body a.lc-popular__link:hover {
+  border-color: var(--line-strong, #c9c3b4);
+  box-shadow: 0 6px 16px rgba(27, 31, 39, 0.06);
+}
+
+.lc-popular__rank {
+  font-size: 1.5rem;
+  width: 1.3em;
+}
+
+.lc-popular__body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.lc-popular__theme {
+  color: var(--tile-fg);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.lc-popular__title {
+  line-height: 1.55;
+}
+
+.lc-popular__arrow {
+  color: var(--ink-3, #737885);
+  flex: none;
+  transition: color 0.15s ease, transform 0.15s ease;
+}
+
+.lc-popular__link:hover .lc-popular__arrow {
+  color: var(--brand, #1f3a68);
+  transform: translateX(2px);
+}
+
+/* 記事カード：カテゴリ色の上線 + 薄い帯（カテゴリ名・日付）→ タイトル → 抜粋2行 */
+.learning-column-results .post-tile-grid {
+  gap: 20px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.learning-column-results .post-tile--no-thumb .post-tile__media {
+  display: none;
+}
+
+.learning-column-results .post-tile__body {
+  gap: 10px;
+  padding: 0 0 18px;
+}
+
+.learning-column-results .post-tile__meta {
+  background: var(--surface, #fffefb);
+  background: color-mix(in srgb, var(--tile-fg) 7%, var(--surface, #fffefb));
+  border-bottom: 1px solid var(--line, #e2ded3);
+  flex-wrap: nowrap;
+  justify-content: space-between;
+  min-height: 40px;
+  padding: 8px 18px;
+}
+
+.learning-column-results .post-tile__badge,
+.learning-column-results .post-tile--no-thumb .post-tile__badge {
+  clip: auto;
+  clip-path: none;
+  height: auto;
+  min-width: 0;
+  overflow: hidden;
+  position: static;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  width: auto;
+}
+
+.learning-column-results .post-tile__date {
+  flex: none;
+}
+
+.page-content:not(.legal-page) .page-body .learning-column-results .post-tile .post-tile__title,
+.page-content:not(.legal-page) .page-body .learning-column-results .post-tile .post-tile__excerpt {
+  padding: 0 18px;
+}
+
+.page-content:not(.legal-page) .page-body .learning-column-results .post-tile .post-tile__title {
+  -webkit-line-clamp: 3;
+  line-height: 1.6;
+}
+
+@media (max-width: 1024px) {
+  .learning-column-filters {
+    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent);
+    mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent);
+  }
+
+  .learning-column-results .post-tile-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .lc-search {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .page-content:not(.legal-page) .page-body a.lc-search__dictionary {
+    width: 100%;
+  }
+
+  .page-content:not(.legal-page) .page-body a.lc-popular__link {
+    gap: 12px;
+    padding: 12px 12px 12px 14px;
+  }
+
+  .lc-popular__rank {
+    font-size: 1.3rem;
+  }
+
+  .learning-column-results .post-tile-grid {
+    gap: 12px;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .learning-column-results .post-tile .post-tile__link,
+  .page-content:not(.legal-page) .page-body .learning-column-results .post-tile a.post-tile__link {
+    border-left: 1px solid var(--line, #e2ded3);
+    border-top-width: 3px;
+    flex-direction: column;
+    gap: 0;
+    padding: 0;
+  }
+
+  .learning-column-results .post-tile .post-tile__link:hover,
+  .page-content:not(.legal-page) .page-body .learning-column-results .post-tile a.post-tile__link:hover {
+    border-left-color: var(--line-strong, #c9c3b4);
+    border-top-color: var(--tile-fg);
+  }
+
+  .learning-column-results .post-tile__media {
+    border: 0;
+    border-bottom: 1px solid var(--line, #e2ded3);
+    border-radius: 0;
+    width: 100%;
+  }
+
+  .learning-column-results .post-tile__body {
+    gap: 8px;
+    padding: 0 0 14px;
+  }
+
+  .learning-column-results .post-tile__meta {
+    padding: 8px 14px;
+  }
+
+  .page-content:not(.legal-page) .page-body .learning-column-results .post-tile .post-tile__title,
+  .page-content:not(.legal-page) .page-body .learning-column-results .post-tile .post-tile__excerpt {
+    padding: 0 14px;
+  }
+
+  .page-content:not(.legal-page) .page-body .learning-column-results .post-tile .post-tile__title {
+    font-size: 1rem;
+  }
+
+  .page-content:not(.legal-page) .page-body .learning-column-results .post-tile .post-tile__excerpt {
+    display: -webkit-box;
+    font-size: 0.84rem;
+  }
+}
