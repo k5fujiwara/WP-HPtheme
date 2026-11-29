@@ -80,6 +80,24 @@ $theme_label_of = static function (int $post_id): string {
 
 $avatar = function_exists('mytheme_get_profile_image_url') ? mytheme_get_profile_image_url() : '';
 
+// リンク先の検索結果と同じ件数を出す（検索は重いので数時間キャッシュ）
+$ai_count = get_transient('mytheme_front_ai_post_count');
+if ( $ai_count === false ) {
+    $ai_query = new WP_Query([
+        'post_type'              => 'post',
+        'post_status'            => 'publish',
+        's'                      => 'AI',
+        'fields'                 => 'ids',
+        'posts_per_page'         => 1,
+        'update_post_meta_cache' => false,
+        'update_post_term_cache' => false,
+    ]);
+    $ai_count = (int) $ai_query->found_posts;
+    set_transient('mytheme_front_ai_post_count', $ai_count, 6 * HOUR_IN_SECONDS);
+}
+$work_counts = wp_count_posts('work');
+$work_count  = isset($work_counts->publish) ? (int) $work_counts->publish : 0;
+
 // 4つの軸（サイトのテーマそのもの）
 $axes = [
     [
@@ -104,7 +122,7 @@ $axes = [
         'axis'  => 'ai',
         'text'  => '生成AIを授業や仕事でどう使うか、試した結果を。',
         'url'   => add_query_arg(['s' => 'AI', 'post_type' => 'post'], home_url('/')),
-        'count' => 0,
+        'count' => (int) $ai_count,
     ],
     [
         'no'    => '04',
@@ -112,7 +130,8 @@ $axes = [
         'axis'  => 'dev',
         'text'  => '情報Ⅰ対策アプリや学習ツールなど、作って公開したもの。',
         'url'   => $works_url,
-        'count' => 0,
+        'count' => $work_count,
+        'unit'  => '件の公開作品',
     ],
 ];
 ?>
@@ -129,7 +148,7 @@ $axes = [
             <p class="home-hero__lead">プログラミング教室で中高生に教えながら、情報Ⅰ教材や学習アプリを個人で開発しています。AIの使い方も含めて、現場で試して分かったことを、あとから役立つ形で残しているノートです。</p>
             <div class="home-hero__actions">
                 <a class="home-btn" href="#home-popular">よく読まれている記事から読む</a>
-                <a class="home-textlink" href="<?php echo esc_url($learning_column_url); ?>">記事一覧</a>
+                <a class="home-textlink home-hero__sub" href="<?php echo esc_url($learning_column_url); ?>">記事一覧</a>
             </div>
             <a class="home-byline" href="<?php echo esc_url($about_url); ?>">
                 <?php if ( $avatar !== '' ) : ?>
@@ -168,7 +187,7 @@ $axes = [
                     $axis_attr = $line['axis'] !== '' ? ' data-axis="' . esc_attr($line['axis']) . '"' : '';
                     $is_last = $i === count($board_lines) - 1;
                     ?>
-                    <span class="home-board__line <?php echo esc_attr($line['class']); ?>"<?php echo $axis_attr; ?>><i><?php echo (int) $i + 1; ?></i><code style="<?php echo esc_attr($style); ?>"><?php echo $html; ?></code><?php if ( $is_last ) : ?><span class="home-board__caret" style="--delay:<?php echo esc_attr(sprintf('%.2fs', $note_delay)); ?>"></span><?php endif; ?></span><?php if ( $line['note'] !== '' ) : ?><span class="home-board__note"<?php echo $axis_attr; ?> style="--delay:<?php echo esc_attr(sprintf('%.2fs', $note_delay)); ?>"><?php echo esc_html($line['note']); ?></span><?php else : ?><span></span><?php endif; ?>
+                    <span class="home-board__line <?php echo esc_attr($line['class']); ?>"<?php echo $axis_attr; ?>><i><?php echo (int) $i + 1; ?></i><code style="<?php echo esc_attr($style); ?>"><?php echo $html; ?></code><?php if ( $line['note'] !== '' ) : ?><span class="home-board__comment" style="--delay:<?php echo esc_attr(sprintf('%.2fs', $note_delay)); ?>">  # <?php echo esc_html($line['note']); ?></span><?php endif; ?><?php if ( $is_last ) : ?><span class="home-board__caret" style="--delay:<?php echo esc_attr(sprintf('%.2fs', $note_delay)); ?>"></span><?php endif; ?></span><?php if ( $line['note'] !== '' ) : ?><span class="home-board__note"<?php echo $axis_attr; ?> style="--delay:<?php echo esc_attr(sprintf('%.2fs', $note_delay)); ?>"><?php echo esc_html($line['note']); ?></span><?php else : ?><span></span><?php endif; ?>
 
                 <?php endforeach; ?>
             </div>
@@ -187,7 +206,9 @@ $axes = [
                         <span class="home-axes__title"><?php echo esc_html($axis['title']); ?></span>
                         <span class="home-axes__text"><?php echo esc_html($axis['text']); ?></span>
                         <?php if ( $axis['count'] > 0 ) : ?>
-                            <span class="home-axes__count"><?php echo esc_html((string) $axis['count']); ?>本の記事</span>
+                            <span class="home-axes__count"><?php echo esc_html((string) $axis['count'] . ($axis['unit'] ?? '本の記事')); ?></span>
+                        <?php else : ?>
+                            <span class="home-axes__count">一覧を見る</span>
                         <?php endif; ?>
                     </a>
                 </li>
@@ -231,7 +252,7 @@ $axes = [
         <?php if ( ! empty($latest_ids) ) : ?>
             <div class="home-latest">
                 <div class="home-latest__lead">
-                    <?php mytheme_render_post_tile($latest_ids[0], ['heading' => 'h3', 'variant' => 'feature']); ?>
+                    <?php mytheme_render_post_tile($latest_ids[0], ['heading' => 'h3', 'variant' => 'feature', 'excerpt_length' => 200]); ?>
                 </div>
                 <?php if ( count($latest_ids) > 1 ) : ?>
                     <ul class="home-latest__list">
@@ -280,50 +301,50 @@ $axes = [
     </section>
     <?php endif; ?>
 
-    <!-- 教室から -->
+    <!-- BeEngineerから（教室の記録：BeEngineer通信） -->
     <section class="home-section home-classroom" aria-labelledby="home-classroom-title">
-        <div class="home-classroom__main">
-            <header class="home-head">
-                <h2 id="home-classroom-title" class="home-head__title">教室から</h2>
-                <a class="home-head__more" href="<?php echo esc_url($beengineer_news_url); ?>">BeEngineer通信へ</a>
-            </header>
-            <p class="home-section__lead">中高生のためのプログラミング教室「BeEngineer」での授業やイベント、生徒たちの様子を記録しています。</p>
-            <?php if ( ! empty($beengineer_ids) ) : ?>
-                <ul class="home-classroom__list">
-                    <?php foreach ( $beengineer_ids as $i => $pid ) : ?>
-                        <li>
-                            <a class="home-entry<?php echo ($i === 0 && has_post_thumbnail($pid)) ? ' home-entry--photo' : ''; ?>" href="<?php echo esc_url(get_permalink($pid)); ?>">
-                                <?php if ( $i === 0 && has_post_thumbnail($pid) ) : ?>
-                                    <span class="home-entry__photo"><?php echo get_the_post_thumbnail($pid, 'medium_large', ['alt' => '', 'loading' => 'lazy', 'decoding' => 'async']); ?></span>
-                                <?php endif; ?>
-                                <span class="home-entry__meta"><time datetime="<?php echo esc_attr(get_the_date('c', $pid)); ?>"><?php echo esc_html(get_the_date('Y.m.d', $pid)); ?></time></span>
-                                <span class="home-entry__title"><?php echo esc_html(get_the_title($pid)); ?></span>
-                            </a>
-                        </li>
-                    <?php endforeach; ?>
-                </ul>
-            <?php else : ?>
-                <p class="home-empty">記事は準備中です。</p>
-            <?php endif; ?>
-        </div>
-
-        <?php if ( ! empty($news_ids) ) : ?>
-            <aside class="home-classroom__news" aria-labelledby="home-news-title">
-                <h2 id="home-news-title" class="home-news__title">お知らせ</h2>
-                <ul class="home-news__list">
-                    <?php foreach ( $news_ids as $pid ) : ?>
-                        <li>
-                            <a href="<?php echo esc_url(get_permalink($pid)); ?>">
-                                <time datetime="<?php echo esc_attr(get_the_date('c', $pid)); ?>"><?php echo esc_html(get_the_date('Y.m.d', $pid)); ?></time>
-                                <span><?php echo esc_html(get_the_title($pid)); ?></span>
-                            </a>
-                        </li>
-                    <?php endforeach; ?>
-                </ul>
-                <a class="home-head__more" href="<?php echo esc_url($news_url); ?>">お知らせ一覧へ</a>
-            </aside>
+        <header class="home-head">
+            <h2 id="home-classroom-title" class="home-head__title">BeEngineerから</h2>
+            <p class="home-head__note">教室の記録「BeEngineer通信」より</p>
+            <a class="home-head__more" href="<?php echo esc_url($beengineer_news_url); ?>">BeEngineer通信へ</a>
+        </header>
+        <p class="home-section__lead">中高生のためのプログラミング教室「BeEngineer」での授業やイベント、生徒たちの様子を記録しています。</p>
+        <?php if ( ! empty($beengineer_ids) ) : ?>
+            <ul class="home-rowlist">
+                <?php foreach ( $beengineer_ids as $pid ) : ?>
+                    <li>
+                        <a href="<?php echo esc_url(get_permalink($pid)); ?>">
+                            <time datetime="<?php echo esc_attr(get_the_date('c', $pid)); ?>"><?php echo esc_html(get_the_date('Y.m.d', $pid)); ?></time>
+                            <span><?php echo esc_html(get_the_title($pid)); ?></span>
+                        </a>
+                    </li>
+                <?php endforeach; ?>
+            </ul>
+        <?php else : ?>
+            <p class="home-empty">記事は準備中です。</p>
         <?php endif; ?>
     </section>
+
+    <?php if ( ! empty($news_ids) ) : ?>
+    <!-- サイトのお知らせ（このサイトの更新情報） -->
+    <section class="home-section home-sitenews" aria-labelledby="home-news-title">
+        <header class="home-head">
+            <h2 id="home-news-title" class="home-head__title">サイトのお知らせ</h2>
+            <p class="home-head__note">このサイトの更新情報です。</p>
+            <a class="home-head__more" href="<?php echo esc_url($news_url); ?>">お知らせ一覧へ</a>
+        </header>
+        <ul class="home-rowlist">
+            <?php foreach ( $news_ids as $pid ) : ?>
+                <li>
+                    <a href="<?php echo esc_url(get_permalink($pid)); ?>">
+                        <time datetime="<?php echo esc_attr(get_the_date('c', $pid)); ?>"><?php echo esc_html(get_the_date('Y.m.d', $pid)); ?></time>
+                        <span><?php echo esc_html(get_the_title($pid)); ?></span>
+                    </a>
+                </li>
+            <?php endforeach; ?>
+        </ul>
+    </section>
+    <?php endif; ?>
 
     <!-- 書いている人 -->
     <section class="home-author" aria-labelledby="home-author-title">

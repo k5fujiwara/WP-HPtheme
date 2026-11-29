@@ -31,6 +31,7 @@ function mytheme_get_column_category_meta(): array {
  * @param array $args {
  *     @type string $heading   見出しタグ（h2/h3）
  *     @type bool   $excerpt   抜粋を表示するか
+ *     @type int    $excerpt_length 抜粋の文字数
  *     @type string $loading   画像の loading 属性
  *     @type string $variant   追加のモディファイア（例: compact）
  * }
@@ -42,6 +43,7 @@ function mytheme_render_post_tile(int $post_id = 0, array $args = []): void {
     $args = array_merge([
         'heading' => 'h2',
         'excerpt' => true,
+        'excerpt_length' => 90,
         'loading' => 'lazy',
         'variant' => '',
     ], $args);
@@ -99,7 +101,7 @@ function mytheme_render_post_tile(int $post_id = 0, array $args = []): void {
                 <?php if ( $args['excerpt'] ) : ?>
                     <?php
                     $excerpt_text = wp_strip_all_tags((string) get_the_excerpt($post_id));
-                    $excerpt = function_exists('wp_html_excerpt') ? wp_html_excerpt($excerpt_text, 90, '…') : $excerpt_text;
+                    $excerpt = function_exists('wp_html_excerpt') ? wp_html_excerpt($excerpt_text, max(20, (int) $args['excerpt_length']), '…') : $excerpt_text;
                     ?>
                     <?php if ( $excerpt !== '' ) : ?>
                         <p class="post-tile__excerpt"><?php echo esc_html($excerpt); ?></p>

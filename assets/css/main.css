@@ -10644,3 +10644,545 @@ body.admin-bar .site-header-shell {
     min-width: 24px;
     padding: 0;
 }
+
+/* =====================================================================
+ * トップページ：PCの不整合修正 ＋ SP（390px〜）対応
+ * ===================================================================== */
+
+/* 方眼背景（100vw）がスクロールバー幅ぶん横にはみ出さないように */
+body:has(.home-hero) {
+    overflow-x: clip;
+}
+
+/* ----- ヒーロー ----- */
+.home-hero__sub {
+    align-items: center;
+    display: inline-flex;
+    min-height: 44px;
+}
+
+/* SP用：注釈をコード内のコメントとして出す（PCは右の赤ペン） */
+.home-board__comment {
+    color: #f5a99d;
+    display: none;
+    font-weight: 700;
+}
+
+/* ----- 4つの柱：補助情報を全カードでそろえる ----- */
+.home-axes__count::after {
+    content: " →";
+}
+
+/* ----- よく読まれている記事：1行ずつ押しやすいカードのリスト ----- */
+.home-rank {
+    display: grid;
+    gap: 10px;
+    grid-auto-flow: row;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+}
+
+.home-rank__item {
+    border-bottom: 0;
+}
+
+.home-rank__link {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    gap: 18px;
+    grid-template-columns: 2.6rem minmax(0, 1fr) auto auto;
+    min-height: 76px;
+    padding: 14px 20px 14px 14px;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.home-rank__link::after {
+    border-right: 2px solid var(--ink-3);
+    border-top: 2px solid var(--ink-3);
+    content: "";
+    height: 8px;
+    transform: rotate(45deg);
+    width: 8px;
+}
+
+.home-rank__link:hover {
+    border-color: var(--line-strong);
+    box-shadow: 0 6px 18px rgba(27, 31, 39, 0.06);
+}
+
+.home-rank__link:hover::after {
+    border-color: var(--brand);
+}
+
+.home-rank__thumb img {
+    height: 56px;
+    width: 80px;
+}
+
+/* ----- 新しい記事 ----- */
+/* アイキャッチ未設定のピックアップは、大きな表紙をやめてカテゴリの帯にする */
+.home-latest__lead .post-tile--no-thumb .post-tile__media {
+    display: none;
+}
+
+.home-latest__lead .post-tile--no-thumb .post-tile__badge {
+    clip: auto;
+    clip-path: none;
+    height: auto;
+    overflow: visible;
+    position: static;
+    white-space: normal;
+    width: auto;
+}
+
+.home-latest__lead .post-tile--no-thumb .post-tile__meta {
+    background: color-mix(in srgb, var(--tile-fg) 8%, var(--surface));
+    border-bottom: 1px solid var(--line);
+    margin: -20px -24px 16px;
+    padding: 10px 24px;
+}
+
+/* テーマから探す：押しやすいピル型 */
+.home-themes {
+    align-items: center;
+    gap: 10px;
+}
+
+.home-themes__link {
+    align-items: center;
+    background: var(--surface);
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    display: inline-flex;
+    gap: 6px;
+    min-height: 44px;
+    padding: 0 18px;
+    text-decoration: none;
+    transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.home-themes__link small {
+    margin-left: 0;
+}
+
+.home-themes__link:hover {
+    border-color: var(--brand);
+}
+
+/* ----- つくったもの：カード（画像なしはテキスト中心） ----- */
+.work-tile-grid {
+    gap: 24px;
+}
+
+.work-tile {
+    --work-fg: var(--theme-ai-text, #1e4f8f);
+}
+
+.work-tile.is-work-education {
+    --work-fg: var(--theme-education-text, #8a4b14);
+}
+
+.work-tile.is-work-experiment {
+    --work-fg: var(--theme-data-text, #11645a);
+}
+
+.work-tile__link {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    border-top: 3px solid var(--work-fg);
+    gap: 0;
+    overflow: hidden;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.work-tile__link:hover {
+    border-color: var(--line-strong);
+    border-top-color: var(--work-fg);
+    box-shadow: 0 10px 24px rgba(27, 31, 39, 0.08);
+    transform: translateY(-3px);
+}
+
+.work-tile__media {
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    border-radius: 0;
+}
+
+.work-tile__body {
+    flex: 1;
+    gap: 8px;
+    padding: 16px 18px 18px;
+}
+
+.work-tile__body::after {
+    color: var(--brand);
+    content: "詳しく見る →";
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin-top: auto;
+    padding-top: 6px;
+}
+
+.work-tile__meta {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    font-size: 0.78rem;
+    gap: 6px 12px;
+    justify-content: space-between;
+    line-height: 1.4;
+}
+
+.work-tile__category {
+    color: var(--work-fg);
+    font-weight: 700;
+}
+
+.work-tile__status {
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    padding: 2px 8px;
+}
+
+.work-tile--no-image .work-tile__meta {
+    background: color-mix(in srgb, var(--work-fg) 8%, var(--surface));
+    border-bottom: 1px solid var(--line);
+    margin: -16px -18px 8px;
+    padding: 10px 18px;
+}
+
+.work-tile--no-image .work-tile__title {
+    font-family: var(--font-serif);
+    font-size: 1.2rem;
+}
+
+.work-tile--no-image .work-tile__target {
+    -webkit-line-clamp: 4;
+}
+
+/* ----- 教室から：写真は右に置き、全行の左端をそろえる ----- */
+.home-entry--photo {
+    column-gap: 20px;
+    grid-template-columns: minmax(0, 1fr) 176px;
+    grid-template-rows: auto 1fr;
+}
+
+.home-entry--photo .home-entry__meta,
+.home-entry--photo .home-entry__title {
+    grid-column: 1;
+}
+
+.home-entry--photo .home-entry__meta {
+    align-self: auto;
+}
+
+.home-entry--photo .home-entry__photo {
+    grid-column: 2;
+    grid-row: 1 / 3;
+}
+
+/* ----- タブレット ----- */
+@media (max-width: 900px) {
+    .home-board {
+        max-width: none;
+    }
+
+    .work-tile-grid {
+        gap: 16px;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+/* ----- スマートフォン ----- */
+@media (max-width: 640px) {
+    /* CTA：縦積み・全幅・44px以上 */
+    .home-hero__actions {
+        align-items: stretch;
+        gap: 10px;
+    }
+
+    .home-hero__actions .home-hero__sub {
+        background: var(--surface);
+        border: 1px solid var(--brand);
+        border-radius: 4px;
+        justify-content: center;
+        min-height: 48px;
+        text-decoration: none;
+    }
+
+    /* 板書：1列にして、注釈はコード内コメントへ */
+    .home-board__grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .home-board__note,
+    .home-board__grid > span:not([class]) {
+        display: none;
+    }
+
+    .home-board__comment {
+        display: inline;
+    }
+
+    .home-board__bar,
+    .home-board__line {
+        overflow: hidden;
+        padding-right: 14px;
+    }
+
+    .home-head__more {
+        align-items: center;
+        display: inline-flex;
+        min-height: 44px;
+    }
+
+    .home-head {
+        align-items: center;
+        padding-bottom: 4px;
+    }
+
+    /* 4つの柱：2×2 */
+    .home-axes__count {
+        font-size: 0.75rem;
+    }
+
+    /* よく読まれている記事 */
+    .home-rank {
+        gap: 8px;
+    }
+
+    .home-rank__link {
+        gap: 12px;
+        grid-template-columns: 2rem minmax(0, 1fr) auto;
+        min-height: 72px;
+        padding: 14px 16px 14px 10px;
+    }
+
+    .home-rank__thumb {
+        display: none;
+    }
+
+    .home-rank__body {
+        gap: 6px;
+    }
+
+    .home-rank__title {
+        font-size: 0.95rem;
+        line-height: 1.6;
+    }
+
+    /* 新しい記事：ピックアップの帯 */
+    .home-latest__lead .post-tile--no-thumb .post-tile__badge {
+        clip: auto;
+        clip-path: none;
+        height: auto;
+        overflow: visible;
+        position: static;
+        white-space: normal;
+        width: auto;
+    }
+
+    .home-latest__lead .post-tile--no-thumb .post-tile__meta {
+        margin: -14px -16px 12px;
+        padding: 8px 16px;
+    }
+
+    .home-themes {
+        gap: 8px;
+    }
+
+    .home-themes__link {
+        padding: 0 16px;
+    }
+
+    /* つくったもの：1列の縦カード */
+    .work-tile-grid {
+        gap: 12px;
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .work-tile {
+        border-bottom: 0;
+    }
+
+    .work-tile__link {
+        flex-direction: column;
+        gap: 0;
+        padding: 0;
+    }
+
+    .work-tile__link:hover {
+        transform: none;
+    }
+
+    .work-tile__media {
+        align-self: stretch;
+        width: auto;
+    }
+
+    .work-tile__body {
+        padding: 14px 16px 16px;
+    }
+
+    .work-tile--no-image .work-tile__meta {
+        margin: -14px -16px 8px;
+        padding: 8px 16px;
+    }
+
+    .work-tile__title {
+        font-size: 1.05rem;
+    }
+
+    .work-tile--no-image .work-tile__title {
+        font-size: 1.12rem;
+    }
+
+    .work-tile__target {
+        -webkit-line-clamp: 3;
+        font-size: 0.85rem;
+    }
+
+    /* 教室から：写真は右に小さく */
+    .home-entry--photo {
+        column-gap: 14px;
+        grid-template-columns: minmax(0, 1fr) 104px;
+    }
+
+    .home-entry--photo .home-entry__photo {
+        grid-row: 1 / 3;
+    }
+
+    /* 書いている人：リンクはピル型で折り返し */
+    .home-author__links {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 8px;
+    }
+
+    .home-author__links a {
+        align-items: center;
+        background: var(--surface);
+        border: 1px solid var(--line-strong);
+        border-radius: 999px;
+        display: inline-flex;
+        font-size: 0.88rem;
+        min-height: 44px;
+        padding: 0 16px;
+        text-decoration: none;
+    }
+
+    .home-author__links a:hover {
+        border-color: var(--brand);
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .home-board__comment {
+        animation: board-note 0.45s ease-out var(--delay, 0s) both;
+        display: none;
+    }
+
+    @media (max-width: 640px) {
+        .home-board__comment {
+            display: inline-block;
+        }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .home-rank__link,
+    .work-tile__link {
+        transition: none;
+    }
+
+    .work-tile__link:hover {
+        transform: none;
+    }
+}
+/* ----- 新しい記事（PC）：ピックアップを右の新着リストと同じ高さにそろえる ----- */
+@media (min-width: 901px) {
+    .home-latest {
+        align-items: stretch;
+    }
+
+    .home-latest__lead .post-tile {
+        height: 100%;
+    }
+
+    .home-latest__lead .post-tile .post-tile__excerpt {
+        -webkit-line-clamp: 5;
+        font-size: 0.92rem;
+        line-height: 1.95;
+    }
+
+    .home-latest__lead .post-tile__body {
+        gap: 12px;
+    }
+
+    .home-latest__lead .post-tile__body::after {
+        border-top: 1px dashed var(--line);
+        color: var(--brand);
+        content: "続きを読む →";
+        font-size: 0.88rem;
+        font-weight: 700;
+        margin-top: auto;
+        padding-top: 14px;
+    }
+}
+
+/* ----- BeEngineerから／サイトのお知らせ：日付＋タイトルの1行リスト ----- */
+.home-classroom {
+    display: block;
+}
+
+.home-rowlist {
+    border-top: 1px solid var(--line);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.home-rowlist li {
+    border-bottom: 1px solid var(--line);
+}
+
+.home-rowlist a {
+    align-items: baseline;
+    color: var(--ink);
+    display: flex;
+    gap: 24px;
+    min-height: 52px;
+    padding: 14px 4px;
+    text-decoration: none;
+}
+
+.home-rowlist time {
+    color: var(--ink-3);
+    flex: none;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+}
+
+.home-rowlist span {
+    font-size: 0.95rem;
+    font-weight: 700;
+    line-height: 1.6;
+}
+
+.home-rowlist a:hover span {
+    color: var(--brand);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+@media (max-width: 640px) {
+    .home-rowlist a {
+        flex-direction: column;
+        gap: 2px;
+        padding: 12px 0;
+    }
+}
