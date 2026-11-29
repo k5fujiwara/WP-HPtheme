@@ -11186,3 +11186,292 @@ body:has(.home-hero) {
         padding: 12px 0;
     }
 }
+/* =====================================================================
+ * 自己紹介ページ：SP（390px〜）対応・制作実績のタブ絞り込み
+ * ===================================================================== */
+.ab-hero__sub {
+    align-items: center;
+    display: inline-flex;
+    min-height: 44px;
+}
+
+.ab-facts {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+/* 制作実績：横スクロールできるカテゴリタブ */
+.about-portfolio__tabs {
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    gap: 0;
+    margin: 20px 0 20px;
+    overflow-x: auto;
+    position: relative;
+    scrollbar-width: none;
+    white-space: nowrap;
+}
+
+.about-portfolio__tabs::-webkit-scrollbar {
+    display: none;
+}
+
+.about-portfolio__tabs[hidden],
+.about-page .about-portfolio__case[hidden] {
+    display: none !important;
+}
+
+.about-portfolio__tab {
+    align-items: center;
+    background: none;
+    border: 0;
+    border-bottom: 3px solid transparent;
+    color: var(--ink-2);
+    cursor: pointer;
+    display: inline-flex;
+    flex: none;
+    font: inherit;
+    font-size: 0.92rem;
+    font-weight: 700;
+    gap: 6px;
+    margin-bottom: -1px;
+    min-height: 44px;
+    padding: 0 14px;
+    transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.about-portfolio__tab small {
+    color: var(--ink-3);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+}
+
+.about-portfolio__tab:hover {
+    color: var(--ink);
+}
+
+.about-portfolio__tab.is-active {
+    border-bottom-color: var(--red-pen);
+    color: var(--ink);
+}
+
+.about-portfolio__tab.is-active small {
+    color: var(--red-pen);
+}
+
+.about-portfolio__tab:focus-visible {
+    outline: 3px solid var(--brand);
+    outline-offset: -3px;
+}
+
+.about-page .about-portfolio__grid {
+    display: grid;
+    gap: 16px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.about-page .about-portfolio__case {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 0;
+}
+
+.about-portfolio__group-label {
+    color: var(--ink-3);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    margin: 0;
+}
+
+.about-page .about-portfolio__title {
+    margin: 0;
+}
+
+.about-page .about-portfolio__summary {
+    color: var(--ink-2);
+    flex: 1;
+    font-size: 0.9rem;
+    line-height: 1.85;
+    margin: 0;
+}
+
+.about-page .about-portfolio__role {
+    margin: 0;
+}
+
+.about-page .about-portfolio__links {
+    display: flex;
+    flex-wrap: wrap;
+    list-style: none;
+    margin: 6px 0 0;
+    padding: 0;
+}
+
+.about-portfolio__more {
+    margin: 20px 0 0;
+}
+
+/* 電子書籍：PC3列 */
+.about-page .about-ebooks-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* SNS・外部発信：ピル型リンク */
+.about-sns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    list-style: none;
+    margin: 14px 0 0;
+    padding: 0;
+}
+
+.about-sns__link {
+    align-items: center;
+    background: var(--surface);
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    color: var(--ink);
+    display: inline-flex;
+    font-size: 0.88rem;
+    font-weight: 700;
+    min-height: 44px;
+    padding: 0 18px;
+    text-decoration: none;
+    transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.about-sns__link:hover {
+    border-color: var(--brand);
+    color: var(--brand);
+}
+
+.about-sns__link--note {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #fff;
+}
+
+.about-sns__link--note:hover {
+    background: var(--brand);
+    border-color: var(--brand);
+    color: #fff;
+}
+
+@media (max-width: 900px) {
+    .ab-facts {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .ab-facts__item:nth-child(4) {
+        border-left: 0;
+    }
+
+    .ab-facts__item:nth-child(n + 4) {
+        border-top: 1px solid var(--line);
+    }
+}
+
+@media (max-width: 640px) {
+    /* CTA：縦積み・全幅・44px以上 */
+    .ab-hero__actions {
+        align-items: stretch;
+        gap: 10px;
+    }
+
+    .ab-hero__actions .ab-hero__sub {
+        background: var(--surface);
+        border: 1px solid var(--brand);
+        border-radius: 4px;
+        justify-content: center;
+        min-height: 48px;
+        text-decoration: none;
+    }
+
+    /* 実績数値：2×2＋最下段1つ */
+    .ab-facts {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .ab-facts__item:nth-child(4) {
+        border-left: 1px solid var(--line);
+    }
+
+    .ab-facts__item:nth-child(odd) {
+        border-left: 0;
+    }
+
+    .ab-facts__item:nth-child(n + 3) {
+        border-top: 1px solid var(--line);
+    }
+
+    .ab-facts__item:last-child:nth-child(odd) {
+        align-items: baseline;
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 4px 12px;
+        grid-column: 1 / -1;
+    }
+
+    .about-portfolio__tabs {
+        margin: 16px 0;
+        -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent);
+        mask-image: linear-gradient(90deg, #000 85%, transparent);
+    }
+
+    .about-portfolio__tabs.is-end {
+        -webkit-mask-image: none;
+        mask-image: none;
+    }
+
+    .about-portfolio__tab {
+        padding: 0 10px;
+    }
+
+    .about-page .about-portfolio__grid,
+    .about-page .about-ebooks-grid {
+        gap: 12px;
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .about-page .about-portfolio__case {
+        padding: 16px 18px;
+    }
+
+    .about-page .about-sections .about-section__title {
+        font-size: 1rem;
+    }
+
+    .about-page .skills-list {
+        gap: 8px 8px;
+    }
+
+    .about-page .skills-list__item {
+        font-size: 0.85rem;
+        padding: 8px 12px;
+    }
+
+    .about-sns__link {
+        padding: 0 16px;
+    }
+
+    .ab-cta {
+        gap: 22px;
+    }
+
+    .ab-cta__btn {
+        min-height: 52px;
+        white-space: normal;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .about-portfolio__tab,
+    .about-sns__link {
+        transition: none;
+    }
+}
+.ab-cta__line {
+    display: inline-block;
+}

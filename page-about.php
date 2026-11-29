@@ -100,7 +100,7 @@ get_header();
                 <p class="ab-hero__bio">塾講師として小学生から浪人生まで指導し、校舎責任者も経験。現在はプログラミング塾で中高生に教えながら、情報Ⅰ教材や学習アプリ、AIを活用した業務効率化ツールを自分で開発しています。<br>「教える現場で見えた課題を、自分の手で道具にする」ことを大切にしています。</p>
                 <div class="ab-hero__actions">
                     <a class="home-btn" href="<?php echo esc_url($contact_url); ?>">お仕事のご相談</a>
-                    <a class="home-textlink" href="#about-portfolio">制作実績を見る</a>
+                    <a class="home-textlink ab-hero__sub" href="#about-portfolio">制作実績を見る</a>
                 </div>
             </div>
         </header>
@@ -230,27 +230,45 @@ get_header();
             <h2 id="about-portfolio-title" class="about-section__title">制作実績</h2>
             <div class="history-content about-portfolio">
                 <p class="about-portfolio__lead">プログラミング塾 BeEngineer の募集・広報LPと、学習アプリや業務自動化などの開発作品です。ページ制作から、動くプロダクトの開発まで扱っています。</p>
-                <?php foreach ( $about_portfolio_groups as $group_label => $group_cases ) : ?>
-                    <section class="about-portfolio__group" aria-labelledby="about-portfolio-<?php echo esc_attr(sanitize_title($group_label)); ?>">
-                        <h3 id="about-portfolio-<?php echo esc_attr(sanitize_title($group_label)); ?>" class="about-portfolio__group-title"><?php echo esc_html($group_label); ?></h3>
-                        <div class="about-portfolio__grid">
-                            <?php foreach ( $group_cases as $case ) : ?>
-                                <article class="about-portfolio__case">
-                                    <h4 class="about-portfolio__title"><?php echo esc_html($case['title']); ?></h4>
-                                    <p class="about-portfolio__summary"><?php echo esc_html($case['summary']); ?></p>
-                                    <p class="about-portfolio__role">担当：<?php echo esc_html($case['role']); ?></p>
-                                    <ul class="about-portfolio__links">
-                                        <?php foreach ( $case['links'] as $link ) : ?>
-                                            <li>
-                                                <a class="about-portfolio__link" href="<?php echo esc_url($link['url']); ?>"<?php echo ! empty($link['external']) ? ' target="_blank" rel="noopener noreferrer external"' : ''; ?>><?php echo esc_html($link['label']); ?></a>
-                                            </li>
-                                        <?php endforeach; ?>
-                                    </ul>
-                                </article>
-                            <?php endforeach; ?>
-                        </div>
-                    </section>
-                <?php endforeach; ?>
+                <?php
+                $about_portfolio_tab_labels = [
+                    'LP・サイト'            => 'LP・サイト',
+                    'Webアプリ・学習ツール' => 'Webアプリ',
+                    'AI・業務自動化'        => 'AI・自動化',
+                    '技術検証'              => '技術検証',
+                ];
+                $about_portfolio_total = 0;
+                foreach ( $about_portfolio_groups as $group_cases ) {
+                    $about_portfolio_total += count($group_cases);
+                }
+                ?>
+                <?php // JSが無い環境では全件を表示し、タブは出さない ?>
+                <div class="about-portfolio__tabs" role="tablist" aria-label="制作実績の種類で絞り込み" hidden>
+                    <button type="button" class="about-portfolio__tab is-active" role="tab" aria-selected="true" data-filter="all">すべて<small><?php echo esc_html((string) $about_portfolio_total); ?></small></button>
+                    <?php foreach ( $about_portfolio_groups as $group_label => $group_cases ) : ?>
+                        <?php if ( empty($group_cases) ) continue; ?>
+                        <button type="button" class="about-portfolio__tab" role="tab" aria-selected="false" data-filter="<?php echo esc_attr(sanitize_title($group_label)); ?>"><?php echo esc_html($about_portfolio_tab_labels[$group_label] ?? $group_label); ?><small><?php echo esc_html((string) count($group_cases)); ?></small></button>
+                    <?php endforeach; ?>
+                </div>
+                <div class="about-portfolio__grid" aria-live="polite">
+                    <?php foreach ( $about_portfolio_groups as $group_label => $group_cases ) : ?>
+                        <?php foreach ( $group_cases as $case ) : ?>
+                            <article class="about-portfolio__case" data-group="<?php echo esc_attr(sanitize_title($group_label)); ?>">
+                                <p class="about-portfolio__group-label"><?php echo esc_html($group_label); ?></p>
+                                <h3 class="about-portfolio__title"><?php echo esc_html($case['title']); ?></h3>
+                                <p class="about-portfolio__summary"><?php echo esc_html($case['summary']); ?></p>
+                                <p class="about-portfolio__role">担当：<?php echo esc_html($case['role']); ?></p>
+                                <ul class="about-portfolio__links">
+                                    <?php foreach ( $case['links'] as $link ) : ?>
+                                        <li>
+                                            <a class="about-portfolio__link" href="<?php echo esc_url($link['url']); ?>"<?php echo ! empty($link['external']) ? ' target="_blank" rel="noopener noreferrer external"' : ''; ?>><?php echo esc_html($link['label']); ?></a>
+                                        </li>
+                                    <?php endforeach; ?>
+                                </ul>
+                            </article>
+                        <?php endforeach; ?>
+                    <?php endforeach; ?>
+                </div>
                 <p class="about-portfolio__more">
                     <a class="history-content__nested-link" href="<?php echo esc_url($works_archive_url); ?>">開発作品の一覧を見る</a>
                 </p>
@@ -441,26 +459,15 @@ get_header();
                         <p>電子書籍の情報は準備中です。</p>
                     <?php endif; ?>
 
-                    <h3>外部発信：YouTube / note</h3>
-                    <p>サイト内では整理した学習コラムを中心にしています。note では、同じテーマを日々の言葉で書いています。</p>
-                    <ul class="history-content__list">
-                        <li class="history-content__list-item">
-                            <strong>YouTube</strong>：学習のアウトプット（主に英語）や、取り組みの記録を動画で発信しています。<br>
-                            <a class="history-content__nested-link" href="https://www.youtube.com/channel/UCp0Bt81y7Dd5uuXNOaErNkw" target="_blank" rel="noopener noreferrer external">YouTubeチャンネルを見る</a>
-                        </li>
-                        <li class="history-content__list-item">
-                            <strong>note</strong>：考えている途中や、現場で感じたことを自分の言葉で書いています。<br>
-                            <a class="note-cta" href="https://note.com/k5fujiwara?utm_source=info-study&amp;utm_medium=referral&amp;utm_campaign=about" target="_blank" rel="noopener noreferrer external">note を読む</a>
-                        </li>
-                    </ul>
-
-                    <h3>SNS</h3>
-                    <p>更新通知や日々の学びのメモを発信しています。サイト内の学習コラムが主軸で、SNSは補助的な位置づけです。</p>
-                    <ul class="history-content__list">
-                        <li class="history-content__list-item"><a class="history-content__nested-link" href="https://x.com/K5_jukukoshi" target="_blank" rel="noopener noreferrer external">X（旧Twitter）</a></li>
-                        <li class="history-content__list-item"><a class="history-content__nested-link" href="https://www.instagram.com/k5_jukukoshi/" target="_blank" rel="noopener noreferrer external">Instagram</a></li>
-                        <li class="history-content__list-item"><a class="history-content__nested-link" href="https://www.threads.com/@k5_jukukoshi" target="_blank" rel="noopener noreferrer external">Threads</a></li>
-                        <li class="history-content__list-item"><a class="history-content__nested-link" href="https://www.facebook.com/profile.php?id=100067108881612" target="_blank" rel="noopener noreferrer external">Facebook</a></li>
+                    <h3>SNS・外部発信</h3>
+                    <p>サイト内では整理した学習コラムを中心にしています。YouTubeでは学習のアウトプット（主に英語）や取り組みの記録を、noteでは考えている途中や現場で感じたことを発信しています。X・Instagram・Threads・Facebookは更新通知や日々の学びのメモです。</p>
+                    <ul class="about-sns">
+                        <li><a class="about-sns__link" href="https://www.youtube.com/channel/UCp0Bt81y7Dd5uuXNOaErNkw" target="_blank" rel="noopener noreferrer external">YouTube</a></li>
+                        <li><a class="about-sns__link about-sns__link--note" href="https://note.com/k5fujiwara?utm_source=info-study&amp;utm_medium=referral&amp;utm_campaign=about" target="_blank" rel="noopener noreferrer external">note</a></li>
+                        <li><a class="about-sns__link" href="https://x.com/K5_jukukoshi" target="_blank" rel="noopener noreferrer external">X（旧Twitter）</a></li>
+                        <li><a class="about-sns__link" href="https://www.instagram.com/k5_jukukoshi/" target="_blank" rel="noopener noreferrer external">Instagram</a></li>
+                        <li><a class="about-sns__link" href="https://www.threads.com/@k5_jukukoshi" target="_blank" rel="noopener noreferrer external">Threads</a></li>
+                        <li><a class="about-sns__link" href="https://www.facebook.com/profile.php?id=100067108881612" target="_blank" rel="noopener noreferrer external">Facebook</a></li>
                     </ul>
                 </div>
             </section>
@@ -479,7 +486,7 @@ get_header();
         <section class="ab-cta" aria-labelledby="about-cta-title">
             <div class="ab-cta__body">
                 <p class="ab-cta__label">お仕事のご相談</p>
-                <h2 id="about-cta-title" class="ab-cta__title">教育まわりの「作りたい」を、<br>一緒に形にします。</h2>
+                <h2 id="about-cta-title" class="ab-cta__title"><span class="ab-cta__line">教育まわりの</span><span class="ab-cta__line">「作りたい」を、</span><br><span class="ab-cta__line">一緒に形にします。</span></h2>
                 <p class="ab-cta__text">募集LPや案内ページの制作、学習アプリ・教材の開発、AIを使った業務効率化、授業や講座のご依頼など。まだ内容が固まっていない段階のご相談も歓迎です。</p>
             </div>
             <div class="ab-cta__actions">
