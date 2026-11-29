@@ -1,92 +1,79 @@
 <?php
 if ( ! defined( 'ABSPATH' ) ) exit;
 
+/**
+ * 学習コラムの分類 = 管理画面の投稿カテゴリー（キーはカテゴリースラッグ）
+ * 'review-required' はカテゴリー未設定の記事用の受け皿（タブには出さない）
+ */
 function mytheme_get_learning_column_themes(): array {
-    return [
-        'education-learning' => [
-            'label'       => '教育・学習',
-            'class'       => 'is-theme-education-learning',
-            'description' => '教育現場での実践、学習支援、授業づくりに関する記事',
-        ],
-        'ai-programming' => [
-            'label'       => 'AI・プログラミング',
-            'class'       => 'is-theme-ai-programming',
-            'description' => 'AI活用、Python、プログラミング、開発に関する記事',
-        ],
-        'information-data' => [
-            'label'       => '情報Ⅰ・データ分析',
-            'class'       => 'is-theme-information-data',
-            'description' => '情報Ⅰ、統計、データ分析、アルゴリズムに関する記事',
-        ],
-        'qualification-career' => [
-            'label'       => '資格・キャリア',
-            'class'       => 'is-theme-qualification-career',
-            'description' => '資格学習、キャリア、スキルアップに関する記事',
-        ],
-        'learning-work' => [
-            'label'       => '学習法・仕事術',
-            'class'       => 'is-theme-learning-work',
-            'description' => '継続学習、仕事術、アウトプット、習慣化に関する記事',
-        ],
-        'review-required' => [
-            'label'       => '要確認',
-            'class'       => 'is-theme-review-required',
-            'description' => '表示テーマを手動確認したい記事',
-        ],
+    static $themes = null;
+    if ( $themes !== null ) return $themes;
+
+    // 既存カテゴリーの色。未知のカテゴリーには残りの色を順に割り当てる
+    $known_classes = [
+        'education'        => 'is-theme-education-learning',
+        'programming'      => 'is-theme-ai-programming',
+        'self-development' => 'is-theme-learning-work',
     ];
+    $spare_classes = ['is-theme-information-data', 'is-theme-qualification-career'];
+
+    $themes = [];
+    $terms = get_terms([
+        'taxonomy'   => 'category',
+        'hide_empty' => false,
+        'orderby'    => 'term_id',
+        'order'      => 'ASC',
+    ]);
+    foreach ( is_array($terms) ? $terms : [] as $term ) {
+        $slug = (string) $term->slug;
+        if ( $slug === 'uncategorized' || (int) $term->term_id === 1 ) continue;
+        $themes[$slug] = [
+            'label'       => (string) $term->name,
+            'class'       => $known_classes[$slug] ?? (array_shift($spare_classes) ?? 'is-theme-default'),
+            'description' => trim(wp_strip_all_tags((string) $term->description)),
+            'term_id'     => (int) $term->term_id,
+        ];
+    }
+
+    $themes['review-required'] = [
+        'label'       => '学習コラム',
+        'class'       => 'is-theme-default',
+        'description' => '',
+        'term_id'     => 0,
+    ];
+    return $themes;
 }
 
 function mytheme_normalize_learning_column_theme($theme): string {
     $theme = sanitize_key((string) $theme);
+    // 旧テーマ（タグから自動判定していた5分類）の URL をカテゴリーへ寄せる
     $aliases = [
-        'info-data' => 'information-data',
+        'education-learning'   => 'education',
+        'ai-programming'       => 'programming',
+        'information-data'     => 'programming',
+        'info-data'            => 'programming',
+        'qualification-career' => 'self-development',
+        'learning-work'        => 'self-development',
     ];
-    if ( isset($aliases[$theme]) ) {
+    $themes = mytheme_get_learning_column_themes();
+    if ( ! isset($themes[$theme]) && isset($aliases[$theme]) ) {
         $theme = $aliases[$theme];
     }
-    $themes = mytheme_get_learning_column_themes();
     return isset($themes[$theme]) ? $theme : '';
 }
 
+/**
+ * 記事の表示カテゴリー（複数ある場合は1つ目）
+ */
 function mytheme_get_learning_column_theme_slug($post_id): string {
     $post_id = (int) $post_id;
     if ( $post_id <= 0 ) return 'review-required';
 
-    $explicit = mytheme_normalize_learning_column_theme(get_post_meta($post_id, '_mytheme_column_theme', true));
-    if ( $explicit !== '' ) {
-        return $explicit;
-    }
-
-    $tag_terms = get_the_terms($post_id, 'post_tag');
-    $tag_keys = [];
-    if ( is_array($tag_terms) ) {
-        foreach ( $tag_terms as $tag ) {
-            $tag_keys[] = strtolower((string) ($tag->slug ?? ''));
-            $tag_keys[] = strtolower((string) ($tag->name ?? ''));
-        }
-    }
-    $tag_text = implode(' ', array_filter($tag_keys));
-
-    if ( preg_match('/情報|info-?1|data|データ|統計|statistics|algorithm|アルゴリズム/u', $tag_text) ) {
-        return 'information-data';
-    }
-    if ( preg_match('/ai|chatgpt|gemini|python|programming|プログラミング|コード|開発/u', $tag_text) ) {
-        return 'ai-programming';
-    }
-    if ( preg_match('/資格|検定|キャリア|career|skill|スキル/u', $tag_text) ) {
-        return 'qualification-career';
-    }
-    if ( preg_match('/勉強法|学習法|継続|習慣|仕事術|アウトプット/u', $tag_text) ) {
-        return 'learning-work';
-    }
-
-    $cats = get_the_category($post_id);
-    if ( is_array($cats) ) {
-        foreach ( $cats as $cat ) {
-            $slug = isset($cat->slug) ? (string) $cat->slug : '';
-            if ( $slug === 'education' ) return 'education-learning';
-            if ( $slug === 'programming' ) return 'ai-programming';
-            if ( $slug === 'self-development' ) return 'learning-work';
+    $themes = mytheme_get_learning_column_themes();
+    foreach ( (array) get_the_category($post_id) as $cat ) {
+        $slug = isset($cat->slug) ? (string) $cat->slug : '';
+        if ( $slug !== '' && $slug !== 'review-required' && isset($themes[$slug]) ) {
+            return $slug;
         }
     }
 
@@ -134,24 +121,27 @@ function mytheme_learning_column_modified_datetime($post_id): string {
 }
 
 function mytheme_get_learning_column_legacy_category_theme_map(): array {
-    return [
-        'education'        => 'education-learning',
-        'programming'      => 'ai-programming',
-        'self-development' => 'learning-work',
-    ];
+    $map = [];
+    foreach ( array_keys(mytheme_get_learning_column_themes()) as $slug ) {
+        if ( $slug !== 'review-required' ) $map[$slug] = $slug;
+    }
+    return $map;
 }
 
+/**
+ * カテゴリーに属する公開記事ID（新しい順）。複数カテゴリーの記事はそれぞれに含まれる
+ */
 function mytheme_get_learning_column_theme_post_ids(string $theme): array {
     $theme = mytheme_normalize_learning_column_theme($theme);
     if ( $theme === '' || $theme === 'review-required' ) return [];
 
-    $cache_key = 'mytheme_lc_theme_ids_v1_' . $theme;
+    $cache_key = 'mytheme_lc_theme_ids_v2_' . $theme;
     $cached = get_transient($cache_key);
     if ( is_array($cached) ) {
         return array_values(array_filter(array_map('intval', $cached)));
     }
 
-    $all_ids = get_posts([
+    $ids = get_posts([
         'post_type'              => 'post',
         'post_status'            => 'publish',
         'fields'                 => 'ids',
@@ -159,30 +149,34 @@ function mytheme_get_learning_column_theme_post_ids(string $theme): array {
         'orderby'                => 'date',
         'order'                  => 'DESC',
         'no_found_rows'          => true,
-        'update_post_meta_cache' => true,
-        'update_post_term_cache' => true,
+        'update_post_meta_cache' => false,
+        'update_post_term_cache' => false,
+        'tax_query'              => [
+            [
+                'taxonomy'         => 'category',
+                'field'            => 'slug',
+                'terms'            => [$theme],
+                'include_children' => true,
+            ],
+        ],
     ]);
+    $ids = array_values(array_filter(array_map('intval', (array) $ids)));
 
-    $matched = [];
-    foreach ( (array) $all_ids as $post_id ) {
-        $post_id = (int) $post_id;
-        if ( $post_id <= 0 ) continue;
-        if ( mytheme_get_learning_column_theme_slug($post_id) === $theme ) {
-            $matched[] = $post_id;
-        }
-    }
-
-    set_transient($cache_key, $matched, 30 * MINUTE_IN_SECONDS);
-    return $matched;
+    set_transient($cache_key, $ids, 30 * MINUTE_IN_SECONDS);
+    return $ids;
 }
 
 function mytheme_purge_learning_column_theme_cache($post_id = 0, $post = null, $update = false): void {
     if ( $post && isset($post->post_type) && $post->post_type !== 'post' ) return;
     foreach ( array_keys(mytheme_get_learning_column_themes()) as $theme ) {
-        delete_transient('mytheme_lc_theme_ids_v1_' . $theme);
+        delete_transient('mytheme_lc_theme_ids_v2_' . $theme);
     }
 }
 add_action('save_post', 'mytheme_purge_learning_column_theme_cache', 10, 3);
+add_action('deleted_post', 'mytheme_purge_learning_column_theme_cache');
+add_action('created_category', 'mytheme_purge_learning_column_theme_cache');
+add_action('edited_category', 'mytheme_purge_learning_column_theme_cache');
+add_action('delete_category', 'mytheme_purge_learning_column_theme_cache');
 
 function mytheme_parse_post_references($post_id): array {
     $raw = trim((string) get_post_meta((int) $post_id, '_mytheme_post_references', true));

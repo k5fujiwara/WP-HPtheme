@@ -12,14 +12,11 @@ function mytheme_auto_image_alt($attr, $attachment) {
     // BEMクラスを追加
     $bem_class = 'image';
 
-    // loading はコアの LCP 判定に任せる。ここで一律 lazy にすると LCP 画像まで遅延する。
+    // loading / fetchpriority はコアの LCP 判定に任せる（high を複数付けると優先度が分散する）。
     if (isset($attr['loading']) && $attr['loading'] === 'lazy') {
         $bem_class .= ' image--lazy';
     } else {
         $bem_class .= ' image--eager';
-        if (empty($attr['fetchpriority'])) {
-            $attr['fetchpriority'] = 'high';
-        }
     }
 
     // 既存のクラスに追加

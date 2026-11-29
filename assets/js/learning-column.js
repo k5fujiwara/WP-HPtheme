@@ -33,11 +33,14 @@
       const themeParam = url.searchParams.get('theme') || '';
       const catsParam = url.searchParams.get('cats') || '';
       const legacyCat = url.searchParams.get('cat') || '';
+      // 旧テーマ（タグ由来の5分類）の URL をカテゴリーへ寄せる
       const legacyThemeMap = {
-        education: 'education-learning',
-        programming: 'ai-programming',
-        'self-development': 'learning-work',
-        'info-data': 'information-data',
+        'education-learning': 'education',
+        'ai-programming': 'programming',
+        'information-data': 'programming',
+        'info-data': 'programming',
+        'qualification-career': 'self-development',
+        'learning-work': 'self-development',
       };
       const selected =
         (legacyThemeMap[themeParam] || themeParam || legacyThemeMap[(catsParam ? catsParam.split(',')[0] : legacyCat || '').trim()] || '').trim() || '';

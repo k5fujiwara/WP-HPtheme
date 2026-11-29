@@ -110,7 +110,7 @@
         .site-header-shell{background:<?php echo $quiz_paper; ?>;box-shadow:none}
         .site-header{padding:14px 0 12px;background:<?php echo $quiz_paper; ?>}
         .site-title,.site-title span{color:<?php echo $quiz_accent; ?>!important;font-size:1.05rem!important}
-        .site-nav,.site-description,.menu-toggle,.scroll-progress,.skip-link{display:none!important}
+        .site-nav,.site-description,.menu-toggle,.site-header__note,.scroll-progress,.skip-link{display:none!important}
         .sq-tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
         .sq-tools__again[hidden]{display:none!important}
         .sq-tools a,.sq-tools button{flex:1 1 7.5rem;min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:8px 10px;border:1px solid rgba(31,26,20,.16);border-radius:8px;background:#fff;color:<?php echo $quiz_accent; ?>;font-size:.82rem;font-weight:700;text-decoration:none;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
@@ -146,12 +146,16 @@
     </div>
     
     <div class="site-header-shell">
+        <div class="container site-header-bar">
         <header class="site-header" role="banner" itemscope itemtype="https://schema.org/WPHeader">
-            <div class="container">
                 <div class="header-top">
-                    <a class="site-title" href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home" itemprop="url">
-                        <span itemprop="name"><?php bloginfo('name'); ?></span>
-                    </a>
+                    <div class="site-brand">
+                        <a class="site-title" href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home" itemprop="url">
+                            <span itemprop="name"><?php bloginfo('name'); ?></span>
+                        </a>
+                        <p class="site-description" itemprop="description"><?php bloginfo('description'); ?></p>
+                    </div>
+                    <a class="note-cta site-header__note" href="<?php echo esc_url('https://note.com/k5fujiwara?utm_source=info-study&utm_medium=referral&utm_campaign=nav'); ?>" target="_blank" rel="noopener noreferrer external">note</a>
                     <button class="menu-toggle" aria-label="メニューを開く" aria-expanded="false" aria-controls="primary-menu">
                         <span class="menu-toggle-icon"></span>
                         <span class="menu-toggle-icon"></span>
@@ -161,8 +165,6 @@
                 <?php if ( function_exists('mytheme_is_quiz_page') && mytheme_is_quiz_page() && function_exists('mytheme_quiz_tools_nav') ) : ?>
                     <?php mytheme_quiz_tools_nav( is_page('japanese-quiz') ? 'japanese-quiz' : 'science-quiz' ); ?>
                 <?php endif; ?>
-                <p class="site-description" itemprop="description"><?php bloginfo('description'); ?></p>
-            </div>
         </header>
         
         <nav class="site-nav" role="navigation" itemscope itemtype="https://schema.org/SiteNavigationElement" aria-label="メインナビゲーション">
@@ -185,6 +187,7 @@
                 </div>
             </div>
         </nav>
+        </div>
     </div>
     
 <main id="main-content" class="site-main container" role="main" itemprop="mainContentOfPage">

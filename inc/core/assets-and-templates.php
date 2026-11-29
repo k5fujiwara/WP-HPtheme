@@ -47,9 +47,14 @@ function mytheme_get_theme_asset_rel_path($base_rel, $extension) {
     $normal_path = $theme_dir . $normal_rel;
     $min_path    = $theme_dir . $min_rel;
 
-    // min がソースより新しいときだけ優先。同時アップロードで時刻が同じならソースを使う。
-    if ( file_exists($min_path) && file_exists($normal_path) && filemtime($min_path) > filemtime($normal_path) ) {
-        return $min_rel;
+    // CSS は npm run build:css で min を作るため、アップロードで時刻が揃っても min を優先する。
+    // JS は min を作るビルドが無いので、min がソースより新しいときだけ使う。
+    if ( file_exists($min_path) && file_exists($normal_path) ) {
+        $min_time    = filemtime($min_path);
+        $normal_time = filemtime($normal_path);
+        if ( $extension === '.css' ? $min_time >= $normal_time : $min_time > $normal_time ) {
+            return $min_rel;
+        }
     }
     if ( file_exists($min_path) && ! file_exists($normal_path) ) {
         return $min_rel;
@@ -110,7 +115,7 @@ function mytheme_assets() {
     wp_enqueue_style('mytheme-main', get_template_directory_uri() . $main_css_rel, [], $main_css_ver);
 
     // 学習コラム（一覧）だけに必要なCSS（未使用CSS削減）
-    if ( is_page('learning-column') || is_home() || is_search() || is_category() || is_tag() || is_tax() || is_singular('post') || is_post_type_archive('dictionary') ) {
+    if ( ! is_front_page() && ( is_page('learning-column') || is_home() || is_search() || is_category() || is_tag() || is_tax() || is_singular('post') || is_post_type_archive('dictionary') ) ) {
         $lc_css_rel  = mytheme_get_theme_asset_rel_path('/assets/css/pages/learning-column', '.css');
         $lc_css_path = $theme_dir . $lc_css_rel;
         if ( file_exists($lc_css_path) ) {

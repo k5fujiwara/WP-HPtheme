@@ -126,7 +126,44 @@
     nums.forEach(function (el) { io.observe(el); });
   }
 
+  // ---- 自己紹介：制作実績をカテゴリのタブで絞り込む ----
+  function initPortfolioTabs() {
+    var tabs = document.querySelector('.about-portfolio__tabs');
+    if (!tabs) return;
+    var buttons = tabs.querySelectorAll('.about-portfolio__tab');
+    var cases = document.querySelectorAll('.about-portfolio__case[data-group]');
+
+    buttons.forEach(function (button) {
+      button.addEventListener('click', function () {
+        var filter = button.getAttribute('data-filter');
+        buttons.forEach(function (b) {
+          var on = b === button;
+          b.classList.toggle('is-active', on);
+          b.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+        cases.forEach(function (item) {
+          var show = filter === 'all' || item.getAttribute('data-group') === filter;
+          item.hidden = !show;
+          if (show) item.classList.add('is-inview');
+        });
+        tabs.scrollTo({
+          left: button.offsetLeft - (tabs.clientWidth - button.offsetWidth) / 2,
+          behavior: 'smooth'
+        });
+      });
+    });
+
+    var updateEdge = function () {
+      tabs.classList.toggle('is-end', tabs.scrollLeft + tabs.clientWidth >= tabs.scrollWidth - 2);
+    };
+    tabs.addEventListener('scroll', updateEdge, { passive: true });
+
+    tabs.hidden = false;
+    updateEdge();
+  }
+
   var init = function () {
+    initPortfolioTabs();
     initAxisLink();
     initReveal();
     initCountUp();

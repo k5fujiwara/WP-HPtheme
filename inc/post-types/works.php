@@ -1778,21 +1778,34 @@ function mytheme_render_work_tile($post_id): void {
     $presentation = mytheme_get_work_presentation_meta($post_id);
     $target = trim((string) ($presentation['target'] ?? ''));
     $status = trim((string) ($presentation['status'] ?? ''));
+    $category = sanitize_html_class((string) ($presentation['category'] ?? 'automation'));
+    $category_label = trim((string) ($presentation['category_label'] ?? ''));
+
+    $image_html = '';
+    if ( $image_id > 0 ) {
+        $image_html = (string) mytheme_work_get_attachment_image_html($image_id, 'work-tile__image', $image_alt, 'medium_large', 'lazy');
+    } elseif ( $image_path !== '' && function_exists('mytheme_picture_tag') ) {
+        $image_html = (string) mytheme_picture_tag($image_path, $image_alt, 'work-tile__image', 'lazy');
+    } elseif ( has_post_thumbnail($post_id) ) {
+        $image_html = (string) get_the_post_thumbnail($post_id, 'medium_large', ['class' => 'work-tile__image', 'alt' => $image_alt, 'loading' => 'lazy', 'decoding' => 'async']);
+    }
+    $has_image = trim($image_html) !== '';
     ?>
-    <article class="work-tile">
+    <article class="work-tile is-work-<?php echo esc_attr($category); ?><?php echo $has_image ? '' : ' work-tile--no-image'; ?>">
         <a class="work-tile__link" href="<?php echo esc_url($url); ?>">
-            <div class="work-tile__media">
-                <?php if ( $image_id > 0 ) : ?>
-                    <?php echo mytheme_work_get_attachment_image_html($image_id, 'work-tile__image', $image_alt, 'medium_large', 'lazy'); ?>
-                <?php elseif ( $image_path !== '' && function_exists('mytheme_picture_tag') ) : ?>
-                    <?php echo mytheme_picture_tag($image_path, $image_alt, 'work-tile__image', 'lazy'); ?>
-                <?php elseif ( has_post_thumbnail($post_id) ) : ?>
-                    <?php echo get_the_post_thumbnail($post_id, 'medium_large', ['class' => 'work-tile__image', 'alt' => $image_alt, 'loading' => 'lazy', 'decoding' => 'async']); ?>
-                <?php endif; ?>
-            </div>
+            <?php if ( $has_image ) : ?>
+                <div class="work-tile__media"><?php echo $image_html; ?></div>
+            <?php endif; ?>
             <div class="work-tile__body">
-                <?php if ( $status !== '' ) : ?>
-                    <span class="work-tile__status"><?php echo esc_html($status); ?></span>
+                <?php if ( $category_label !== '' || $status !== '' ) : ?>
+                    <span class="work-tile__meta">
+                        <?php if ( $category_label !== '' ) : ?>
+                            <span class="work-tile__category"><?php echo esc_html($category_label); ?></span>
+                        <?php endif; ?>
+                        <?php if ( $status !== '' ) : ?>
+                            <span class="work-tile__status"><?php echo esc_html($status); ?></span>
+                        <?php endif; ?>
+                    </span>
                 <?php endif; ?>
                 <h3 class="work-tile__title"><?php echo esc_html($title); ?></h3>
                 <?php if ( $target !== '' ) : ?>
