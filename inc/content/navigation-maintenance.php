@@ -394,6 +394,7 @@ function mytheme_ensure_primary_menu_links() {
         $remove_urls = [
             'https://note.com/k5fujiwara',
             'https://www.youtube.com/channel/UCp0Bt81y7Dd5uuXNOaErNkw',
+            'https://www.youtube.com/channel/UCneL0l9RfNdLdBJXvc0UZYQ',
             'https://www.youtube.com/@KoshiK5',
             home_url('/youtube-learning/'),
         ];

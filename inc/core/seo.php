@@ -284,11 +284,10 @@ function mytheme_structured_data() {
         'description' => '教育、AI・プログラミング、情報Ⅰ、資格学習、個人開発などの実践を発信しています。',
         'sameAs' => [
             'https://note.com/k5fujiwara',
-            'https://www.youtube.com/channel/UCp0Bt81y7Dd5uuXNOaErNkw',
-            'https://x.com/K5_jukukoshi',
-            'https://www.instagram.com/k5_jukukoshi/',
-            'https://www.threads.com/@k5_jukukoshi',
-            'https://www.facebook.com/profile.php?id=100067108881612',
+            'https://www.youtube.com/channel/UCneL0l9RfNdLdBJXvc0UZYQ',
+            'https://www.instagram.com/k5.fujisawa.shonan/',
+            'https://x.com/K5fujisawa',
+            'https://www.tiktok.com/@k5fujiwara',
         ],
         'knowsAbout' => [
             '教育',

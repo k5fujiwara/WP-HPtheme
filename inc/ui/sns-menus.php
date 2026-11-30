@@ -259,28 +259,28 @@ function mytheme_render_header_dropdown_menu($args = []) {
 function mytheme_header_sns_links_menu() {
     $links = [
         [
-            'key'   => 'twitter',
-            'label' => 'X (Twitter)',
-            'url'   => 'https://x.com/K5_jukukoshi',
-            'icon'  => '<svg class="sns-share-dropdown-item__icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>',
+            'key'   => 'youtube',
+            'label' => 'YouTube',
+            'url'   => 'https://www.youtube.com/channel/UCneL0l9RfNdLdBJXvc0UZYQ',
+            'icon'  => '<svg class="sns-share-dropdown-item__icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6z"/></svg>',
         ],
         [
             'key'   => 'instagram',
             'label' => 'Instagram',
-            'url'   => 'https://www.instagram.com/k5_jukukoshi/',
+            'url'   => 'https://www.instagram.com/k5.fujisawa.shonan/',
             'icon'  => '<svg class="sns-share-dropdown-item__icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm10 2H7a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3zm-5 3.5A5.5 5.5 0 1 1 6.5 13 5.5 5.5 0 0 1 12 7.5zm0 2A3.5 3.5 0 1 0 15.5 13 3.5 3.5 0 0 0 12 9.5zm6.25-2.6a1.1 1.1 0 1 1-1.1-1.1 1.1 1.1 0 0 1 1.1 1.1z"/></svg>',
         ],
         [
-            'key'   => 'threads',
-            'label' => 'Threads',
-            'url'   => 'https://www.threads.com/@k5_jukukoshi',
-            'icon'  => '<svg class="sns-share-dropdown-item__icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 12a4 4 0 1 0-8 0 4 4 0 0 0 8 0z"/><path d="M16 12v1.5a2.5 2.5 0 0 0 5 0V12a9 9 0 1 0-9 9h4"/></svg>',
+            'key'   => 'twitter',
+            'label' => 'X (Twitter)',
+            'url'   => 'https://x.com/K5fujisawa',
+            'icon'  => '<svg class="sns-share-dropdown-item__icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>',
         ],
         [
-            'key'   => 'facebook',
-            'label' => 'Facebook',
-            'url'   => 'https://www.facebook.com/profile.php?id=100067108881612',
-            'icon'  => '<svg class="sns-share-dropdown-item__icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.56 9.87v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.23.2 2.23.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.88h-2.34v6.99A10 10 0 0 0 22 12z"/></svg>',
+            'key'   => 'tiktok',
+            'label' => 'TikTok',
+            'url'   => 'https://www.tiktok.com/@k5fujiwara',
+            'icon'  => '<svg class="sns-share-dropdown-item__icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 2h-3.4v13.4a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.1a6.3 6.3 0 1 0 5.4 6.3V8.6a8 8 0 0 0 4.7 1.5V6.7a4.7 4.7 0 0 1-4.7-4.7z"/></svg>',
         ],
     ];
 
@@ -349,7 +349,7 @@ function mytheme_header_channels_menu() {
             ],
             [
                 'label'       => 'YouTube',
-                'url'         => 'https://www.youtube.com/channel/UCp0Bt81y7Dd5uuXNOaErNkw',
+                'url'         => 'https://www.youtube.com/channel/UCneL0l9RfNdLdBJXvc0UZYQ',
                 'is_external' => true,
             ],
         ],
