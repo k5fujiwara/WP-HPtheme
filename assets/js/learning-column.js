@@ -73,9 +73,10 @@
     };
 
     const scrollToResults = () => {
-      const header = document.querySelector('.site-header');
-      const offset = (header && getComputedStyle(header).position !== 'static' ? header.offsetHeight : 0) + 16;
-      const top = results.getBoundingClientRect().top + window.scrollY - offset;
+      const target = page.querySelector('.learning-column-filters') || results;
+      const shell = document.querySelector('.site-header-shell');
+      const headerBottom = shell ? Math.max(0, shell.getBoundingClientRect().bottom) : 0;
+      const top = target.getBoundingClientRect().top + window.scrollY - headerBottom - 12;
       const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       window.scrollTo({ top: Math.max(0, top), behavior: reduce ? 'auto' : 'smooth' });
     };

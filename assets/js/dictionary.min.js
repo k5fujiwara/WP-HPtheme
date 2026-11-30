@@ -60,9 +60,10 @@
     }
 
     function scrollToResults() {
-      var header = document.querySelector('.site-header');
-      var offset = (header && getComputedStyle(header).position !== 'static' ? header.offsetHeight : 0) + 16;
-      var top = results.getBoundingClientRect().top + window.scrollY - offset;
+      var target = page.querySelector('.dictionary-filters') || results;
+      var shell = document.querySelector('.site-header-shell');
+      var headerBottom = shell ? Math.max(0, shell.getBoundingClientRect().bottom) : 0;
+      var top = target.getBoundingClientRect().top + window.scrollY - headerBottom - 12;
       var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       window.scrollTo({ top: Math.max(0, top), behavior: reduce ? 'auto' : 'smooth' });
     }
