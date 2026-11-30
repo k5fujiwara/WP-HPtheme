@@ -296,15 +296,15 @@ function mytheme_ensure_column_categories() {
 
     $cats = [
         [
-            'name' => '教育系',
+            'name' => '教育・学習',
             'slug' => 'education',
         ],
         [
-            'name' => 'プログラミング',
+            'name' => 'AI・プログラミング',
             'slug' => 'programming',
         ],
         [
-            'name' => '自己啓発',
+            'name' => '学習法・仕事術',
             'slug' => 'self-development',
         ],
     ];
@@ -380,6 +380,28 @@ function mytheme_ensure_column_categories() {
 
     update_option('mytheme_column_categories_done', 1);
 }
+
+/**
+ * 投稿カテゴリー名を新しい名前へ1回だけ変更（スラッグ＝URLは変えない）
+ * 変更後に管理画面で付けた名前は上書きしない
+ */
+function mytheme_rename_column_categories_once(): void {
+    if ( get_option('mytheme_column_categories_renamed_v1') ) return;
+
+    $renames = [
+        'education'        => ['from' => '教育系', 'to' => '教育・学習'],
+        'programming'      => ['from' => 'プログラミング', 'to' => 'AI・プログラミング'],
+        'self-development' => ['from' => '自己啓発', 'to' => '学習法・仕事術'],
+    ];
+    foreach ( $renames as $slug => $names ) {
+        $term = get_term_by('slug', $slug, 'category');
+        if ( ! $term || is_wp_error($term) || $term->name !== $names['from'] ) continue;
+        wp_update_term((int) $term->term_id, 'category', ['name' => $names['to']]);
+    }
+
+    update_option('mytheme_column_categories_renamed_v1', 1);
+}
+add_action('init', 'mytheme_rename_column_categories_once', 20);
 // サブタイトル機能はSEO必須ではないため撤去（必要なら後から復活可能）
 
 /**

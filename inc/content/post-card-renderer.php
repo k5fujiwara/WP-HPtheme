@@ -7,12 +7,12 @@ if ( ! defined( 'ABSPATH' ) ) exit;
 function mytheme_get_column_category_meta(): array {
     return [
         'education' => [
-            'label' => '教育',
+            'label' => '教育・学習',
             'class' => 'is-education',
             'icon'  => '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path><line x1="10" y1="8" x2="16" y2="8"></line><line x1="10" y1="12" x2="16" y2="12"></line><line x1="10" y1="16" x2="16" y2="16"></line></svg>',
         ],
         'programming' => [
-            'label' => 'プログラミング',
+            'label' => 'AI・プログラミング',
             'class' => 'is-programming',
             'icon'  => '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>',
         ],
