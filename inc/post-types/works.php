@@ -731,6 +731,189 @@ function mytheme_render_work_structured_detail($post_id) {
     <?php
 }
 
+/**
+ * セクションの見出し（またはそれを包む要素）より後ろにある子ノード
+ */
+function mytheme_work_section_body_nodes(DOMElement $section, $title_node): array {
+    $head = $title_node;
+    while ( $head && $head->parentNode !== $section ) {
+        $head = $head->parentNode;
+    }
+    $nodes = [];
+    $started = ! $head;
+    foreach ( iterator_to_array($section->childNodes) as $child ) {
+        if ( ! $started ) {
+            $started = $child === $head;
+            continue;
+        }
+        $nodes[] = $child;
+    }
+    return $nodes;
+}
+
+function mytheme_work_count_list_items($node): int {
+    if ( ! ( $node instanceof DOMElement ) ) return 0;
+    if ( strtolower($node->nodeName) === 'li' ) return 1;
+    return $node->getElementsByTagName('li')->length;
+}
+
+function mytheme_work_create_more_details(DOMDocument $dom, int $count): DOMElement {
+    $details = $dom->createElement('details');
+    $details->setAttribute('class', 'project-more');
+    $summary = $dom->createElement('summary');
+    $summary->setAttribute('class', 'project-more__summary');
+    $summary->appendChild($dom->createTextNode('その他の機能（' . $count . '件）を見る'));
+    $details->appendChild($summary);
+    return $details;
+}
+
+/**
+ * 主な機能：最初の数件だけ見せ、残りは「その他の機能（N件）を見る」に畳む
+ */
+function mytheme_work_collapse_long_list(DOMDocument $dom, DOMElement $section, $title_node, int $visible = 6): void {
+    $nodes = mytheme_work_section_body_nodes($section, $title_node);
+    $total = array_sum(array_map('mytheme_work_count_list_items', $nodes));
+    if ( $total <= $visible + 2 ) return;
+
+    $lists = array_values(array_filter($nodes, function($node) {
+        return $node instanceof DOMElement && mytheme_work_count_list_items($node) > 0;
+    }));
+
+    // リストが1つだけ：項目を途中で分ける
+    if ( count($lists) === 1 && in_array(strtolower($lists[0]->nodeName), ['ul', 'ol'], true) ) {
+        $list = $lists[0];
+        $items = [];
+        foreach ( iterator_to_array($list->childNodes) as $child ) {
+            if ( $child instanceof DOMElement && strtolower($child->nodeName) === 'li' ) {
+                $items[] = $child;
+            }
+        }
+        $rest = array_slice($items, $visible);
+        if ( empty($rest) ) return;
+        $details = mytheme_work_create_more_details($dom, count($rest));
+        $rest_list = $dom->createElement($list->nodeName);
+        $rest_list->setAttribute('class', $list->getAttribute('class'));
+        foreach ( $rest as $item ) {
+            $rest_list->appendChild($item);
+        }
+        $details->appendChild($rest_list);
+        if ( $list->nextSibling ) {
+            $list->parentNode->insertBefore($details, $list->nextSibling);
+        } else {
+            $list->parentNode->appendChild($details);
+        }
+        return;
+    }
+
+    // 小見出しごとのグループ：一定数を超えた次の小見出しから後ろを畳む
+    $shown = 0;
+    $cut = -1;
+    foreach ( $nodes as $index => $node ) {
+        if ( $shown >= $visible && $node instanceof DOMElement && preg_match('/^h[3-6]$/i', $node->nodeName) ) {
+            $cut = $index;
+            break;
+        }
+        $shown += mytheme_work_count_list_items($node);
+    }
+    if ( $cut < 0 || $total - $shown <= 0 ) return;
+
+    $details = mytheme_work_create_more_details($dom, $total - $shown);
+    $section->insertBefore($details, $nodes[$cut]);
+    foreach ( array_slice($nodes, $cut) as $node ) {
+        $details->appendChild($node);
+    }
+}
+
+/**
+ * 技術的ハイライト：小見出しごとにアコーディオン（最初の1件だけPCで開く）
+ */
+function mytheme_work_wrap_highlights(DOMDocument $dom, DOMElement $section, $title_node): void {
+    $groups = [];
+    foreach ( mytheme_work_section_body_nodes($section, $title_node) as $node ) {
+        if ( $node instanceof DOMElement && preg_match('/^h[3-6]$/i', $node->nodeName) ) {
+            $groups[] = ['title' => trim(preg_replace('/\s+/u', ' ', $node->textContent)), 'heading' => $node, 'nodes' => []];
+            continue;
+        }
+        if ( ! empty($groups) ) {
+            $groups[count($groups) - 1]['nodes'][] = $node;
+        }
+    }
+    if ( empty($groups) ) return;
+
+    foreach ( $groups as $index => $group ) {
+        $details = $dom->createElement('details');
+        $details->setAttribute('class', 'project-accordion');
+        if ( $index === 0 ) {
+            $details->setAttribute('open', '');
+            $details->setAttribute('data-open-wide', '');
+        }
+        $summary = $dom->createElement('summary');
+        $summary->setAttribute('class', 'project-accordion__summary');
+        $label = preg_match('/^\d+\s*[\.．、]/u', $group['title']) ? $group['title'] : ($index + 1) . '. ' . $group['title'];
+        $summary->appendChild($dom->createTextNode($label));
+        $details->appendChild($summary);
+        $body = $dom->createElement('div');
+        $body->setAttribute('class', 'project-accordion__body');
+        foreach ( $group['nodes'] as $node ) {
+            $body->appendChild($node);
+        }
+        $details->appendChild($body);
+        $section->replaceChild($details, $group['heading']);
+    }
+}
+
+/**
+ * 詳細ページ本文を、メイン列とサイドバー（開発情報・使用技術・謝辞）に振り分ける
+ */
+function mytheme_work_build_detail_layout(string $html): array {
+    $result = ['main' => $html, 'side' => [], 'thanks' => ''];
+    if ( trim($html) === '' || ! class_exists('DOMDocument') || ! class_exists('DOMXPath') ) return $result;
+
+    $previous = libxml_use_internal_errors(true);
+    $dom = new DOMDocument('1.0', 'UTF-8');
+    $loaded = $dom->loadHTML('<?xml encoding="utf-8" ?><div id="mytheme-work-layout">' . $html . '</div>', LIBXML_HTML_NOIMPLIED | LIBXML_HTML_NODEFDTD);
+    libxml_clear_errors();
+    libxml_use_internal_errors($previous);
+    if ( ! $loaded ) return $result;
+
+    $xpath = new DOMXPath($dom);
+    $side_keys = ['開発情報' => 'info', '使用技術' => 'tech', '謝辞' => 'thanks'];
+    $sections = $xpath->query('//*[contains(concat(" ", normalize-space(@class), " "), " project-section ")]');
+    foreach ( iterator_to_array($sections) as $section ) {
+        if ( ! ( $section instanceof DOMElement ) || ! $section->parentNode ) continue;
+        $title_node = $xpath->query('.//*[contains(concat(" ", normalize-space(@class), " "), " project-section__title ")]', $section)->item(0);
+        $title = $title_node ? trim(preg_replace('/\s+/u', ' ', $title_node->textContent)) : '';
+
+        if ( isset($side_keys[$title]) ) {
+            $key = $side_keys[$title];
+            $section->setAttribute('class', trim($section->getAttribute('class') . ' project-side__block project-side__block--' . $key));
+            $part = $dom->saveHTML($section);
+            if ( $key === 'thanks' ) {
+                $result['thanks'] .= $part;
+            } else {
+                $result['side'][$key] = ($result['side'][$key] ?? '') . $part;
+            }
+            $section->parentNode->removeChild($section);
+            continue;
+        }
+
+        $modifiers = ['主な機能' => 'features', '技術的ハイライト' => 'highlights', 'システム構成' => 'system', '開発時の注意事項' => 'caution'];
+        if ( isset($modifiers[$title]) ) {
+            $section->setAttribute('class', trim($section->getAttribute('class') . ' project-section--' . $modifiers[$title]));
+        }
+
+        if ( $title === '主な機能' ) {
+            mytheme_work_collapse_long_list($dom, $section, $title_node);
+        } elseif ( $title === '技術的ハイライト' ) {
+            mytheme_work_wrap_highlights($dom, $section, $title_node);
+        }
+    }
+
+    $wrapper = $dom->getElementById('mytheme-work-layout');
+    $result['main'] = $wrapper ? mytheme_work_dom_inner_html($wrapper) : $html;
+    return $result;
+}
+
 function mytheme_work_dom_inner_html($node) {
     $html = '';
     foreach ( $node->childNodes as $child ) {
@@ -1923,7 +2106,7 @@ function mytheme_work_flush_rewrite_on_switch() {
 add_action('after_switch_theme', 'mytheme_work_flush_rewrite_on_switch');
 
 function mytheme_work_flush_rewrite_once_after_register() {
-    $version = 'work-rewrite-v4';
+    $version = 'work-rewrite-v5';
     if ( get_option('mytheme_work_rewrite_version') === $version ) return;
 
     flush_rewrite_rules(false);

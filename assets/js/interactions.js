@@ -163,6 +163,10 @@
 
   var init = function () {
     document.querySelectorAll('.filter-tabs').forEach(initFilterTabs);
+    // 開発作品詳細：PCで最初から開いているアコーディオンは、SPでは閉じて縦の長さを抑える
+    if (window.matchMedia && window.matchMedia('(max-width: 768px)').matches) {
+      document.querySelectorAll('details[data-open-wide]').forEach(function (d) { d.open = false; });
+    }
     initAxisLink();
     initReveal();
     initCountUp();

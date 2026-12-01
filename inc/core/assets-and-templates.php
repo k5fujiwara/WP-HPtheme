@@ -166,8 +166,8 @@ function mytheme_assets() {
     $main_js_ver  = file_exists($main_js_path) ? (string) filemtime($main_js_path) : $theme_version;
     wp_enqueue_script('mytheme-main-js', get_template_directory_uri() . $main_js_rel, [], $main_js_ver, mytheme_script_loader_args());
 
-    // トップ・自己紹介・開発作品だけの小さな動き（スクロール表示・連動ハイライト・カウントアップ・タブ絞り込み）
-    if ( is_front_page() || is_page(['about', 'works']) ) {
+    // トップ・自己紹介・開発作品だけの小さな動き（スクロール表示・連動ハイライト・カウントアップ・タブ絞り込み・折りたたみ）
+    if ( is_front_page() || is_page(['about', 'works']) || is_singular('work') ) {
         $ix_js_rel  = mytheme_get_theme_asset_rel_path('/assets/js/interactions', '.js');
         $ix_js_path = $theme_dir . $ix_js_rel;
         if ( file_exists($ix_js_path) ) {

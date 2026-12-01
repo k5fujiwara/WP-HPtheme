@@ -113,6 +113,16 @@ function mytheme_breadcrumb() {
             }
         }
 
+        if ( is_singular('work') ) {
+            $works_page = mytheme_get_page_by_path_cached('works');
+            $works_url = $works_page ? get_permalink($works_page->ID) : home_url('/works/');
+            echo '<li class="breadcrumb__item" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">' .
+                 '<a class="breadcrumb__link" href="' . esc_url($works_url) . '" itemprop="item"><span itemprop="name">開発作品</span></a>' .
+                 '<meta itemprop="position" content="' . $position . '" />' .
+                 '</li>';
+            $position++;
+        }
+
         if ( is_singular('youtube_learning') ) {
             $youtube_learning_archive_url = get_post_type_archive_link('youtube_learning');
             if ( $youtube_learning_archive_url ) {
