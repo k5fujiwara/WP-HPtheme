@@ -273,8 +273,36 @@ function mytheme_beengineer_news_clear_featured_on_status_change($new_status, $o
 }
 add_action('transition_post_status', 'mytheme_beengineer_news_clear_featured_on_status_change', 10, 3);
 
+/**
+ * 一覧の絞り込みタブ（?be_cat=slug => 表示名）
+ */
+function mytheme_get_beengineer_news_filter_tabs() {
+    return [
+        'classroom-initiatives'  => '教室の取り組み',
+        'educational-philosophy' => '教育の考え方',
+        'events-and-activities'  => 'イベントの記録',
+    ];
+}
+
+function mytheme_get_beengineer_news_selected_filter() {
+    $slug = isset($_GET['be_cat']) ? sanitize_title(wp_unslash((string) $_GET['be_cat'])) : '';
+    return array_key_exists($slug, mytheme_get_beengineer_news_filter_tabs()) ? $slug : '';
+}
+
 function mytheme_beengineer_news_exclude_featured_from_archive($query) {
     if ( is_admin() || ! $query->is_main_query() || ! $query->is_post_type_archive('beengineer-news') ) {
+        return;
+    }
+
+    $selected = mytheme_get_beengineer_news_selected_filter();
+    if ( $selected !== '' ) {
+        $query->set('tax_query', [
+            [
+                'taxonomy' => 'beengineer_news_category',
+                'field'    => 'slug',
+                'terms'    => [$selected],
+            ],
+        ]);
         return;
     }
 
