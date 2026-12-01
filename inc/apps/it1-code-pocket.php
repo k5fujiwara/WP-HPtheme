@@ -371,10 +371,11 @@ function mytheme_it1_register_sitemap(): void {
     if ( ! function_exists('wp_register_sitemap_provider') || ! class_exists('WP_Sitemaps_Provider') ) {
         return;
     }
-    wp_register_sitemap_provider('it1', new class extends WP_Sitemaps_Provider {
+    // WordPress のサイトマップURL（wp-sitemap-{name}-{n}.xml）は name に英小文字しか使えない
+    wp_register_sitemap_provider('codepocket', new class extends WP_Sitemaps_Provider {
         public function __construct() {
-            $this->name        = 'it1';
-            $this->object_type = 'it1';
+            $this->name        = 'codepocket';
+            $this->object_type = 'codepocket';
         }
 
         public function get_url_list( $page_num, $object_subtype = '' ) {
