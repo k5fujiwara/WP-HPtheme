@@ -243,11 +243,11 @@ get_header();
                 }
                 ?>
                 <?php // JSが無い環境では全件を表示し、タブは出さない ?>
-                <div class="about-portfolio__tabs" role="tablist" aria-label="制作実績の種類で絞り込み" hidden>
-                    <button type="button" class="about-portfolio__tab is-active" role="tab" aria-selected="true" data-filter="all">すべて<small><?php echo esc_html((string) $about_portfolio_total); ?></small></button>
+                <div class="filter-tabs" role="tablist" aria-label="制作実績の種類で絞り込み" data-filter-items=".about-portfolio__case[data-group]" hidden>
+                    <button type="button" class="filter-tab is-active" role="tab" aria-selected="true" data-filter="all">すべて<small><?php echo esc_html((string) $about_portfolio_total); ?></small></button>
                     <?php foreach ( $about_portfolio_groups as $group_label => $group_cases ) : ?>
                         <?php if ( empty($group_cases) ) continue; ?>
-                        <button type="button" class="about-portfolio__tab" role="tab" aria-selected="false" data-filter="<?php echo esc_attr(sanitize_title($group_label)); ?>"><?php echo esc_html($about_portfolio_tab_labels[$group_label] ?? $group_label); ?><small><?php echo esc_html((string) count($group_cases)); ?></small></button>
+                        <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="<?php echo esc_attr(sanitize_title($group_label)); ?>"><?php echo esc_html($about_portfolio_tab_labels[$group_label] ?? $group_label); ?><small><?php echo esc_html((string) count($group_cases)); ?></small></button>
                     <?php endforeach; ?>
                 </div>
                 <div class="about-portfolio__grid" aria-live="polite">

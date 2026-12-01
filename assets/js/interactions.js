@@ -126,12 +126,11 @@
     nums.forEach(function (el) { io.observe(el); });
   }
 
-  // ---- 自己紹介：制作実績をカテゴリのタブで絞り込む ----
-  function initPortfolioTabs() {
-    var tabs = document.querySelector('.about-portfolio__tabs');
-    if (!tabs) return;
-    var buttons = tabs.querySelectorAll('.about-portfolio__tab');
-    var cases = document.querySelectorAll('.about-portfolio__case[data-group]');
+  // ---- 自己紹介の制作実績／開発作品：カテゴリのタブで絞り込む ----
+  // 対象は data-filter-items のセレクタ（各要素に data-group）
+  function initFilterTabs(tabs) {
+    var buttons = tabs.querySelectorAll('.filter-tab');
+    var cases = document.querySelectorAll(tabs.getAttribute('data-filter-items') || '[data-group]');
 
     buttons.forEach(function (button) {
       button.addEventListener('click', function () {
@@ -163,7 +162,7 @@
   }
 
   var init = function () {
-    initPortfolioTabs();
+    document.querySelectorAll('.filter-tabs').forEach(initFilterTabs);
     initAxisLink();
     initReveal();
     initCountUp();

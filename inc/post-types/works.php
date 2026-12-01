@@ -1866,6 +1866,16 @@ function mytheme_render_work_card($post_id) {
             </div>
         </div>
         <div class="work-info">
+            <?php
+            $work_groups = mytheme_get_work_category_groups();
+            $work_group_title = (string) ($work_groups[(string) ($presentation['category'] ?? '')]['title'] ?? '');
+            ?>
+            <p class="work-meta">
+                <?php if ( $work_group_title !== '' ) : ?>
+                    <span class="work-meta__category"><?php echo esc_html($work_group_title); ?></span>
+                <?php endif; ?>
+                <span class="work-meta__status"><?php echo esc_html((string) $presentation['status']); ?></span>
+            </p>
             <?php // 作品名のリンクをカード全体に広げる（どこを押しても詳細ページへ） ?>
             <h2 class="work-title"><a class="work-title__link" href="<?php echo esc_url($url); ?>"><?php echo esc_html($title); ?></a></h2>
             <?php if ( $description !== '' ) : ?>

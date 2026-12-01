@@ -43,12 +43,24 @@ get_header();
                     $grouped_work_ids[$group_key] = mytheme_sort_work_ids_by_presentation($work_ids);
                 }
             }
+            $works_total = array_sum(array_map('count', $grouped_work_ids));
             ?>
 
-            <div class="works-group-list">
+            <div class="works-toolbar">
+                <div class="filter-tabs works-tabs" role="tablist" aria-label="開発作品の種類で絞り込み" data-filter-items=".works-group[data-group]" hidden>
+                    <button type="button" class="filter-tab is-active" role="tab" aria-selected="true" data-filter="all">すべて<small><?php echo esc_html((string) $works_total); ?></small></button>
+                    <?php foreach ( $work_groups as $group_key => $group ) : ?>
+                        <?php if ( empty($grouped_work_ids[$group_key]) ) continue; ?>
+                        <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="<?php echo esc_attr($group_key); ?>"><?php echo esc_html((string) $group['title']); ?><small><?php echo esc_html((string) count($grouped_work_ids[$group_key])); ?></small></button>
+                    <?php endforeach; ?>
+                </div>
+                <p class="works-count">全<?php echo esc_html((string) $works_total); ?>件</p>
+            </div>
+
+            <div class="works-group-list" aria-live="polite">
                 <?php foreach ( $work_groups as $group_key => $group ) : ?>
                     <?php if ( empty($grouped_work_ids[$group_key]) ) continue; ?>
-                    <section class="works-group works-group--<?php echo esc_attr($group_key); ?>" aria-labelledby="works-group-<?php echo esc_attr($group_key); ?>">
+                    <section class="works-group works-group--<?php echo esc_attr($group_key); ?>" data-group="<?php echo esc_attr($group_key); ?>" aria-labelledby="works-group-<?php echo esc_attr($group_key); ?>">
                         <header class="works-group__header">
                             <h2 id="works-group-<?php echo esc_attr($group_key); ?>" class="works-group__title"><?php echo esc_html((string) $group['title']); ?></h2>
                             <p class="works-group__description"><?php echo esc_html((string) $group['description']); ?></p>
