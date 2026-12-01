@@ -213,6 +213,9 @@
         let desktopNavThreshold = 0;
         const getAdminOffset = () => document.body.classList.contains('admin-bar') ? 32 : 0;
         const getStickyElement = () => {
+            if (headerShell && /^(sticky|fixed)$/.test(getComputedStyle(headerShell).position)) {
+                return headerShell;
+            }
             if (desktopMedia && desktopMedia.matches && siteNav) {
                 return siteNav;
             }

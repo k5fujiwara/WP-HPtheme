@@ -274,6 +274,67 @@ function mytheme_beengineer_news_clear_featured_on_status_change($new_status, $o
 add_action('transition_post_status', 'mytheme_beengineer_news_clear_featured_on_status_change', 10, 3);
 
 /**
+ * 記事本文から目次を作り、公式サイトへの単独ボタン段落を取り除く（ボタンは記事末尾に1か所だけ出す）
+ *
+ * @return array{html:string,toc:array<int,array{id:string,label:string}>,cta_url:string}
+ */
+function mytheme_beengineer_news_prepare_content(string $html): array {
+    $result = ['html' => $html, 'toc' => [], 'cta_url' => 'https://be-engineer.tech/'];
+    if ( trim($html) === '' || ! class_exists('DOMDocument') || ! class_exists('DOMXPath') ) return $result;
+
+    $previous = libxml_use_internal_errors(true);
+    $dom = new DOMDocument('1.0', 'UTF-8');
+    $loaded = $dom->loadHTML('<?xml encoding="utf-8" ?><div id="mytheme-be-news-content">' . $html . '</div>', LIBXML_HTML_NOIMPLIED | LIBXML_HTML_NODEFDTD);
+    libxml_clear_errors();
+    libxml_use_internal_errors($previous);
+    if ( ! $loaded ) return $result;
+
+    $xpath = new DOMXPath($dom);
+    $root = $dom->getElementById('mytheme-be-news-content');
+    if ( ! $root ) return $result;
+
+    foreach ( iterator_to_array($xpath->query('.//a[@href]', $root)) as $link ) {
+        $href = (string) $link->getAttribute('href');
+        $host = (string) wp_parse_url($href, PHP_URL_HOST);
+        $path = (string) wp_parse_url($href, PHP_URL_PATH);
+        if ( $host !== 'be-engineer.tech' || ! in_array($path, ['', '/'], true) ) continue;
+
+        $block = $link->parentNode;
+        if ( ! ( $block instanceof DOMElement ) || ! in_array(strtolower($block->nodeName), ['p', 'div'], true) ) continue;
+        if ( trim($block->textContent) !== trim($link->textContent) ) continue;
+
+        $result['cta_url'] = $href;
+        $block->parentNode->removeChild($block);
+    }
+
+    $level = $xpath->query('.//h2', $root)->length > 0 ? 'h2' : 'h3';
+    $index = 0;
+    foreach ( iterator_to_array($xpath->query('.//h2|.//h3', $root)) as $heading ) {
+        if ( ! ( $heading instanceof DOMElement ) ) continue;
+        $label = trim(preg_replace('/\s+/u', ' ', $heading->textContent));
+        if ( $label === '' ) continue;
+
+        $index++;
+        $id = (string) $heading->getAttribute('id');
+        if ( $id === '' ) {
+            $id = 'section-' . $index;
+            $heading->setAttribute('id', $id);
+        }
+
+        if ( strtolower($heading->nodeName) === $level ) {
+            $result['toc'][] = ['id' => $id, 'label' => $label];
+        }
+    }
+
+    $out = '';
+    foreach ( $root->childNodes as $child ) {
+        $out .= $dom->saveHTML($child);
+    }
+    $result['html'] = $out;
+    return $result;
+}
+
+/**
  * 一覧の絞り込みタブ（?be_cat=slug => 表示名）
  */
 function mytheme_get_beengineer_news_filter_tabs() {
