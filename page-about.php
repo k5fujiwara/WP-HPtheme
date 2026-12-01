@@ -460,10 +460,10 @@ get_header();
                     <?php endif; ?>
 
                     <h3>SNS・外部発信</h3>
-                    <p>サイト内では整理した学習コラムを中心にしています。YouTube・Instagram・X・TikTokでは、中高生から先生まで、図形の動きやクイズを通して、数学・情報Ⅰの「なぜ？」を楽しめるショート動画を発信しています。noteでは、考えている途中や現場で感じたことを書いています。</p>
+                    <p>サイト内では整理した学習コラムを中心にしています。YouTube・X・TikTokでは、中高生から先生まで、図形の動きやクイズを通して、数学・情報Ⅰの「なぜ？」を楽しめるショート動画を発信しています。Instagramでは、一塾講師が読んだ本を紹介しています。「この本、読んでみようかな？」と思っていただけたらうれしいです。noteでは、考えている途中や現場で感じたことを書いています。</p>
                     <ul class="about-sns">
                         <li><a class="about-sns__link" href="https://www.youtube.com/channel/UCneL0l9RfNdLdBJXvc0UZYQ" target="_blank" rel="noopener noreferrer external">YouTube</a></li>
-                        <li><a class="about-sns__link" href="https://www.instagram.com/k5.fujisawa.shonan/" target="_blank" rel="noopener noreferrer external">Instagram</a></li>
+                        <li><a class="about-sns__link" href="https://www.instagram.com/k5_books/" target="_blank" rel="noopener noreferrer external">Instagram</a></li>
                         <li><a class="about-sns__link" href="https://x.com/K5fujisawa" target="_blank" rel="noopener noreferrer external">X（旧Twitter）</a></li>
                         <li><a class="about-sns__link" href="https://www.tiktok.com/@k5fujiwara" target="_blank" rel="noopener noreferrer external">TikTok</a></li>
                         <li><a class="about-sns__link about-sns__link--note" href="https://note.com/k5fujiwara?utm_source=info-study&amp;utm_medium=referral&amp;utm_campaign=about" target="_blank" rel="noopener noreferrer external">note</a></li>

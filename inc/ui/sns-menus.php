@@ -267,7 +267,7 @@ function mytheme_header_sns_links_menu() {
         [
             'key'   => 'instagram',
             'label' => 'Instagram',
-            'url'   => 'https://www.instagram.com/k5.fujisawa.shonan/',
+            'url'   => 'https://www.instagram.com/k5_books/',
             'icon'  => '<svg class="sns-share-dropdown-item__icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm10 2H7a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3zm-5 3.5A5.5 5.5 0 1 1 6.5 13 5.5 5.5 0 0 1 12 7.5zm0 2A3.5 3.5 0 1 0 15.5 13 3.5 3.5 0 0 0 12 9.5zm6.25-2.6a1.1 1.1 0 1 1-1.1-1.1 1.1 1.1 0 0 1 1.1 1.1z"/></svg>',
         ],
         [

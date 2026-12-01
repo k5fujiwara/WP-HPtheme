@@ -285,7 +285,7 @@ function mytheme_structured_data() {
         'sameAs' => [
             'https://note.com/k5fujiwara',
             'https://www.youtube.com/channel/UCneL0l9RfNdLdBJXvc0UZYQ',
-            'https://www.instagram.com/k5.fujisawa.shonan/',
+            'https://www.instagram.com/k5_books/',
             'https://x.com/K5fujisawa',
             'https://www.tiktok.com/@k5fujiwara',
         ],
