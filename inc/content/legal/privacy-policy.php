@@ -7,8 +7,8 @@ if ( ! defined('ABSPATH') ) exit;
  */
 function mytheme_privacy_policy_dates(): array {
     return [
-        'established' => '2026.01.16',
-        'updated'     => '2026.01.16',
+        'established' => '2026-01-16',
+        'updated'     => '2026-12-02',
     ];
 }
 
