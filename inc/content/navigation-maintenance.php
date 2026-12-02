@@ -646,6 +646,7 @@ function mytheme_get_ebooks() {
                 'ja' => [
                     'label'       => '日本語版',
                     'title'       => '伝わらないのは、相手を見ていないからだ',
+                    'theme'       => '観察・対話',
                     'subtitle'    => '塾講師×管理職が教える、情報を引き出す「観察」の作法',
                     'description' => '伝え方の前に必要な、相手を深く観察し情報を読み解く力をまとめた一冊です。塾講師と管理職の実体験をもとに、AI時代にも通用する「知的受信力」と信頼を生む対話の土台を解説します。',
                     'cover'       => 'assets/images/ebook-5.jpg',
@@ -654,6 +655,7 @@ function mytheme_get_ebooks() {
                 'en' => [
                     'label'       => 'English',
                     'title'       => 'Why Your Words Fall Flat',
+                    'theme'       => 'Observation',
                     'subtitle'    => 'The Art of High-Resolution Observation for Leaders and Educators',
                     'description' => 'Before you improve how you speak, you need to observe the person in front of you. Drawing on experience as both an educator and a corporate leader, this book explains how high-resolution observation builds intellectual listening, trust, and stronger communication in the AI era.',
                     'cover'       => 'assets/images/ebook-5-en.jpg',
@@ -668,6 +670,7 @@ function mytheme_get_ebooks() {
                 'ja' => [
                     'label'       => '日本語版',
                     'title'       => '地味な仕事には全て意味がある',
+                    'theme'       => '思考・仕事術',
                     'subtitle'    => '知的体力の鍛え方',
                     'description' => '効率化だけでは得られない「知的体力」を、現場の地道な実践から育てるための一冊です。書く・伝える・やり切るという泥臭い積み重ねが、AI時代でも通用する思考力とキャリアの土台になることを解説します。',
                     'cover'       => 'assets/images/ebook-4.jpg',
@@ -676,6 +679,7 @@ function mytheme_get_ebooks() {
                 'en' => [
                     'label'       => 'English',
                     'title'       => 'Intellectual Stamina',
+                    'theme'       => 'Work Skills',
                     'subtitle'    => 'Why Every Menial Task is a Seed for Future Success: The Blueprint for Mastery in Your Early Career',
                     'description' => 'In the AI era, real growth comes from Intellectual Stamina built through gritty, hands-on work. This book shows why the tasks others avoid can become your greatest advantage and a powerful foundation for long-term leadership.',
                     'cover'       => 'assets/images/ebook-4-en.jpg',
@@ -690,6 +694,7 @@ function mytheme_get_ebooks() {
                 'ja' => [
                     'label'       => '日本語版',
                     'title'       => '最速の学びは「泥臭さ」の中にしかない',
+                    'theme'       => '学習法',
                     'subtitle'    => '塾講師が教える、脳を強制起動させる「4つの基本動作」',
                     'description' => '「学びが続かない」「頭が動かない」を抜け出すための、脳を強制起動させる4つの基本動作をまとめた一冊です。',
                     'cover'       => 'assets/images/ebook-3.jpg',
@@ -698,6 +703,7 @@ function mytheme_get_ebooks() {
                 'en' => [
                     'label'       => 'English',
                     'title'       => 'The Fastest Way to Learn is the Grittiest Way',
+                    'theme'       => 'Learning',
                     'subtitle'    => 'A Cram School Teacher\'s Guide: 4 Physical Actions to Jumpstart Your Brain',
                     'description' => 'Break free from the \"Efficiency Trap\" and rebuild real thinking power through four embodied actions: Write, Read (Double Reading), Vocalize (Self-Lecturing), and Recall (Time Compression). This is not a book of hacks but a practical form for authentic mastery, confidence, and long-term adaptability in the AI era.',
                     'cover'       => 'assets/images/ebook-3-en.jpg',
@@ -712,6 +718,7 @@ function mytheme_get_ebooks() {
                 'ja' => [
                     'label'       => '日本語版',
                     'title'       => '妄想（イメトレ）で「伝える力」は9割変わる。',
+                    'theme'       => 'アウトプット',
                     'subtitle'    => '塾講師の技術をビジネスに転用する「超・アウトプット」の型',
                     'description' => '「教える」視点でアウトプットを回し、妄想（イメトレ）とAI（ChatGPT）を使った壁打ちで、伝える精度を高める実践法をまとめた一冊です。',
                     'cover'       => 'assets/images/ebook-2.jpg',
@@ -720,6 +727,7 @@ function mytheme_get_ebooks() {
                 'en' => [
                     'label'       => 'English',
                     'title'       => 'The Power of Delusional Output',
+                    'theme'       => 'Output',
                     'subtitle'    => 'Transform Your Communication by 90% with Strategic Image Training: The Cram School Master’s Blueprint for Business Success',
                     'description' => 'Input alone is a trap. Shift from a “Student” mindset to a “Teacher” mindset and make your learning visible through “Delusional Output.” This book teaches instructional design, strategic image training, AI-as-student practice (ChatGPT/Gemini), ruthless subtraction, and leadership through education.',
                     'cover'       => 'assets/images/ebook-2-en.jpg',
@@ -734,6 +742,7 @@ function mytheme_get_ebooks() {
                 'ja' => [
                     'label'       => '日本語版',
                     'title'       => 'スマートに働くための『根性』の使い所',
+                    'theme'       => 'マインド・実践',
                     'subtitle'    => '思考を止めた効率化を捨て、圧倒的な『量』で壁を突破する技術',
                     'description' => '「効率化・時短」だけでは突き抜けられない人へ。論理的思考×泥臭い根性で『圧倒的な量』を積み上げ、壁を突破する技術をまとめた一冊です。',
                     'cover'       => 'assets/images/ebook-1.jpg',
@@ -742,6 +751,7 @@ function mytheme_get_ebooks() {
                 'en' => [
                     'label'       => 'English',
                     'title'       => 'Smart Grit',
+                    'theme'       => 'Mindset',
                     'subtitle'    => 'Mastering the Art of Effort: Why Strategic Intensity Trumps Mindless Efficiency',
                     'description' => 'Stop hiding behind “efficiency” and start breaking through. This book shows how strategic intensity and sheer volume build real skill, confidence, and leadership—without burning out. (English translation of the Japanese business book “Smart Grit.”)',
                     'cover'       => 'assets/images/ebook-1-en.jpg',

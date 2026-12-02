@@ -11524,8 +11524,12 @@ body:has(.home-hero) {
 
 .works-page .work-thumbnail__image,
 .works-page .work-thumbnail__link img {
-    object-fit: cover;
-    object-position: center top;
+    object-fit: contain;
+    object-position: center;
+}
+
+.works-page .work-item:hover .work-thumbnail__image {
+    transform: none;
 }
 
 .work-meta {
@@ -13606,5 +13610,330 @@ body.admin-bar .legal-doc-side {
     .page-content a.news-single__back-link {
         display: flex;
         justify-content: center;
+    }
+}
+
+/* ==========================================================================
+ * 電子書籍：2:3の書影＋テーマバッジ。PCは書影と詳細の横並び、SPは書影＋タイトルを上段に
+ * ========================================================================== */
+.ebooks-page .ebooks-page__header {
+    padding-bottom: 20px;
+}
+
+.ebooks-page__intro {
+    align-items: flex-end;
+    display: flex;
+    gap: 16px;
+    justify-content: space-between;
+    margin-top: 12px;
+}
+
+.page-content .ebooks-page__lead {
+    color: var(--ink-2);
+    font-size: 0.95rem;
+    line-height: 1.8;
+    margin: 0;
+    max-width: 36em;
+}
+
+.page-content .ebooks-page__count {
+    color: var(--ink-3);
+    flex: none;
+    font-size: 0.82rem;
+    margin: 0;
+}
+
+.ebooks-toolbar {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+    justify-content: space-between;
+    margin: 0 0 24px;
+}
+
+.ebooks-page .ebooks-lang-switch {
+    gap: 8px;
+    justify-content: flex-start;
+    margin: 0;
+}
+
+.ebooks-page .ebooks-lang-switch .ebooks-lang-switch__btn {
+    align-items: center;
+    background: #fff;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    color: var(--ink);
+    display: inline-flex;
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 700;
+    justify-content: center;
+    min-height: 40px;
+    min-width: 108px;
+    padding: 0 20px;
+    transform: none;
+}
+
+.ebooks-page .ebooks-lang-switch .ebooks-lang-switch__btn:hover {
+    background: #fff;
+    border-color: var(--brand);
+    transform: none;
+}
+
+.ebooks-page .ebooks-lang-switch .ebooks-lang-switch__btn.is-active,
+.ebooks-page .ebooks-lang-switch .ebooks-lang-switch__btn.is-active:hover {
+    background: var(--brand);
+    border-color: var(--brand);
+    color: #fff;
+}
+
+.ebooks-page .ebooks-lang-switch__btn.is-active::before {
+    margin-right: 6px;
+}
+
+.page-content .ebooks-toolbar__note {
+    color: var(--ink-3);
+    font-size: 0.76rem;
+    margin: 0;
+}
+
+.ebook-list {
+    display: grid;
+    gap: 16px;
+}
+
+.ebook-item {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.ebooks-lang-scope[data-ebooks-lang="ja"] .ebook-item__inner[data-lang="ja"],
+.ebooks-lang-scope[data-ebooks-lang="en"] .ebook-item__inner[data-lang="en"] {
+    display: grid;
+}
+
+.ebook-item__inner {
+    align-content: start;
+    grid-template-areas:
+        "media head"
+        "media desc"
+        "media actions";
+    grid-template-columns: 220px minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr;
+}
+
+.ebook-item__media {
+    align-items: center;
+    background: var(--paper);
+    border-right: 1px solid var(--line);
+    display: flex;
+    grid-area: media;
+    justify-content: center;
+    padding: 24px 32px;
+}
+
+.ebook-item__media picture {
+    display: block;
+    width: 100%;
+}
+
+.ebooks-page img.ebook-item__cover {
+    border-radius: 2px;
+    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.18);
+    display: block;
+    height: auto;
+    width: 100%;
+}
+
+.ebook-item__head {
+    grid-area: head;
+    padding: 24px 28px 0;
+}
+
+.page-content .ebook-item__badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0 0 10px;
+}
+
+.ebook-item__badge {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    color: var(--ink-2);
+    font-size: 0.7rem;
+    font-weight: 700;
+    line-height: 1;
+    padding: 4px 7px;
+}
+
+.ebook-item__badge--theme {
+    background: var(--brand);
+    border-color: var(--brand);
+    color: #fff;
+}
+
+.page-content h2.ebook-item__title {
+    border: 0;
+    color: var(--ink);
+    font-family: var(--font-serif);
+    font-size: 1.35rem;
+    line-height: 1.45;
+    margin: 0;
+    padding: 0;
+}
+
+.page-content h2.ebook-item__title::before,
+.page-content h2.ebook-item__title::after {
+    content: none;
+}
+
+.page-content .ebook-item__subtitle {
+    color: var(--brand);
+    font-size: 0.88rem;
+    font-weight: 700;
+    line-height: 1.6;
+    margin: 6px 0 0;
+}
+
+.page-content .ebook-item__description {
+    color: var(--ink-2);
+    font-size: 0.88rem;
+    grid-area: desc;
+    line-height: 1.8;
+    margin: 12px 0 0;
+    padding: 0 28px;
+}
+
+.ebook-item__actions {
+    align-self: end;
+    grid-area: actions;
+    padding: 18px 28px 24px;
+}
+
+.page-content a.ebook-item__btn {
+    align-items: center;
+    background: var(--brand);
+    border-radius: 8px;
+    color: #fff;
+    display: inline-flex;
+    font-size: 0.88rem;
+    font-weight: 700;
+    gap: 8px;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 22px;
+    text-decoration: none;
+}
+
+.page-content a.ebook-item__btn:hover {
+    background: var(--brand-dark);
+    color: #fff;
+}
+
+.ebook-item__btn-icon {
+    border: 1.5px solid currentColor;
+    border-radius: 2px;
+    height: 10px;
+    position: relative;
+    width: 10px;
+}
+
+.ebook-item__btn-icon::after {
+    background: var(--brand);
+    border-right: 1.5px solid currentColor;
+    border-top: 1.5px solid currentColor;
+    content: "";
+    height: 5px;
+    position: absolute;
+    right: -3px;
+    top: -3px;
+    width: 5px;
+}
+
+.page-content a.ebook-item__btn:hover .ebook-item__btn-icon::after {
+    background: var(--brand-dark);
+}
+
+@media (max-width: 767px) {
+    .ebooks-page__lead-more,
+    .page-content .ebooks-toolbar__note {
+        display: none;
+    }
+
+    .ebooks-page .ebooks-page__header {
+        padding-bottom: 14px;
+    }
+
+    .ebooks-page__intro {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .page-content .ebooks-page__count {
+        align-self: flex-end;
+    }
+
+    .ebooks-toolbar {
+        margin-bottom: 16px;
+    }
+
+    .ebooks-page .ebooks-lang-switch {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        width: 100%;
+    }
+
+    .ebooks-page .ebooks-lang-switch .ebooks-lang-switch__btn {
+        min-height: 44px;
+        min-width: 0;
+    }
+
+    .ebook-item__inner {
+        grid-template-areas:
+            "media head"
+            "desc desc"
+            "actions actions";
+        grid-template-columns: 96px minmax(0, 1fr);
+        grid-template-rows: auto;
+    }
+
+    .ebook-item__media {
+        align-items: flex-start;
+        background: transparent;
+        border-right: 0;
+        padding: 16px 0 0 16px;
+    }
+
+    .ebook-item__head {
+        padding: 16px 16px 0 14px;
+    }
+
+    .page-content h2.ebook-item__title {
+        font-size: 1.12rem;
+    }
+
+    .page-content .ebook-item__subtitle {
+        font-size: 0.78rem;
+        line-height: 1.5;
+    }
+
+    .page-content .ebook-item__description {
+        font-size: 0.85rem;
+        margin-top: 14px;
+        padding: 0 16px;
+    }
+
+    .ebook-item__actions {
+        padding: 14px 16px 16px;
+    }
+
+    .page-content a.ebook-item__btn {
+        width: 100%;
     }
 }
