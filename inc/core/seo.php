@@ -34,6 +34,9 @@ function mytheme_seo_is_learning_filter_url(): bool {
     if ( is_post_type_archive('beengineer-news') && isset($_GET['be_cat']) ) {
         return true;
     }
+    if ( is_post_type_archive('news') && isset($_GET['news_cat']) ) {
+        return true;
+    }
     if ( ! ( is_page('learning-column') || is_home() ) ) {
         return false;
     }

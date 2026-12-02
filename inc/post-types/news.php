@@ -128,20 +128,162 @@ function mytheme_get_news_primary_category_label($post_id) {
 /**
  * 表示用タイトル
  *
- * タイトル先頭に手動の【カテゴリ】が入っていても重複しないようにする。
+ * カテゴリはバッジで表示するため、タイトル先頭に手動の【カテゴリ】があれば取り除く。
  */
 function mytheme_get_news_display_title($post_id) {
     $post_id = (int) $post_id;
     $title = get_the_title($post_id);
     $title = is_string($title) ? trim($title) : '';
     $title = preg_replace('/^[\[\【][^\]\】]{1,30}[\]\】]\s*/u', '', $title);
-    $label = mytheme_get_news_primary_category_label($post_id);
 
-    if ( $title === '' ) {
-        return '【' . $label . '】';
+    return $title !== '' ? $title : mytheme_get_news_primary_category_label($post_id);
+}
+
+function mytheme_get_news_category_badge_html($post_id) {
+    $slug = mytheme_get_news_primary_category_slug($post_id);
+    return '<span class="news-badge news-badge--' . esc_attr($slug) . '">' . esc_html(mytheme_get_news_primary_category_label($post_id)) . '</span>';
+}
+
+/**
+ * 一覧の絞り込みタブ（投稿があるカテゴリのみ、表示優先順）
+ *
+ * @return array<string,string> slug => 表示名
+ */
+function mytheme_get_news_filter_tabs() {
+    $terms = get_terms([
+        'taxonomy'   => 'news_category',
+        'hide_empty' => true,
+    ]);
+    if ( ! is_array($terms) ) {
+        return [];
     }
 
-    return '【' . $label . '】' . $title;
+    $priority = array_flip(mytheme_get_news_category_priority());
+    usort($terms, function($a, $b) use ($priority) {
+        return ($priority[$a->slug] ?? 999) <=> ($priority[$b->slug] ?? 999);
+    });
+
+    $tabs = [];
+    foreach ( $terms as $term ) {
+        $tabs[(string) $term->slug] = (string) $term->name;
+    }
+    return $tabs;
+}
+
+function mytheme_get_news_selected_filter() {
+    $slug = isset($_GET['news_cat']) ? sanitize_title(wp_unslash((string) $_GET['news_cat'])) : '';
+    return ( $slug !== '' && term_exists($slug, 'news_category') ) ? $slug : '';
+}
+
+function mytheme_news_filter_archive_query($query) {
+    if ( is_admin() || ! $query->is_main_query() || ! $query->is_post_type_archive('news') ) {
+        return;
+    }
+
+    $selected = mytheme_get_news_selected_filter();
+    if ( $selected === '' ) {
+        return;
+    }
+
+    $query->set('tax_query', [
+        [
+            'taxonomy' => 'news_category',
+            'field'    => 'slug',
+            'terms'    => $selected,
+        ],
+    ]);
+}
+add_action('pre_get_posts', 'mytheme_news_filter_archive_query');
+
+/**
+ * 本文の「〇〇は<a>こちら</a>」段落を案内カード用に取り出す
+ *
+ * @return array{html:string,link:?array{url:string,name:string,title:string}}
+ */
+function mytheme_news_prepare_content(string $html): array {
+    $result = ['html' => $html, 'link' => null];
+    if ( trim($html) === '' || ! class_exists('DOMDocument') ) {
+        return $result;
+    }
+
+    $dom = new DOMDocument();
+    libxml_use_internal_errors(true);
+    $dom->loadHTML('<?xml encoding="utf-8" ?><div id="mytheme-news-root">' . $html . '</div>', LIBXML_HTML_NOIMPLIED | LIBXML_HTML_NODEFDTD);
+    libxml_clear_errors();
+
+    $root = $dom->getElementById('mytheme-news-root');
+    if ( ! $root ) {
+        return $result;
+    }
+
+    $home_host = wp_parse_url(home_url('/'), PHP_URL_HOST);
+    $paragraphs = [];
+    foreach ( $root->getElementsByTagName('p') as $p ) {
+        $paragraphs[] = $p;
+    }
+
+    foreach ( $paragraphs as $p ) {
+        $text = trim(preg_replace('/[\s\x{00a0}]+/u', ' ', $p->textContent));
+        if ( $text === '' && $p->getElementsByTagName('img')->length === 0 ) {
+            $p->parentNode->removeChild($p);
+            continue;
+        }
+
+        $links = $p->getElementsByTagName('a');
+        if ( $result['link'] !== null || $links->length !== 1 ) {
+            continue;
+        }
+
+        $a = $links->item(0);
+        $url = (string) $a->getAttribute('href');
+        if ( wp_parse_url($url, PHP_URL_HOST) !== $home_host ) {
+            continue;
+        }
+        if ( ! preg_match('/^(.*?)(?:は)?\s*' . preg_quote(trim($a->textContent), '/') . '\s*[！!。]*$/u', $text, $m) || mb_strlen($text) > 40 ) {
+            continue;
+        }
+
+        $title = mytheme_news_resolve_link_title($url);
+        $name = trim(preg_replace('/ページ$/u', '', trim($m[1])));
+        if ( $name === '' || $name === '詳細' ) {
+            $name = trim(preg_replace('/（.*?）|\(.*?\)/u', '', $title));
+        }
+        if ( $name === '' ) {
+            continue;
+        }
+
+        $result['link'] = [
+            'url'   => $url,
+            'name'  => $name,
+            'title' => $title !== $name ? $title : '',
+        ];
+        $p->parentNode->removeChild($p);
+    }
+
+    $out = '';
+    foreach ( $root->childNodes as $child ) {
+        $out .= $dom->saveHTML($child);
+    }
+    $result['html'] = $out;
+
+    return $result;
+}
+
+function mytheme_news_resolve_link_title(string $url): string {
+    $post_id = url_to_postid($url);
+    if ( $post_id > 0 ) {
+        return (string) get_the_title($post_id);
+    }
+
+    $path = untrailingslashit((string) wp_parse_url($url, PHP_URL_PATH));
+    foreach ( get_post_types(['public' => true, 'has_archive' => true], 'objects') as $type ) {
+        $archive = get_post_type_archive_link($type->name);
+        if ( $archive && untrailingslashit((string) wp_parse_url($archive, PHP_URL_PATH)) === $path ) {
+            return (string) $type->labels->name;
+        }
+    }
+
+    return '';
 }
 
 /**
@@ -168,10 +310,12 @@ function mytheme_render_news_list_items($query, $args = []) {
         $display_title = mytheme_get_news_display_title($post_id);
         $date_html = '<time class="' . esc_attr((string) $args['date_class']) . '" datetime="' . esc_attr(get_the_date('c')) . '">' . esc_html(get_the_date((string) $args['date_format'])) . '</time>';
         $title_html = '<span class="' . esc_attr((string) $args['title_class']) . '">' . esc_html((string) $display_title) . '</span>';
+        $meta_html = '<span class="news-archive-item__meta">' . $date_html . mytheme_get_news_category_badge_html($post_id) . '</span>';
 
         echo '<li class="' . esc_attr((string) $args['item_class']) . '">';
         echo '<a class="' . esc_attr((string) $args['link_class']) . '" href="' . esc_url(get_permalink()) . '">';
-        echo $args['date_position'] === 'right' ? $title_html . $date_html : $date_html . $title_html;
+        echo $args['date_position'] === 'right' ? $title_html . $meta_html : $meta_html . $title_html;
+        echo '<span class="news-archive-item__arrow" aria-hidden="true"></span>';
         echo '</a>';
         echo '</li>';
     }
