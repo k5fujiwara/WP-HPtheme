@@ -1,6 +1,8 @@
 <?php
 if ( ! defined('ABSPATH') ) exit;
 
+require_once __DIR__ . '/document-layout.php';
+
 /**
  * プライバシーポリシー
  * - 文面の編集はこのファイルだけでOK（項目を足すと目次も自動で増える）
@@ -12,15 +14,11 @@ function mytheme_privacy_policy_dates(): array {
     ];
 }
 
-function mytheme_privacy_policy_external_link(string $url, string $label): string {
-    return '<a href="' . esc_url($url) . '" target="_blank" rel="noopener noreferrer">' . esc_html($label) . '<span class="privacy-external" aria-hidden="true">↗</span><span class="screen-reader-text">（新しいタブで開きます）</span></a>';
-}
-
 /**
  * @return array<int,array{id:string,title:string,html:string}>
  */
 function mytheme_privacy_policy_sections(string $contact_url): array {
-    $link = 'mytheme_privacy_policy_external_link';
+    $link = 'mytheme_legal_external_link';
 
     return [
         [
@@ -55,8 +53,8 @@ function mytheme_privacy_policy_sections(string $contact_url): array {
             'html'  =>
                 '<p>当サイトでは、アクセス解析ツール「Google Analytics」を利用しています。</p>' .
                 '<p>Google Analyticsは、トラフィックデータの収集のためにCookie等を使用します。これらのデータは匿名で収集されており、個人を特定するものではありません。</p>' .
-                '<div class="privacy-note">' .
-                '<p class="privacy-note__title">収集される情報の例</p>' .
+                '<div class="legal-doc-note">' .
+                '<p class="legal-doc-note__title">収集される情報の例</p>' .
                 '<ul>' .
                 '<li>閲覧したページ、滞在時間、参照元（検索/他サイト/SNS等）</li>' .
                 '<li>ブラウザ/OS/端末情報</li>' .
@@ -102,63 +100,10 @@ function mytheme_privacy_policy_sections(string $contact_url): array {
 }
 
 function mytheme_render_privacy_policy_page(): void {
-    $contact_url = function_exists('mytheme_get_page_url_by_path')
-        ? mytheme_get_page_url_by_path('contact', home_url('/contact/'))
-        : home_url('/contact/');
-    $sections = mytheme_privacy_policy_sections($contact_url);
-    $dates = mytheme_privacy_policy_dates();
-
-    $render_toc = static function () use ( $sections ) {
-        ?>
-        <ol class="privacy-toc__list">
-            <?php foreach ( $sections as $i => $section ) : ?>
-                <li class="privacy-toc__item"><a class="privacy-toc__link" href="#<?php echo esc_attr($section['id']); ?>"><span class="privacy-toc__num"><?php echo (int) $i + 1; ?>.</span><?php echo esc_html($section['title']); ?></a></li>
-            <?php endforeach; ?>
-        </ol>
-        <?php
-    };
-    ?>
-    <div class="privacy-layout">
-        <div class="privacy-main">
-            <details class="privacy-toc privacy-toc--inline">
-                <summary class="privacy-toc__summary">目次（全<?php echo count($sections); ?>項目）</summary>
-                <nav class="privacy-toc__nav" aria-label="目次">
-                    <?php $render_toc(); ?>
-                </nav>
-            </details>
-
-            <div class="privacy-card privacy-body">
-                <?php foreach ( $sections as $i => $section ) : ?>
-                    <section class="privacy-section" aria-labelledby="<?php echo esc_attr($section['id']); ?>">
-                        <h2 class="privacy-section__title" id="<?php echo esc_attr($section['id']); ?>"><?php echo esc_html(((int) $i + 1) . '. ' . $section['title']); ?></h2>
-                        <div class="privacy-section__body">
-                            <?php echo $section['html']; // テンプレート内の固定文面 ?>
-                        </div>
-                    </section>
-                <?php endforeach; ?>
-            </div>
-        </div>
-
-        <aside class="privacy-side" aria-label="文書情報と目次">
-            <section class="privacy-card privacy-side__block privacy-side__block--info" aria-labelledby="privacy-info-title">
-                <h2 id="privacy-info-title" class="privacy-side__title">文書情報</h2>
-                <dl class="privacy-info">
-                    <div class="privacy-info__row"><dt>制定日</dt><dd><?php echo esc_html($dates['established']); ?></dd></div>
-                    <div class="privacy-info__row"><dt>最終更新日</dt><dd><?php echo esc_html($dates['updated']); ?></dd></div>
-                </dl>
-            </section>
-
-            <nav class="privacy-card privacy-side__block privacy-toc privacy-toc--side" aria-labelledby="privacy-toc-title">
-                <h2 id="privacy-toc-title" class="privacy-side__title">目次</h2>
-                <?php $render_toc(); ?>
-            </nav>
-
-            <section class="privacy-side__block privacy-contact" aria-labelledby="privacy-contact-title">
-                <h2 id="privacy-contact-title" class="privacy-side__title">お問い合わせ窓口</h2>
-                <p class="privacy-contact__text">内容のご確認や削除のご依頼などは、お問い合わせフォームより受け付けております。</p>
-                <a class="privacy-contact__btn" href="<?php echo esc_url($contact_url); ?>">お問い合わせページへ</a>
-            </section>
-        </aside>
-    </div>
-    <?php
+    mytheme_render_legal_document_page([
+        'lead'         => '当サイト（「' . get_bloginfo('name') . '」、以下「当サイト」）は、個人情報の保護に最大限配慮し、以下のとおりプライバシーポリシーを定めます。',
+        'dates'        => mytheme_privacy_policy_dates(),
+        'sections'     => mytheme_privacy_policy_sections(mytheme_legal_contact_url()),
+        'contact_text' => '内容のご確認や削除のご依頼などは、お問い合わせフォームより受け付けております。',
+    ]);
 }

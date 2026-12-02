@@ -57,22 +57,3 @@ function mytheme_add_legal_bullet_class_to_content($content) {
     return $content;
 }
 add_filter('the_content', 'mytheme_add_legal_bullet_class_to_content', 25);
-
-/**
- * 免責事項 / 広告表記を統一フォーマットで表示（テーマ側テンプレ）
- * - ページ本文の編集内容に依存せず、一貫した体裁で表示する
- */
-function mytheme_render_disclaimer_template($content) {
-    if ( is_admin() ) return $content;
-    if ( ! is_singular('page') ) return $content;
-    if ( ! is_page(['disclaimer', '免責事項 / 広告表記', '免責事項']) ) return $content;
-
-    $contact_url = mytheme_get_page_url_by_path('contact', home_url('/contact/'));
-    require_once get_template_directory() . '/inc/content/legal/disclaimer.php';
-
-    return mytheme_legal_disclaimer_template_html([
-        'site_name'   => get_bloginfo('name'),
-        'contact_url' => $contact_url,
-    ]);
-}
-add_filter('the_content', 'mytheme_render_disclaimer_template', 12);

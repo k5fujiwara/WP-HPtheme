@@ -12801,13 +12801,13 @@ body.admin-bar .project-side {
     }
 }
 /* =====================================================================
- * プライバシーポリシー：PCは本文＋追従サイドバー、SPは日付と折りたたみ目次を冒頭に
+ * 規約系ページ（プライバシーポリシー・免責事項）：PCは本文＋追従サイドバー、SPは日付と折りたたみ目次を冒頭に
  * ===================================================================== */
-.page-content.privacy-page {
+.page-content.legal-doc-page {
     max-width: 1100px;
 }
 
-.privacy-page .privacy-page__lead {
+.legal-doc-page .legal-doc-page__lead {
     color: var(--ink-2);
     font-size: 0.95rem;
     line-height: 1.85;
@@ -12815,11 +12815,11 @@ body.admin-bar .project-side {
     max-width: 38em;
 }
 
-.privacy-page .privacy-page__dates {
+.legal-doc-page .legal-doc-page__dates {
     display: none;
 }
 
-.privacy-layout {
+.legal-doc-layout {
     align-items: start;
     display: grid;
     gap: 24px;
@@ -12827,30 +12827,30 @@ body.admin-bar .project-side {
     margin: 0 0 56px;
 }
 
-.privacy-main {
+.legal-doc-main {
     min-width: 0;
 }
 
-.privacy-card {
+.legal-doc-card {
     background: var(--surface);
     border: 1px solid var(--line);
     border-radius: 10px;
 }
 
-.privacy-body {
+.legal-doc-body {
     padding: 8px 32px 12px;
 }
 
-.privacy-section {
+.legal-doc-section {
     border-bottom: 1px solid var(--line);
     padding: 26px 0 24px;
 }
 
-.privacy-section:last-child {
+.legal-doc-section:last-child {
     border-bottom: 0;
 }
 
-.privacy-page h2.privacy-section__title {
+.legal-doc-page h2.legal-doc-section__title {
     background: none;
     border: 0;
     color: var(--ink);
@@ -12862,64 +12862,64 @@ body.admin-bar .project-side {
     scroll-margin-top: 96px;
 }
 
-body.admin-bar .privacy-page h2.privacy-section__title {
+body.admin-bar .legal-doc-page h2.legal-doc-section__title {
     scroll-margin-top: 128px;
 }
 
-.privacy-page h2.privacy-section__title::before,
-.privacy-page h2.privacy-section__title::after,
-.privacy-page h2.privacy-side__title::before,
-.privacy-page h2.privacy-side__title::after {
+.legal-doc-page h2.legal-doc-section__title::before,
+.legal-doc-page h2.legal-doc-section__title::after,
+.legal-doc-page h2.legal-doc-side__title::before,
+.legal-doc-page h2.legal-doc-side__title::after {
     content: none;
     display: none;
 }
 
-.privacy-section__body {
+.legal-doc-section__body {
     color: var(--ink-2);
     font-size: 0.92rem;
     line-height: 1.9;
     overflow-wrap: anywhere;
 }
 
-.privacy-page .privacy-section__body p {
+.legal-doc-page .legal-doc-section__body p {
     margin: 0 0 10px;
 }
 
-.privacy-page .privacy-section__body p:last-child {
+.legal-doc-page .legal-doc-section__body p:last-child {
     margin-bottom: 0;
 }
 
-.privacy-page .privacy-section__body ul {
+.legal-doc-page .legal-doc-section__body ul {
     list-style: none;
     margin: 0 0 10px;
     padding: 0;
 }
 
-.privacy-page .privacy-section__body li {
+.legal-doc-page .legal-doc-section__body li {
     margin: 0 0 4px;
     padding-left: 1.1em;
     position: relative;
 }
 
-.privacy-page .privacy-section__body li::before {
+.legal-doc-page .legal-doc-section__body li::before {
     color: var(--ink-3);
     content: "•";
     left: 0.15em;
     position: absolute;
 }
 
-.privacy-page .privacy-section__body a {
+.legal-doc-page .legal-doc-section__body a {
     color: var(--ink);
     text-decoration: underline;
     text-underline-offset: 3px;
 }
 
-.privacy-external {
+.legal-doc-external {
     font-size: 0.8em;
     margin-left: 2px;
 }
 
-.privacy-note {
+.legal-doc-note {
     background: var(--paper);
     border: 1px solid var(--line);
     border-radius: 6px;
@@ -12927,19 +12927,19 @@ body.admin-bar .privacy-page h2.privacy-section__title {
     padding: 12px 16px;
 }
 
-.privacy-page .privacy-note__title {
+.legal-doc-page .legal-doc-note__title {
     color: var(--ink);
     font-size: 0.84rem;
     font-weight: 700;
     margin: 0 0 4px;
 }
 
-.privacy-page .privacy-note ul {
+.legal-doc-page .legal-doc-note ul {
     margin: 0;
 }
 
 /* 右サイドバー：文書情報・目次・お問い合わせ導線 */
-.privacy-side {
+.legal-doc-side {
     display: flex;
     flex-direction: column;
     gap: 12px;
@@ -12950,16 +12950,16 @@ body.admin-bar .privacy-page h2.privacy-section__title {
     top: 88px;
 }
 
-body.admin-bar .privacy-side {
+body.admin-bar .legal-doc-side {
     max-height: calc(100vh - 140px);
     top: 120px;
 }
 
-.privacy-side__block {
+.legal-doc-side__block {
     padding: 16px 18px;
 }
 
-.privacy-page h2.privacy-side__title {
+.legal-doc-page h2.legal-doc-side__title {
     background: none;
     border: 0;
     border-bottom: 1px solid var(--line);
@@ -12970,44 +12970,44 @@ body.admin-bar .privacy-side {
     padding: 0 0 8px;
 }
 
-.privacy-page .privacy-info {
+.legal-doc-page .legal-doc-info {
     margin: 0;
 }
 
-.privacy-info__row {
+.legal-doc-info__row {
     display: flex;
     font-size: 0.8rem;
     justify-content: space-between;
     padding: 3px 0;
 }
 
-.privacy-page .privacy-info dt {
+.legal-doc-page .legal-doc-info dt {
     color: var(--ink-2);
     font-weight: 400;
 }
 
-.privacy-page .privacy-info dd {
+.legal-doc-page .legal-doc-info dd {
     color: var(--ink);
     font-family: var(--font-mono);
     margin: 0;
 }
 
-.privacy-page ol.privacy-toc__list {
+.legal-doc-page ol.legal-doc-toc__list {
     list-style: none;
     margin: 0;
     padding: 0;
 }
 
-.privacy-page li.privacy-toc__item {
+.legal-doc-page li.legal-doc-toc__item {
     margin: 0;
     padding: 0;
 }
 
-.privacy-page li.privacy-toc__item::before {
+.legal-doc-page li.legal-doc-toc__item::before {
     content: none;
 }
 
-.privacy-page a.privacy-toc__link {
+.legal-doc-page a.legal-doc-toc__link {
     border-radius: 4px;
     color: var(--ink-2);
     display: flex;
@@ -13018,43 +13018,43 @@ body.admin-bar .privacy-side {
     text-decoration: none;
 }
 
-.privacy-toc__num {
+.legal-doc-toc__num {
     color: var(--ink-3);
     flex: none;
     font-family: var(--font-mono);
     min-width: 1.6em;
 }
 
-.privacy-page a.privacy-toc__link:hover,
-.privacy-page a.privacy-toc__link:focus-visible {
+.legal-doc-page a.legal-doc-toc__link:hover,
+.legal-doc-page a.legal-doc-toc__link:focus-visible {
     background: var(--paper);
     color: var(--ink);
 }
 
-.privacy-toc--inline {
+.legal-doc-toc--inline {
     display: none;
 }
 
-.privacy-contact {
+.legal-doc-contact {
     background: var(--paper);
     border: 1px solid var(--line);
     border-radius: 10px;
 }
 
-.privacy-page .privacy-contact h2.privacy-side__title {
+.legal-doc-page .legal-doc-contact h2.legal-doc-side__title {
     border-bottom: 0;
     margin-bottom: 6px;
     padding-bottom: 0;
 }
 
-.privacy-page .privacy-contact__text {
+.legal-doc-page .legal-doc-contact__text {
     color: var(--ink-2);
     font-size: 0.8rem;
     line-height: 1.7;
     margin: 0 0 12px;
 }
 
-.privacy-page a.privacy-contact__btn {
+.legal-doc-page a.legal-doc-contact__btn {
     align-items: center;
     background: var(--brand-dark, #14213d);
     border-radius: 6px;
@@ -13067,21 +13067,21 @@ body.admin-bar .privacy-side {
     text-decoration: none;
 }
 
-.privacy-page a.privacy-contact__btn:hover {
+.legal-doc-page a.legal-doc-contact__btn:hover {
     background: var(--brand);
 }
 
-.privacy-page a.privacy-contact__btn:focus-visible {
+.legal-doc-page a.legal-doc-contact__btn:focus-visible {
     outline: 3px solid var(--brand);
     outline-offset: 2px;
 }
 
 @media (max-width: 900px) {
-    .privacy-layout {
+    .legal-doc-layout {
         display: block;
     }
 
-    .privacy-side {
+    .legal-doc-side {
         display: block;
         margin-top: 16px;
         max-height: none;
@@ -13089,12 +13089,12 @@ body.admin-bar .privacy-side {
         position: static;
     }
 
-    .privacy-side__block--info,
-    .privacy-toc--side {
+    .legal-doc-side__block--info,
+    .legal-doc-toc--side {
         display: none;
     }
 
-    .privacy-page .privacy-page__dates {
+    .legal-doc-page .legal-doc-page__dates {
         color: var(--ink-2);
         display: block;
         font-family: var(--font-mono);
@@ -13102,7 +13102,7 @@ body.admin-bar .privacy-side {
         margin: 8px 0 0;
     }
 
-    .privacy-toc--inline {
+    .legal-doc-toc--inline {
         background: var(--surface);
         border: 1px solid var(--line);
         border-radius: 10px;
@@ -13110,7 +13110,7 @@ body.admin-bar .privacy-side {
         margin: 0 0 16px;
     }
 
-    .privacy-toc__summary {
+    .legal-doc-toc__summary {
         align-items: center;
         color: var(--ink);
         cursor: pointer;
@@ -13123,11 +13123,11 @@ body.admin-bar .privacy-side {
         padding: 0 16px;
     }
 
-    .privacy-toc__summary::-webkit-details-marker {
+    .legal-doc-toc__summary::-webkit-details-marker {
         display: none;
     }
 
-    .privacy-toc__summary::after {
+    .legal-doc-toc__summary::after {
         border-bottom: 2px solid var(--ink-2);
         border-right: 2px solid var(--ink-2);
         content: "";
@@ -13137,21 +13137,21 @@ body.admin-bar .privacy-side {
         width: 8px;
     }
 
-    .privacy-toc--inline[open] .privacy-toc__summary::after {
+    .legal-doc-toc--inline[open] .legal-doc-toc__summary::after {
         transform: rotate(-135deg) translateY(-2px);
     }
 
-    .privacy-toc__summary:focus-visible {
+    .legal-doc-toc__summary:focus-visible {
         outline: 3px solid var(--brand);
         outline-offset: 2px;
     }
 
-    .privacy-toc--inline .privacy-toc__nav {
+    .legal-doc-toc--inline .legal-doc-toc__nav {
         border-top: 1px dashed var(--line);
         padding: 6px 10px 10px;
     }
 
-    .privacy-page .privacy-toc--inline a.privacy-toc__link {
+    .legal-doc-page .legal-doc-toc--inline a.legal-doc-toc__link {
         font-size: 0.88rem;
         min-height: 40px;
         align-items: center;
@@ -13159,39 +13159,79 @@ body.admin-bar .privacy-side {
 }
 
 @media (max-width: 767px) {
-    .privacy-page .privacy-page__lead {
+    .legal-doc-page .legal-doc-page__lead {
         font-size: 0.88rem;
         line-height: 1.75;
     }
 
-    .privacy-body {
+    .legal-doc-body {
         padding: 4px 18px 8px;
     }
 
-    .privacy-section {
+    .legal-doc-section {
         padding: 20px 0 18px;
     }
 
-    .privacy-page h2.privacy-section__title {
+    .legal-doc-page h2.legal-doc-section__title {
         font-size: 1.1rem;
     }
 
-    .privacy-section__body {
+    .legal-doc-section__body {
         font-size: 0.9rem;
         line-height: 1.85;
     }
 
-    .privacy-side__block {
+    .legal-doc-side__block {
         padding: 16px;
     }
 
-    .privacy-layout {
+    .legal-doc-layout {
         margin-bottom: 40px;
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .privacy-toc__summary::after {
+    .legal-doc-toc__summary::after {
         transition: none;
     }
+}
+.legal-doc-page h2.legal-doc-section__title .legal-doc-badge {
+    background: #fbeeea;
+    border: 1px solid rgba(192, 57, 43, 0.35);
+    border-radius: 4px;
+    color: var(--red-pen);
+    display: inline-block;
+    font-family: var(--font-sans, inherit);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    line-height: 1;
+    margin-left: 6px;
+    padding: 4px 6px;
+    vertical-align: 0.25em;
+}
+
+.legal-doc-page .legal-doc-section__body p.legal-doc-note--notice {
+    align-items: flex-start;
+    color: var(--ink);
+    display: flex;
+    font-size: 0.88rem;
+    gap: 8px;
+    margin: 12px 0 0;
+}
+
+.legal-doc-note--notice::before {
+    align-items: center;
+    border: 1.5px solid currentColor;
+    border-radius: 50%;
+    content: "i";
+    display: inline-flex;
+    font-family: Georgia, serif;
+    flex: none;
+    font-size: 0.7rem;
+    font-weight: 700;
+    height: 16px;
+    justify-content: center;
+    margin-top: 0.3em;
+    width: 16px;
 }
