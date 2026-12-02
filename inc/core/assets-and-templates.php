@@ -185,6 +185,15 @@ function mytheme_assets() {
         }
     }
 
+    // お問い合わせフォーム（入力チェック・ページ内送信）
+    if ( is_page('contact') ) {
+        $cf_js_rel  = mytheme_get_theme_asset_rel_path('/assets/js/contact-form', '.js');
+        $cf_js_path = $theme_dir . $cf_js_rel;
+        if ( file_exists($cf_js_path) ) {
+            wp_enqueue_script('mytheme-contact-form', get_template_directory_uri() . $cf_js_rel, [], (string) filemtime($cf_js_path), mytheme_script_loader_args());
+        }
+    }
+
     // 辞書アーカイブ専用JS（モーダル）
     if ( is_post_type_archive('dictionary') ) {
         $dic_js_rel  = mytheme_get_theme_asset_rel_path('/assets/js/dictionary', '.js');

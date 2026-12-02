@@ -59,26 +59,6 @@ function mytheme_add_legal_bullet_class_to_content($content) {
 add_filter('the_content', 'mytheme_add_legal_bullet_class_to_content', 25);
 
 /**
- * お問い合わせを統一フォーマットで表示（テーマ側テンプレ）
- * - Contact Form 7 があれば自動でフォームを埋め込む（未作成なら案内）
- */
-function mytheme_render_contact_template($content) {
-    if ( is_admin() ) return $content;
-    if ( ! is_singular('page') ) return $content;
-    if ( ! is_page(['contact', 'お問い合わせ']) ) return $content;
-    require_once get_template_directory() . '/inc/content/legal/contact.php';
-
-    $privacy_url = mytheme_get_page_url_by_path('privacy-policy', home_url('/privacy-policy/'));
-
-    return mytheme_legal_contact_template_html([
-        'site_name'   => get_bloginfo('name'),
-        'privacy_url' => $privacy_url,
-        'original'    => (string) $content,
-    ]);
-}
-add_filter('the_content', 'mytheme_render_contact_template', 12);
-
-/**
  * プライバシーポリシーを統一フォーマットで表示（テーマ側テンプレ）
  * - ページ本文の編集内容に依存せず、一貫した体裁で表示する
  * - 変更したい場合は、この関数内の文面を編集してください
