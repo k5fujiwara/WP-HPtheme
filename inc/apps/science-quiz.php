@@ -443,12 +443,17 @@ function mytheme_render_quiz_app_header(string $current, string $app_title): voi
         'japanese-quiz'   => ['label' => '国語クイズ', 'url' => $page_url('japanese-quiz')],
         'it1-code-pocket' => ['label' => '情報Ⅰ', 'url' => function_exists('mytheme_it1_home_url') ? mytheme_it1_home_url() : home_url('/it1-code-pocket/')],
     ];
+    $icons = [
+        'science-quiz'  => '<path d="M9 3h6M10 3v6.2L4.6 18.4A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.4-2.6L14 9.2V3M7.4 15h9.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+        'japanese-quiz' => '<path d="M12 6.5C10.3 5.2 7.8 4.6 4 4.6v13.6c3.8 0 6.3.6 8 1.9 1.7-1.3 4.2-1.9 8-1.9V4.6c-3.8 0-6.3.6-8 1.9Zm0 0v13.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+    ];
+    $icon = $icons[$current] ?? $icons['science-quiz'];
     ?>
     <div class="site-header-shell qz-header-shell">
         <header class="qz-header" role="banner">
             <div class="qz-header__inner">
                 <a class="qz-brand" href="<?php echo esc_url(home_url('/')); ?>" rel="home">
-                    <svg class="qz-brand__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 3h6M10 3v6.2L4.6 18.4A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.4-2.6L14 9.2V3M7.4 15h9.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <svg class="qz-brand__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><?php echo $icon; ?></svg>
                     <span class="qz-brand__text">
                         <span class="qz-brand__site"><?php bloginfo('name'); ?></span>
                         <span class="qz-brand__sub">学習ツール ／ 4択演習</span>

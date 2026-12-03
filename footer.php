@@ -123,7 +123,7 @@
     </div>
 
 </footer>
-<?php elseif ( is_page('science-quiz') && function_exists('mytheme_render_quiz_app_footer') ) : ?>
+<?php elseif ( is_page(['science-quiz', 'japanese-quiz']) && function_exists('mytheme_render_quiz_app_footer') ) : ?>
 <?php mytheme_render_quiz_app_footer(); ?>
 <?php endif; ?>
 

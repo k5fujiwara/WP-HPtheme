@@ -129,7 +129,7 @@
 
   function resetToSetup(confirmIfPlaying) {
     if (confirmIfPlaying && !playEl.hidden) {
-      if (!window.confirm('選択画面に戻ります。今までの解答は消えます。よろしいですか？')) {
+      if (!window.confirm('出題を中断して設定画面に戻ります。ここまでの解答は消えます。よろしいですか？')) {
         return;
       }
     }
@@ -244,9 +244,10 @@
     if (summaryEl) {
       const grade = currentGrade();
       const unit = currentUnit();
-      summaryEl.textContent = grade && unit
-        ? '選択中：' + (grade.short || grade.label) + ' ／ ' + unit.label + ' ／ ' + state.count + '問'
-        : '';
+      const gradeField = root.querySelector('[data-sq-grade-field]');
+      const parts = grade && unit ? [unit.label, state.count + '問'] : [];
+      if (parts.length && !(gradeField && gradeField.hidden)) parts.unshift(grade.short || grade.label);
+      summaryEl.textContent = parts.length ? '選択中：' + parts.join(' ／ ') : '';
     }
   }
 
@@ -387,7 +388,7 @@
       head.appendChild(el('span', 'sq-review-num sq-only-pc', '第' + (n + 1) + '問'));
       article.appendChild(head);
 
-      const q = el('p', 'sq-review-q', (n + 1) + '. ' + (item.prompt ? item.prompt + '　' + item.question : item.question));
+      const q = el('p', 'sq-review-q', (n + 1) + '. ' + item.question);
       article.appendChild(q);
 
       const choiceText = function (i) {

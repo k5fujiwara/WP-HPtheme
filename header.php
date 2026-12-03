@@ -103,7 +103,7 @@
         }
         <?php if ( function_exists('mytheme_is_quiz_page') && mytheme_is_quiz_page() ) : ?>
         <?php
-        $quiz_paper = is_page('japanese-quiz') ? '#f3e6d8' : '#faf7f1';
+        $quiz_paper = '#faf7f1';
         $quiz_accent = is_page('japanese-quiz') ? '#9a3b32' : '#1f6b4a';
         ?>
         .site-body{background:<?php echo $quiz_paper; ?>!important}
@@ -147,6 +147,8 @@
     
     <?php if ( is_page('science-quiz') && function_exists('mytheme_render_quiz_app_header') ) : ?>
     <?php mytheme_render_quiz_app_header('science-quiz', '中学理科クイズ'); ?>
+    <?php elseif ( is_page('japanese-quiz') && function_exists('mytheme_render_quiz_app_header') ) : ?>
+    <?php mytheme_render_quiz_app_header('japanese-quiz', '中学国語クイズ'); ?>
     <?php else : ?>
     <div class="site-header-shell">
         <div class="container site-header-bar">

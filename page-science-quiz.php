@@ -53,7 +53,7 @@ get_header();
         </div>
         <p class="sq-visually-hidden" data-sq-feedback aria-live="polite"></p>
         <div class="sq-actions">
-            <button type="button" class="sq-btn sq-btn--ghost" data-sq-again>選びなおす</button>
+            <button type="button" class="sq-btn sq-btn--ghost" data-sq-again>← 設定に戻る</button>
             <button type="button" class="sq-next" data-sq-next disabled>次の問題へ</button>
         </div>
     </section>

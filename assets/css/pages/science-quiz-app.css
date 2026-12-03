@@ -1136,3 +1136,43 @@
     padding: 14px 16px;
   }
 }
+
+/* 国語クイズ */
+.japanese-quiz-app {
+  --qz-teal: #a5402f;
+}
+
+.sq--japanese [data-sq-units] {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.sq-field[hidden] {
+  display: none;
+}
+
+.sq--japanese .sq-review-answer:not(.is-wrong) {
+  color: var(--qz-green);
+}
+
+.sq--japanese .sq-question-prompt {
+  font-family: var(--qz-sans);
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--qz-ink-2);
+  margin-bottom: 4px;
+}
+
+.sq--japanese .sq-question-meaning {
+  font-size: 1.3rem;
+  line-height: 1.55;
+}
+
+@media (max-width: 640px) {
+  .sq--japanese [data-sq-units] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .sq--japanese .sq-question-meaning {
+    font-size: 1.15rem;
+  }
+}
