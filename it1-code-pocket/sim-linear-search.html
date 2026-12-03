@@ -119,8 +119,9 @@
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/simulation.css">
   <link rel="stylesheet" href="css/tailwind.css">
+  <link rel="stylesheet" href="css/top.css">
 </head>
-<body data-theme="simple">
+<body data-theme="simple" class="it1-top-page it1-sub-page it1-sim-page">
 
   <header class="themed-header sticky top-0 z-50 px-4 py-3 flex items-center justify-between gap-2">
     <div class="header-brand flex items-center gap-2 min-w-0">
@@ -129,7 +130,7 @@
     </div>
   </header>
 
-  <main class="notation-shell max-w-5xl mx-auto px-4 pb-8 pt-4">
+  <main class="it1-page it1-sim">
 
     <nav class="sim-breadcrumb" aria-label="パンくずリスト">
       <a href="index.html">トップ</a>
@@ -139,19 +140,20 @@
       <span aria-current="page">線形探索シミュレーター</span>
     </nav>
 
-    <section class="themed-card p-4 mb-4">
-      <h1 class="text-xl font-bold mb-2">線形探索シミュレーター</h1>
-      <p class="themed-text-muted text-sm leading-relaxed">
+    <section class="it1-panel it1-page-hero sim-hero">
+      <p class="sim-hero__badge"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 8.5v7l5.5-3.5z" fill="currentColor"/></svg>アルゴリズム・シミュレーター</p>
+      <h1 class="it1-page-hero__title">線形探索シミュレーター</h1>
+      <p class="it1-page-hero__lead">
         線形探索（逐次探索）は、配列の先頭から順番に1つずつ値を比べていく、もっとも基本的な探索です。
         <strong>要素数（4〜10個）と場面を選び、1ステップずつ止めて</strong>動きを確認できます。
       </p>
     </section>
 
     <!-- ============ シミュレーター ============ -->
-    <section class="themed-card sim-panel mb-4" aria-labelledby="sim-heading">
-      <h2 id="sim-heading" class="sim-panel-title">動きを1ステップずつ確認する</h2>
+    <section class="it1-panel sim-panel" aria-labelledby="sim-heading">
+      <h2 id="sim-heading" class="sim-panel-title"><span class="sim-panel-title__icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 4l12 8-12 8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span>動きを1ステップずつ確認する</h2>
 
-      <!-- どちらのタブでも共通で使う設定 -->
+      <!-- 共通の設定 -->
       <div class="sim-setup">
         <div class="sim-setup-row sim-setup-row-stack">
           <span class="sim-setup-label" id="sim-length-label">要素数（個）</span>
@@ -186,16 +188,8 @@
 
       </div>
 
-      <!-- 表示の切り替え（画面が広いときは両方並ぶのでタブは出ない） -->
-      <div class="sim-view-tabs" data-sim-view-tabs role="tablist" aria-label="表示を切り替え">
-        <button type="button" class="sim-view-tab" role="tab" id="viewtab-array"
-                aria-controls="view-array" aria-selected="true">配列の動き</button>
-        <button type="button" class="sim-view-tab" role="tab" id="viewtab-code"
-                aria-controls="view-code" aria-selected="false">実行中のコード</button>
-      </div>
-
       <div class="sim-view">
-        <div class="sim-view-panel" id="view-array" role="tabpanel" aria-labelledby="viewtab-array">
+        <div class="sim-view-panel" id="view-array">
           <div class="sim-board">
             <div class="sim-board-head">
               <span class="sim-board-title">配列 Nums</span>
@@ -216,7 +210,7 @@
           </div>
         </div>
 
-        <div class="sim-view-panel" id="view-code" role="tabpanel" aria-labelledby="viewtab-code" hidden>
+        <div class="sim-view-panel" id="view-code">
           <pre class="sim-code" id="sim-code" aria-label="実行中の擬似コード"></pre>
         </div>
       </div>
@@ -289,7 +283,7 @@
     </section>
 
     <!-- ============ 解説 ============ -->
-    <section class="themed-card p-4 mb-4 sim-doc">
+    <section class="it1-panel sim-doc">
       <p class="sim-kicker">ALGORITHM</p>
       <h2>線形探索とは何をしているか</h2>
       <p>
@@ -358,7 +352,7 @@
     </section>
 
     <!-- ============ コード ============ -->
-    <section class="themed-card p-4 mb-4 sim-doc">
+    <section class="it1-panel sim-doc">
       <p class="sim-kicker">CODE</p>
       <h2>3つの書き方で見る線形探索</h2>
       <p>
@@ -417,7 +411,7 @@ console.log(pos);</pre>
     </section>
 
     <!-- ============ 計算量 ============ -->
-    <section class="themed-card p-4 mb-4 sim-doc">
+    <section class="it1-panel sim-doc">
       <p class="sim-kicker">COST</p>
       <h2>比較回数と計算量</h2>
       <p>
@@ -470,7 +464,7 @@ console.log(pos);</pre>
     </section>
 
     <!-- ============ 出題ポイント ============ -->
-    <section class="themed-card p-4 mb-4 sim-doc">
+    <section class="it1-panel sim-doc">
       <p class="sim-kicker">EXAM POINT</p>
       <h2>共通テスト「情報Ⅰ」での出題ポイント</h2>
       <p>
@@ -487,54 +481,53 @@ console.log(pos);</pre>
         <strong>トレース問題のコツ：</strong>紙の上に <code>i</code> と <code>pos</code> の欄を作り、1行ずつ値を書き換えていくのが一番確実です。
         上のシミュレーターは、その手作業を画面上でやっているだけです。まず自分で予測し、その後シミュレーターで答え合わせすると力がつきます。
       </div>
-    </section>
 
-    <!-- ============ よくある間違い ============ -->
-    <section class="themed-card p-4 mb-4 sim-doc">
-      <p class="sim-kicker">MISTAKES</p>
-      <h2>よくある間違い</h2>
-      <div class="sim-table-wrap">
-        <table class="sim-table">
-          <thead>
-            <tr>
-              <th scope="col">間違い</th>
-              <th scope="col">何が起きるか</th>
-              <th scope="col">正しくは</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <th scope="row">繰り返しを「要素数まで」にする</th>
-              <td data-label="何が起きるか">存在しない添字 n を参照してエラーになる</td>
-              <td data-label="正しくは">「要素数 - 1 まで」にする</td>
-            </tr>
-            <tr>
-              <th scope="row">pos の初期値を 0 にする</th>
-              <td data-label="何が起きるか">先頭で見つかった場合と見つからない場合を区別できない</td>
-              <td data-label="正しくは">添字にあり得ない -1 を使う</td>
-            </tr>
-            <tr>
-              <th scope="row">条件に pos == -1 を入れ忘れる</th>
-              <td data-label="何が起きるか">同じ値が複数あると、最後の位置で上書きされる</td>
-              <td data-label="正しくは">最初の位置が必要なら条件を足す、または繰り返しを抜ける</td>
-            </tr>
-            <tr>
-              <th scope="row">整列済みでないと使えないと思う</th>
-              <td data-label="何が起きるか">使える場面で選択肢から外してしまう</td>
-              <td data-label="正しくは">整列が前提なのは二分探索だけ</td>
-            </tr>
-            <tr>
-              <th scope="row">見つけた後も比較回数を数え続ける</th>
-              <td data-label="何が起きるか">繰り返しを抜けるコードで比較回数を多く答えてしまう</td>
-              <td data-label="正しくは">抜ける処理があれば、そこで数えるのを止める</td>
-            </tr>
-          </tbody>
-        </table>
+      <div class="sim-doc-sub">
+        <p class="sim-kicker">MISTAKES</p>
+        <h3 class="sim-doc-subtitle">よくある間違い</h3>
+        <div class="sim-table-wrap">
+          <table class="sim-table">
+            <thead>
+              <tr>
+                <th scope="col">間違い</th>
+                <th scope="col">何が起きるか</th>
+                <th scope="col">正しくは</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">繰り返しを「要素数まで」にする</th>
+                <td data-label="何が起きるか">存在しない添字 n を参照してエラーになる</td>
+                <td data-label="正しくは">「要素数 - 1 まで」にする</td>
+              </tr>
+              <tr>
+                <th scope="row">pos の初期値を 0 にする</th>
+                <td data-label="何が起きるか">先頭で見つかった場合と見つからない場合を区別できない</td>
+                <td data-label="正しくは">添字にあり得ない -1 を使う</td>
+              </tr>
+              <tr>
+                <th scope="row">条件に pos == -1 を入れ忘れる</th>
+                <td data-label="何が起きるか">同じ値が複数あると、最後の位置で上書きされる</td>
+                <td data-label="正しくは">最初の位置が必要なら条件を足す、または繰り返しを抜ける</td>
+              </tr>
+              <tr>
+                <th scope="row">整列済みでないと使えないと思う</th>
+                <td data-label="何が起きるか">使える場面で選択肢から外してしまう</td>
+                <td data-label="正しくは">整列が前提なのは二分探索だけ</td>
+              </tr>
+              <tr>
+                <th scope="row">見つけた後も比較回数を数え続ける</th>
+                <td data-label="何が起きるか">繰り返しを抜けるコードで比較回数を多く答えてしまう</td>
+                <td data-label="正しくは">抜ける処理があれば、そこで数えるのを止める</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </div>
     </section>
 
     <!-- ============ 理解度チェック ============ -->
-    <section class="themed-card p-4 mb-4 sim-doc">
+    <section class="it1-panel sim-doc">
       <p class="sim-kicker">CHECK</p>
       <h2>理解度チェック</h2>
       <p>まず自分で考え、答えを開く前に上のシミュレーターで確かめてみてください。</p>
@@ -576,9 +569,9 @@ console.log(pos);</pre>
     </section>
 
     <!-- ============ 関連ページ ============ -->
-    <section class="themed-card p-4">
-      <h2 class="text-lg font-bold mb-3">次に確認したいアルゴリズム</h2>
-      <div class="sim-next-grid mb-3">
+    <section class="it1-panel sim-related">
+      <h2 class="sim-related__title">次に確認したいアルゴリズム</h2>
+      <div class="sim-next-grid">
         <a href="sim-binary-search.html" class="sim-next-card">
           <span class="sim-next-title">二分探索</span>
           <span class="sim-next-desc">整列済みの配列を半分ずつ絞る。線形探索との前提条件の違いを確認</span>
@@ -588,12 +581,12 @@ console.log(pos);</pre>
           <span class="sim-next-desc">隣どうしを比べて並べ替える。探索の前段になる整列</span>
         </a>
       </div>
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-        <a href="algorithms.html" class="themed-btn-secondary block w-full py-3 px-4 text-sm font-bold">重要アルゴリズム解説の一覧</a>
-        <a href="study-guide.html" class="themed-btn-secondary block w-full py-3 px-4 text-sm font-bold">情報Ⅰ 第3問の勉強法</a>
-        <a href="dncl-guide.html" class="themed-btn-secondary block w-full py-3 px-4 text-sm font-bold">DNCL表記の読み方</a>
-        <a href="index.html" class="themed-btn-secondary block w-full py-3 px-4 text-sm font-bold">問題を解いて確認する</a>
-      </div>
+      <nav class="it1-linklist it1-linklist--2col sim-related__links" aria-label="関連ページ">
+        <a href="algorithms.html" class="it1-row">重要アルゴリズム解説の一覧</a>
+        <a href="study-guide.html" class="it1-row">情報Ⅰ 第3問の勉強法</a>
+        <a href="dncl-guide.html" class="it1-row">DNCL表記の読み方</a>
+        <a href="index.html" class="it1-row">問題を解いて確認する</a>
+      </nav>
     </section>
   </main>
 

@@ -29,8 +29,9 @@
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/simulation.css">
   <link rel="stylesheet" href="css/tailwind.css">
+  <link rel="stylesheet" href="css/top.css">
 </head>
-<body data-theme="simple">
+<body data-theme="simple" class="it1-top-page it1-sub-page">
 
   <header class="themed-header sticky top-0 z-50 px-4 py-3 flex items-center justify-between gap-2">
     <div class="header-brand flex items-center gap-2 min-w-0">
@@ -39,15 +40,19 @@
     </div>
   </header>
 
-  <main class="notation-shell max-w-5xl mx-auto px-4 pb-8 pt-4">
-    <section class="themed-card p-4 mb-4">
-      <h1 class="text-xl font-bold mb-1">共通テスト用プログラム表記の解説</h1>
-      <p class="themed-text-muted text-sm leading-relaxed">
+  <main class="it1-page">
+    <a href="index.html" class="it1-backlink">← 情報Ⅰ 対策TOPへ戻る</a>
+
+    <section class="it1-panel it1-page-hero it1-syntax-hero">
+      <p class="it1-page-hero__kicker">IT1-CODE-POCKET ／ SYNTAX</p>
+      <h1 class="it1-page-hero__title">共通テスト用プログラム表記の解説</h1>
+      <p class="it1-page-hero__lead">
         共通テスト「情報Ⅰ」で使われるプログラム表記を、コード例と実行結果で確認できます。
+        「実行して確認」を押すと、処理の流れと出力が表示されます。
       </p>
     </section>
 
-    <nav class="notation-nav themed-card p-3 mb-4">
+    <nav class="it1-panel it1-syntax-nav" aria-label="項目へ移動">
       <a href="#vars">1 変数</a>
       <a href="#strings">2 文字列</a>
       <a href="#assign">3 代入文</a>
@@ -60,129 +65,169 @@
       <a href="#comment">10 コメント</a>
     </nav>
 
-    <section class="notation-grid">
-      <article class="notation-card themed-card" id="vars">
-        <h2>1 変数</h2>
-        <p>変数は「値を入れておく箱」です。配列名は先頭を大文字にし、添字は特に説明がなければ0から数えます。</p>
-        <pre class="code-block">ninzu = 4
+    <section class="it1-algo-grid it1-syntax-grid" aria-label="プログラム表記の10項目">
+      <article class="it1-algo it1-syntax" id="vars">
+        <div class="it1-algo__head">
+          <span class="it1-algo__num">1</span>
+          <h2 class="it1-algo__title">変数</h2>
+          <span class="it1-syntax__badge">実行中</span>
+        </div>
+        <p class="it1-algo__summary">変数は「値を入れておく箱」です。配列名は先頭を大文字にし、添字は特に説明がなければ0から数えます。</p>
+        <pre class="it1-code">ninzu = 4
 total_score = 320
 Scores = [72, 81, 95, 88]
 表示する(Scores[2])</pre>
-        <button class="notation-run-btn themed-btn-primary" onclick="runExample('vars')">実行して確認</button>
-        <pre class="notation-output" id="output-vars"></pre>
+        <button type="button" class="it1-syntax__run" data-notation-run="vars" aria-expanded="false" aria-controls="output-vars">実行して確認</button>
+        <div class="it1-syntax__result" id="output-vars" hidden></div>
       </article>
 
-      <article class="notation-card themed-card" id="strings">
-        <h2>2 文字列</h2>
-        <p>文字列はダブルクォーテーションで囲みます。+ を使うと、文字列をつなげて1つの文にできます。</p>
-        <pre class="code-block">unit = "第3問"
+      <article class="it1-algo it1-syntax" id="strings">
+        <div class="it1-algo__head">
+          <span class="it1-algo__num">2</span>
+          <h2 class="it1-algo__title">文字列</h2>
+          <span class="it1-syntax__badge">実行中</span>
+        </div>
+        <p class="it1-algo__summary">文字列はダブルクォーテーションで囲みます。+ を使うと、文字列をつなげて1つの文にできます。</p>
+        <pre class="it1-code">unit = "第3問"
 topic = "アルゴリズム"
 message = unit + "は" + topic
 表示する(message)</pre>
-        <button class="notation-run-btn themed-btn-primary" onclick="runExample('strings')">実行して確認</button>
-        <pre class="notation-output" id="output-strings"></pre>
+        <button type="button" class="it1-syntax__run" data-notation-run="strings" aria-expanded="false" aria-controls="output-strings">実行して確認</button>
+        <div class="it1-syntax__result" id="output-strings" hidden></div>
       </article>
 
-      <article class="notation-card themed-card" id="assign">
-        <h2>3 代入文</h2>
-        <p>= は「等しい」ではなく、右側の計算結果を左側に入れるという意味で使われます。</p>
-        <pre class="code-block">price = 120
+      <article class="it1-algo it1-syntax" id="assign">
+        <div class="it1-algo__head">
+          <span class="it1-algo__num">3</span>
+          <h2 class="it1-algo__title">代入文</h2>
+          <span class="it1-syntax__badge">実行中</span>
+        </div>
+        <p class="it1-algo__summary">= は「等しい」ではなく、右側の計算結果を左側に入れるという意味で使われます。</p>
+        <pre class="it1-code">price = 120
 count = 5
 total = price * count
 表示する(total)</pre>
-        <button class="notation-run-btn themed-btn-primary" onclick="runExample('assign')">実行して確認</button>
-        <pre class="notation-output" id="output-assign"></pre>
+        <button type="button" class="it1-syntax__run" data-notation-run="assign" aria-expanded="false" aria-controls="output-assign">実行して確認</button>
+        <div class="it1-syntax__result" id="output-assign" hidden></div>
       </article>
 
-      <article class="notation-card themed-card" id="arithmetic">
-        <h2>4 算術演算</h2>
-        <p>整数の割り算では、商だけを取り出す ÷ と、余りを取り出す ％ を区別します。</p>
-        <pre class="code-block">cards = 23
+      <article class="it1-algo it1-syntax" id="arithmetic">
+        <div class="it1-algo__head">
+          <span class="it1-algo__num">4</span>
+          <h2 class="it1-algo__title">算術演算</h2>
+          <span class="it1-syntax__badge">実行中</span>
+        </div>
+        <p class="it1-algo__summary">整数の割り算では、商だけを取り出す ÷ と、余りを取り出す ％ を区別します。</p>
+        <pre class="it1-code">cards = 23
 表示する(cards ÷ 4)
 表示する(cards ％ 4)
 表示する(3 ** 2)</pre>
-        <button class="notation-run-btn themed-btn-primary" onclick="runExample('arithmetic')">実行して確認</button>
-        <pre class="notation-output" id="output-arithmetic"></pre>
+        <button type="button" class="it1-syntax__run" data-notation-run="arithmetic" aria-expanded="false" aria-controls="output-arithmetic">実行して確認</button>
+        <div class="it1-syntax__result" id="output-arithmetic" hidden></div>
       </article>
 
-      <article class="notation-card themed-card" id="compare">
-        <h2>5 比較演算</h2>
-        <p>比較演算の結果は True または False になります。条件分岐の判断材料になります。</p>
-        <pre class="code-block">score = 68
+      <article class="it1-algo it1-syntax" id="compare">
+        <div class="it1-algo__head">
+          <span class="it1-algo__num">5</span>
+          <h2 class="it1-algo__title">比較演算</h2>
+          <span class="it1-syntax__badge">実行中</span>
+        </div>
+        <p class="it1-algo__summary">比較演算の結果は True または False になります。条件分岐の判断材料になります。</p>
+        <pre class="it1-code">score = 68
 表示する(score >= 60)
 表示する(score == 100)
 表示する(score != 0)</pre>
-        <button class="notation-run-btn themed-btn-primary" onclick="runExample('compare')">実行して確認</button>
-        <pre class="notation-output" id="output-compare"></pre>
+        <button type="button" class="it1-syntax__run" data-notation-run="compare" aria-expanded="false" aria-controls="output-compare">実行して確認</button>
+        <div class="it1-syntax__result" id="output-compare" hidden></div>
       </article>
 
-      <article class="notation-card themed-card" id="logic">
-        <h2>6 論理演算</h2>
-        <p>複数の条件を組み合わせたいときに使います。範囲判定や例外判定でよく登場します。</p>
-        <pre class="code-block">age = 16
+      <article class="it1-algo it1-syntax" id="logic">
+        <div class="it1-algo__head">
+          <span class="it1-algo__num">6</span>
+          <h2 class="it1-algo__title">論理演算</h2>
+          <span class="it1-syntax__badge">実行中</span>
+        </div>
+        <p class="it1-algo__summary">複数の条件を組み合わせたいときに使います。範囲判定や例外判定でよく登場します。</p>
+        <pre class="it1-code">age = 16
 point = 42
 表示する(age >= 15 and point >= 40)
 表示する(age < 15 or point >= 50)
 表示する(not point < 40)</pre>
-        <button class="notation-run-btn themed-btn-primary" onclick="runExample('logic')">実行して確認</button>
-        <pre class="notation-output" id="output-logic"></pre>
+        <button type="button" class="it1-syntax__run" data-notation-run="logic" aria-expanded="false" aria-controls="output-logic">実行して確認</button>
+        <div class="it1-syntax__result" id="output-logic" hidden></div>
       </article>
 
-      <article class="notation-card themed-card" id="functions">
-        <h2>7 関数</h2>
-        <p>関数は決まった処理をまとめたものです。要素数(...) は配列の中身が何個あるかを返します。</p>
-        <pre class="code-block">Temps = [24, 27, 25, 29, 26]
+      <article class="it1-algo it1-syntax" id="functions">
+        <div class="it1-algo__head">
+          <span class="it1-algo__num">7</span>
+          <h2 class="it1-algo__title">関数</h2>
+          <span class="it1-syntax__badge">実行中</span>
+        </div>
+        <p class="it1-algo__summary">関数は決まった処理をまとめたものです。要素数(...) は配列の中身が何個あるかを返します。</p>
+        <pre class="it1-code">Temps = [24, 27, 25, 29, 26]
 days = 要素数(Temps)
 表示する("記録日数", days)</pre>
-        <button class="notation-run-btn themed-btn-primary" onclick="runExample('functions')">実行して確認</button>
-        <pre class="notation-output" id="output-functions"></pre>
+        <button type="button" class="it1-syntax__run" data-notation-run="functions" aria-expanded="false" aria-controls="output-functions">実行して確認</button>
+        <div class="it1-syntax__result" id="output-functions" hidden></div>
       </article>
 
-      <article class="notation-card themed-card" id="branch">
-        <h2>8 制御文（条件分岐）</h2>
-        <p>条件が成り立つかどうかで、実行する処理を切り替えます。｜ と ⎿ は処理のまとまりを示します。</p>
-        <pre class="code-block">stock = 2
+      <article class="it1-algo it1-syntax" id="branch">
+        <div class="it1-algo__head">
+          <span class="it1-algo__num">8</span>
+          <h2 class="it1-algo__title">制御文（条件分岐）</h2>
+          <span class="it1-syntax__badge">実行中</span>
+        </div>
+        <p class="it1-algo__summary">条件が成り立つかどうかで、実行する処理を切り替えます。｜ と ⎿ は処理のまとまりを示します。</p>
+        <pre class="it1-code">stock = 2
 もし stock > 0 ならば:
 ｜表示する("購入できます")
 そうでなければ:
 ⎿ 表示する("売り切れです")</pre>
-        <button class="notation-run-btn themed-btn-primary" onclick="runExample('branch')">実行して確認</button>
-        <pre class="notation-output" id="output-branch"></pre>
+        <button type="button" class="it1-syntax__run" data-notation-run="branch" aria-expanded="false" aria-controls="output-branch">実行して確認</button>
+        <div class="it1-syntax__result" id="output-branch" hidden></div>
       </article>
 
-      <article class="notation-card themed-card" id="loop">
-        <h2>9 制御文（繰返し）</h2>
-        <p>同じ処理を何度も行うときに使います。配列を先頭から順番に調べる処理でよく使われます。</p>
-        <pre class="code-block">Points = [6, 4, 9, 5]
+      <article class="it1-algo it1-syntax" id="loop">
+        <div class="it1-algo__head">
+          <span class="it1-algo__num">9</span>
+          <h2 class="it1-algo__title">制御文（繰返し）</h2>
+          <span class="it1-syntax__badge">実行中</span>
+        </div>
+        <p class="it1-algo__summary">同じ処理を何度も行うときに使います。配列を先頭から順番に調べる処理でよく使われます。</p>
+        <pre class="it1-code">Points = [6, 4, 9, 5]
 sum_point = 0
 i を 0 から 3 まで 1 ずつ増やしながら繰り返す:
 ⎿ sum_point = sum_point + Points[i]
 表示する(sum_point)</pre>
-        <button class="notation-run-btn themed-btn-primary" onclick="runExample('loop')">実行して確認</button>
-        <pre class="notation-output" id="output-loop"></pre>
+        <button type="button" class="it1-syntax__run" data-notation-run="loop" aria-expanded="false" aria-controls="output-loop">実行して確認</button>
+        <div class="it1-syntax__result" id="output-loop" hidden></div>
       </article>
 
-      <article class="notation-card themed-card" id="comment">
-        <h2>10 コメント</h2>
-        <p>コメントは、プログラムを読む人へのメモです。# 以降は処理されません。</p>
-        <pre class="code-block">rate = 0.08  # 消費税率
+      <article class="it1-algo it1-syntax" id="comment">
+        <div class="it1-algo__head">
+          <span class="it1-algo__num">10</span>
+          <h2 class="it1-algo__title">コメント</h2>
+          <span class="it1-syntax__badge">実行中</span>
+        </div>
+        <p class="it1-algo__summary">コメントは、プログラムを読む人へのメモです。# 以降は処理されません。</p>
+        <pre class="it1-code">rate = 0.08  # 消費税率
 price = 500
 tax = price * rate
 表示する(tax)</pre>
-        <button class="notation-run-btn themed-btn-primary" onclick="runExample('comment')">実行して確認</button>
-        <pre class="notation-output" id="output-comment"></pre>
+        <button type="button" class="it1-syntax__run" data-notation-run="comment" aria-expanded="false" aria-controls="output-comment">実行して確認</button>
+        <div class="it1-syntax__result" id="output-comment" hidden></div>
       </article>
     </section>
 
-    <section class="themed-card p-4 mt-4 sim-doc">
-      <p class="sim-kicker">SUMMARY</p>
-      <h2>間違えやすいところのまとめ</h2>
+    <section class="it1-panel it1-read">
+      <p class="it1-compare__kicker">SUMMARY</p>
+      <h2 class="it1-compare__title">間違えやすいところのまとめ</h2>
       <p>
         上の10項目のうち、実際の問題で失点につながりやすいのは次の5つです。
         表記そのものより、<strong>「1つずれる」ことが失点の原因</strong>になります。
       </p>
-      <div class="sim-table-wrap">
-        <table class="sim-table">
+      <div class="it1-table-wrap">
+        <table class="it1-table it1-table--compare it1-table--mistakes">
           <thead>
             <tr>
               <th scope="col">項目</th>
@@ -193,28 +238,28 @@ tax = price * rate
           <tbody>
             <tr>
               <th scope="row">配列の添字</th>
-              <td data-label="正しい理解">0から数える。3番目は Data[2]</td>
-              <td data-label="よくある誤り">3番目を Data[3] と読む</td>
+              <td>0から数える。3番目は Data[2]</td>
+              <td>3番目を Data[3] と読む</td>
             </tr>
             <tr>
               <th scope="row">繰り返しの範囲</th>
-              <td data-label="正しい理解">「0 から 3 まで」は両端を含み4回</td>
-              <td data-label="よくある誤り">3回と数える</td>
+              <td>「0 から 3 まで」は両端を含み4回</td>
+              <td>3回と数える</td>
             </tr>
             <tr>
               <th scope="row">÷ と ％</th>
-              <td data-label="正しい理解">÷ は商、％ は余り</td>
-              <td data-label="よくある誤り">÷ で小数が出ると思い込む</td>
+              <td>÷ は商、％ は余り</td>
+              <td>÷ で小数が出ると思い込む</td>
             </tr>
             <tr>
               <th scope="row">= と ==</th>
-              <td data-label="正しい理解">= は代入、== は比較</td>
-              <td data-label="よくある誤り">条件式に = を使う</td>
+              <td>= は代入、== は比較</td>
+              <td>条件式に = を使う</td>
             </tr>
             <tr>
               <th scope="row">｜ と ⎿</th>
-              <td data-label="正しい理解">処理のまとまりを表す（字下げと同じ）</td>
-              <td data-label="よくある誤り">どこまでが繰り返しの中か見誤る</td>
+              <td>処理のまとまりを表す（字下げと同じ）</td>
+              <td>どこまでが繰り返しの中か見誤る</td>
             </tr>
           </tbody>
         </table>
@@ -224,23 +269,26 @@ tax = price * rate
         <code>⎿</code> はそのまとまりの<strong>最後の行</strong>を示します。
         繰り返しの中に何行入っているかを、まず目で確認する習慣をつけてください。
       </p>
-      <div class="sim-note">
-        <strong>この表記は「読むため」のものです。</strong>
-        共通テストでは、この表記でプログラムを書かせる問題はほとんど出ません。
-        書けるようになる必要はなく、<strong>読んで値を追えれば十分</strong>です。
-        実際に値を追う練習は<a href="reading.html" class="font-bold" style="color: var(--accent);">プログラムの読み方</a>、
-        アルゴリズムの動きは<a href="algorithms.html" class="font-bold" style="color: var(--accent);">シミュレーター</a>で確認できます。
+      <div class="it1-tip">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v5M12 8h.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <p>
+          <strong>この表記は「読むため」のものです。</strong>
+          共通テストでは、この表記でプログラムを書かせる問題はほとんど出ません。
+          書けるようになる必要はなく、<strong>読んで値を追えれば十分</strong>です。
+          実際に値を追う練習は<a href="reading.html">プログラムの読み方</a>、
+          アルゴリズムの動きは<a href="algorithms.html">シミュレーター</a>で確認できます。
+        </p>
       </div>
     </section>
 
-    <section class="themed-card p-4 mt-4">
-      <h2 class="text-lg font-bold mb-3">次に読むページ</h2>
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-        <a href="reading.html" class="themed-btn-secondary block w-full py-3 px-4 text-sm font-bold">プログラムの読み方</a>
-        <a href="dncl-guide.html" class="themed-btn-secondary block w-full py-3 px-4 text-sm font-bold">DNCL表記の読み方</a>
-        <a href="study-guide.html" class="themed-btn-secondary block w-full py-3 px-4 text-sm font-bold">情報Ⅰ 第3問の勉強法</a>
-        <a href="index.html" class="themed-btn-secondary block w-full py-3 px-4 text-sm font-bold">クイズで練習する</a>
-      </div>
+    <section class="it1-panel">
+      <h2 class="it1-card__title">次に読むページ</h2>
+      <nav class="it1-linklist it1-linklist--2col" aria-label="次に読むページ">
+        <a href="reading.html" class="it1-row">プログラムの読み方</a>
+        <a href="dncl-guide.html" class="it1-row">DNCL表記の読み方</a>
+        <a href="study-guide.html" class="it1-row">情報Ⅰ 第3問の勉強法</a>
+        <a href="index.html" class="it1-row">クイズで練習する</a>
+      </nav>
     </section>
   </main>
   <div id="site-footer">

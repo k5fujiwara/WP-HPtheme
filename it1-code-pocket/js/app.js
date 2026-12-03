@@ -91,6 +91,15 @@ function updateHeaderStats() {
   stats.classList.toggle('has-score', answeredCount > 0);
 }
 
+function getLangLabel(mode) {
+  return { python: 'Python', javascript: 'JavaScript', dncl: 'DNCL' }[mode] || mode;
+}
+
+function getQuizMetaLabel() {
+  if (state.quizMode === 'review') return '復習';
+  return `${getLangLabel(state.langMode)} / ${state.difficulty}`;
+}
+
 // ===== 設定選択 =====
 function selectLangMode(mode) {
   state.langMode = mode;
@@ -203,7 +212,9 @@ function updateLearningStatusTrigger() {
 
   sessionButton.classList.toggle('hidden', !hasSession);
   reviewButton.classList.toggle('hidden', reviewCount === 0);
-  reviewButton.textContent = `復習 ${reviewCount}`;
+  reviewButton.setAttribute('aria-label', `復習リストを開く（${reviewCount}問）`);
+  const reviewCountEl = document.getElementById('status-review-count');
+  if (reviewCountEl) reviewCountEl.textContent = reviewCount;
   actions.classList.toggle('hidden', !hasSession && reviewCount === 0);
   if (!hasSession && reviewCount === 0) {
     closeLearningStatusModal();
@@ -319,11 +330,7 @@ function updateResumeCard() {
     return;
   }
 
-  const label = {
-    python: 'Python',
-    javascript: 'JavaScript',
-    dncl: 'DNCL'
-  }[session.langMode] || session.langMode;
+  const label = getLangLabel(session.langMode);
   const current = Math.min(session.currentIndex + 1, session.questionIds.length);
   if (session.quizMode === 'review') {
     summary.textContent = `復習 / 全${session.questionIds.length}問 / ${current}問目から再開できます（${session.score}点）`;
@@ -481,6 +488,8 @@ function renderQuestion() {
 
   document.getElementById('progress-fill').style.width = `${((state.currentIndex) / state.questions.length) * 100}%`;
   document.getElementById('quiz-title').textContent = q.title;
+  document.getElementById('quiz-kicker').textContent = `QUESTION ${state.currentIndex + 1}`;
+  document.getElementById('quiz-meta').textContent = getQuizMetaLabel();
 
   const promptEl = document.getElementById('quiz-prompt');
   if (q.prompt) {
@@ -511,19 +520,22 @@ function renderNotices(q) {
   const notices = [];
 
   if (q.langMode === 'python') {
-    notices.push('⚠️ 注意: Pythonの配列（リスト）のインデックス（添字）は【0】から開始します。');
+    notices.push('注意：Pythonの配列（リスト）のインデックス（添字）は【0】から開始します。');
   }
   if (q.langMode === 'javascript') {
-    notices.push('⚠️ 注意: JavaScriptの配列のインデックス（添字）は【0】から開始します。表示には console.log() を使います。');
+    notices.push('注意：JavaScriptの配列のインデックス（添字）は【0】から開始します。表示には console.log() を使います。');
   }
   if (q.langMode === 'dncl') {
-    notices.push('⚠️ 注意: 共通テスト用プログラム表記の配列の添字は、特に説明がない場合【0】から開始します。');
+    notices.push('注意：共通テスト用プログラム表記の配列の添字は、特に説明がない場合【0】から開始します。');
   }
 
   notices.forEach(text => {
     const div = document.createElement('div');
     div.className = 'warning-box';
-    div.textContent = text;
+    div.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5 2.5 20h19L12 3.5ZM12 10v4.5M12 17.2v.1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    const span = document.createElement('span');
+    span.textContent = text;
+    div.appendChild(span);
     area.appendChild(div);
   });
 }
@@ -584,14 +596,14 @@ function answer(selectedIndex) {
     playCorrectSound();
     const fb = document.getElementById('feedback-area');
     fb.className = 'feedback-ok mb-3 text-center py-3 font-bold text-lg';
-    fb.textContent = '🎉 OK！ 正解！';
+    fb.textContent = '正解！';
     fb.classList.remove('hidden');
   } else {
     addReviewQuestion(q.id);
     playWrongSound();
     const fb = document.getElementById('feedback-area');
     fb.className = 'feedback-ng mb-3 text-center py-3 font-bold text-lg';
-    fb.textContent = '❌ 不正解…';
+    fb.textContent = '不正解';
     fb.classList.remove('hidden');
     buttons[selectedIndex].classList.add('wrong');
   }
@@ -615,10 +627,10 @@ function restoreAnsweredState(q) {
   const fb = document.getElementById('feedback-area');
   if (isCorrect) {
     fb.className = 'feedback-ok mb-3 text-center py-3 font-bold text-lg';
-    fb.textContent = '🎉 OK！ 正解！';
+    fb.textContent = '正解！';
   } else {
     fb.className = 'feedback-ng mb-3 text-center py-3 font-bold text-lg';
-    fb.textContent = '❌ 不正解…';
+    fb.textContent = '不正解';
     if (buttons[selectedIndex]) {
       buttons[selectedIndex].classList.add('wrong');
     }
@@ -662,7 +674,10 @@ function showResult() {
   const pct = Math.round((state.score / total) * 100);
   document.getElementById('result-score').textContent = `${state.score} / ${total}`;
   document.getElementById('result-detail').textContent = `正答率 ${pct}%`;
-  document.getElementById('result-emoji').textContent = pct >= 80 ? '🏆' : pct >= 50 ? '👍' : '💪';
+  document.getElementById('result-meta').textContent = `${getQuizMetaLabel()} / 全${total}問`;
+  document.getElementById('result-note').textContent = state.score === total
+    ? '全問正解です。難易度や問題数を変えて、別の問題にも挑戦してみましょう。'
+    : '間違えた問題は復習リストに記録されます。解説を確認してから、もう一度同じ問題に挑戦して定着させましょう。';
   document.getElementById('progress-fill').style.width = '100%';
   updateReviewCard();
 }

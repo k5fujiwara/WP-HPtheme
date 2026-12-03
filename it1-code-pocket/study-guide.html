@@ -73,8 +73,9 @@
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/simulation.css">
   <link rel="stylesheet" href="css/tailwind.css">
+  <link rel="stylesheet" href="css/top.css">
 </head>
-<body data-theme="simple">
+<body data-theme="simple" class="it1-top-page it1-sub-page">
   <header class="themed-header sticky top-0 z-50 px-4 py-3 flex items-center justify-between gap-2">
     <div class="header-brand flex items-center gap-2 min-w-0">
       <a href="index.html" class="header-back-btn" aria-label="トップへ戻る" title="トップへ戻る">‹</a>
@@ -82,46 +83,96 @@
     </div>
   </header>
 
-  <main class="max-w-3xl mx-auto px-4 pb-8 pt-4">
-    <article class="themed-card p-5 leading-relaxed sim-doc">
-      <h1 class="text-2xl font-bold mb-3">情報Ⅰ 第3問の勉強法</h1>
-      <p class="themed-text-muted text-sm mb-5">
+  <main class="it1-page">
+    <a href="index.html" class="it1-backlink">← 情報Ⅰ 対策TOPへ戻る</a>
+
+    <section class="it1-panel it1-page-hero">
+      <p class="it1-page-hero__kicker">IT1-CODE-POCKET ／ STUDY GUIDE</p>
+      <h1 class="it1-page-hero__title">情報Ⅰ 第3問の勉強法</h1>
+      <p class="it1-page-hero__lead it1-guide-lead">
         共通テスト「情報Ⅰ」のプログラミング問題は、文法を丸暗記するよりも、変数の変化を正しく追う力が重要です。
       </p>
+    </section>
 
-      <h2 class="text-lg font-bold mt-6 mb-2">最初に押さえるべき考え方</h2>
-      <p class="mb-3">
-        第3問では、配列、条件分岐、繰り返し、変数の更新が組み合わさって出題されます。長いプログラムに見えても、実際には「今どの値を見ているか」「条件を満たしたときに何が変わるか」「繰り返しが何回行われるか」を順番に確認すれば解ける問題が多くあります。
-      </p>
+    <section class="it1-panel it1-read">
+      <p class="it1-compare__kicker">01 ／ MINDSET</p>
+      <h2 class="it1-compare__title">最初に押さえるべき考え方</h2>
       <p>
-        そのため、学習の最初から難しいアルゴリズム名を覚えようとするより、短いコードを1行ずつ読み、変数表を作る練習をするのがおすすめです。特に配列の添字が0から始まること、範囲の終わりを含むか含まないか、合計や個数を保存する変数がいつ更新されるかは頻出です。
+        第3問では、配列、条件分岐、繰り返し、変数の更新が組み合わさって出題されます。
+        長いプログラムに見えても、実際には次の3つを順番に確認すれば解ける問題が多くあります。
       </p>
+      <ul class="it1-points">
+        <li class="it1-point">
+          <span class="it1-point__title">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+            今どの値を見ているか
+          </span>
+          <span class="it1-point__desc">配列の添字が0から始まる点に注意する</span>
+        </li>
+        <li class="it1-point">
+          <span class="it1-point__title">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="6" cy="5" r="2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="5" r="2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="19" r="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 7v2a3 3 0 0 0 3 3h6a3 3 0 0 0 3-3V7M12 12v5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+            条件を満たしたら何が変わるか
+          </span>
+          <span class="it1-point__desc">合計や個数を保存する変数の更新を追う</span>
+        </li>
+        <li class="it1-point">
+          <span class="it1-point__title">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17 2l3 3-3 3M4 11V9a4 4 0 0 1 4-4h12M7 22l-3-3 3-3M20 13v2a4 4 0 0 1-4 4H4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            繰り返しが何回行われるか
+          </span>
+          <span class="it1-point__desc">範囲の終わりを含むか含まないかを確かめる</span>
+        </li>
+      </ul>
+      <p>
+        そのため、学習の最初から難しいアルゴリズム名を覚えようとするより、短いコードを1行ずつ読み、変数表を作る練習をするのがおすすめです。
+      </p>
+    </section>
 
-      <h2 class="text-lg font-bold mt-6 mb-2">おすすめの学習順</h2>
-      <p class="mb-3">
-        まずは、代入、四則演算、比較演算、if文、for文、配列の参照を確認します。ここで大切なのは、コードを書けるようになることだけではありません。共通テストでは、提示されたプログラムを読み、実行結果や空欄に入る式を選ぶ力が問われます。
-      </p>
-      <p class="mb-3">
-        次に、合計、最大値、最小値、個数のカウント、線形探索を練習します。これらは多くの応用問題の土台です。例えば「条件を満たす人数を数える」「最も大きい値を更新する」「目的の値を見つけたら位置を記録する」といった処理は、題材が変わっても考え方はほとんど同じです。
-      </p>
-      <p>
-        最後に、二重ループ、表形式データ、待ち行列、割り当て、シミュレーションに進みます。発展的な問題では、処理の意味を日本語で説明できるかが重要です。コードを見てすぐに答えを選ぶのではなく、「この変数は何を表しているか」を言葉にしてから選択肢を見ると、ミスを減らせます。
-      </p>
+    <section class="it1-panel it1-read">
+      <p class="it1-compare__kicker">02 ／ ROADMAP</p>
+      <h2 class="it1-compare__title">おすすめの学習順</h2>
+      <ol class="it1-roadmap">
+        <li class="it1-roadmap__item">
+          <h3 class="it1-roadmap__title"><span class="it1-algo__num">1</span>基礎の読み方を確認</h3>
+          <p class="it1-roadmap__text">代入、四則演算、比較演算、if文、for文、配列の参照を確認します。コードを書けるようになることだけでなく、提示されたプログラムを読み、実行結果や空欄に入る式を選ぶ力が問われます。</p>
+        </li>
+        <li class="it1-roadmap__item">
+          <h3 class="it1-roadmap__title"><span class="it1-algo__num">2</span>定番パターンを練習</h3>
+          <p class="it1-roadmap__text">合計、最大値、最小値、個数のカウント、線形探索を練習します。「条件を満たす人数を数える」「最も大きい値を更新する」「目的の値を見つけたら位置を記録する」は、題材が変わっても考え方は同じです。</p>
+        </li>
+        <li class="it1-roadmap__item">
+          <h3 class="it1-roadmap__title"><span class="it1-algo__num">3</span>発展的な処理へ進む</h3>
+          <p class="it1-roadmap__text">二重ループ、表形式データ、待ち行列、割り当て、シミュレーションに進みます。すぐに答えを選ぶのではなく、「この変数は何を表しているか」を日本語で言葉にしてから選択肢を見るとミスを減らせます。</p>
+        </li>
+      </ol>
+    </section>
 
-      <h2 class="text-lg font-bold mt-6 mb-2">間違えた問題の復習方法</h2>
-      <p class="mb-3">
-        間違えた問題は、すぐに答えだけを覚えるより、どの行で読み違えたかを確認することが大切です。添字の開始位置を間違えたのか、条件式の向きを逆に読んだのか、繰り返し回数を1回多く数えたのかで、次に注意すべき点が変わります。
-      </p>
+    <section class="it1-panel it1-read">
+      <p class="it1-compare__kicker it1-compare__kicker--alert">03 ／ REVIEW</p>
+      <h2 class="it1-compare__title">間違えた問題の復習方法</h2>
       <p>
+        間違えた問題は、すぐに答えだけを覚えるより、どの行で読み違えたかを確認することが大切です。
+        次の3つのどこでつまずいたかによって、次に注意すべき点が変わります。
+      </p>
+      <ul class="it1-checks">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="m8 12 3 3 5-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>添字の開始位置を間違えたか</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="m8 12 3 3 5-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>条件式の向きを逆に読んだか</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="m8 12 3 3 5-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>繰り返し回数を1回多く数えたか</li>
+      </ul>
+      <p class="it1-guide-after">
         IT1-CODE-POCKETでは、間違えた問題を復習用に残せます。1回目は解説を見て理解し、時間を置いてからもう一度解くことで、位置や答えの記憶ではなく、処理を追う力として定着しやすくなります。
       </p>
+    </section>
 
-      <h2 class="text-lg font-bold mt-6 mb-2">トレース表の書き方（実演）</h2>
-      <p class="mb-3">
+    <section class="it1-panel it1-read">
+      <p class="it1-compare__kicker">04 ／ PRACTICE</p>
+      <h2 class="it1-compare__title">トレース表の書き方（実演）</h2>
+      <p>
         「変数表を作る」と言われても、最初はどう書けばよいか分かりにくいものです。
         次の短いプログラムで、実際の書き方を示します。
       </p>
-      <pre class="code-block">Nums = [3, 8, 5]
+      <pre class="it1-code it1-guide-code">Nums = [3, 8, 5]
 total = 0
 count = 0
 
@@ -131,11 +182,11 @@ i を 0 から 2 まで 1 ずつ増やしながら繰り返す:
 ⎿⎿ count = count + 1
 
 表示する(total, count)</pre>
-      <p class="mb-3">
+      <p>
         紙には、<strong>出てくる変数を横に並べた表</strong>を書きます。あとは繰り返し1周ごとに1行ずつ埋めるだけです。
       </p>
-      <div class="sim-table-wrap">
-        <table class="sim-table sim-table-compact">
+      <div class="it1-table-wrap">
+        <table class="it1-table it1-table--compare it1-table--trace">
           <thead>
             <tr><th scope="col">i</th><th scope="col">Nums[i]</th><th scope="col">total</th><th scope="col">4より大</th><th scope="col">count</th></tr>
           </thead>
@@ -150,15 +201,18 @@ i を 0 から 2 まで 1 ずつ増やしながら繰り返す:
       <p>
         答えは 16 と 2 です。これだけの表を書けば、<strong>読み違えようがありません</strong>。
         慣れると頭の中でできるようになりますが、最初から暗算しようとすると必ずどこかでずれます。
-        テーマ別の詳しい練習は<a href="reading.html" class="font-bold" style="color: var(--accent);">プログラムの読み方</a>にまとめています。
+        テーマ別の詳しい練習は<a href="reading.html" class="it1-inline-link">プログラムの読み方</a>にまとめています。
       </p>
+    </section>
 
-      <h2 class="text-lg font-bold mt-6 mb-2">学習の進め方の目安</h2>
-      <p class="mb-3">
+    <section class="it1-panel it1-read">
+      <p class="it1-compare__kicker">05 ／ SCHEDULE</p>
+      <h2 class="it1-compare__title">学習の進め方の目安</h2>
+      <p>
         受験までの残り時間に応じて、どこに時間を使うかの目安です。1日15〜30分でも、続ければ十分に間に合います。
       </p>
-      <div class="sim-table-wrap">
-        <table class="sim-table">
+      <div class="it1-table-wrap">
+        <table class="it1-table it1-table--compare">
           <thead>
             <tr>
               <th scope="col">段階</th>
@@ -169,44 +223,50 @@ i を 0 から 2 まで 1 ずつ増やしながら繰り返す:
           <tbody>
             <tr>
               <th scope="row">第1段階</th>
-              <td data-label="やること">配列の添字、繰り返しの回数を確実にする</td>
-              <td data-label="到達の目安">「基礎」を8割正解できる</td>
+              <td>配列の添字、繰り返しの回数を確実にする</td>
+              <td>「基礎」を8割正解できる</td>
             </tr>
             <tr>
               <th scope="row">第2段階</th>
-              <td data-label="やること">合計・個数・最大値・探索の型を覚える</td>
-              <td data-label="到達の目安">「標準」を7割正解できる</td>
+              <td>合計・個数・最大値・探索の型を覚える</td>
+              <td>「標準」を7割正解できる</td>
             </tr>
             <tr>
               <th scope="row">第3段階</th>
-              <td data-label="やること">二重ループ、表、シミュレーションに慣れる</td>
-              <td data-label="到達の目安">「発展」で時間内に解ける</td>
+              <td>二重ループ、表、シミュレーションに慣れる</td>
+              <td>「発展」で時間内に解ける</td>
             </tr>
             <tr>
               <th scope="row">仕上げ</th>
-              <td data-label="やること">間違えた問題を解き直し、傾向をつかむ</td>
-              <td data-label="到達の目安">同じ種類のミスが減る</td>
+              <td>間違えた問題を解き直し、傾向をつかむ</td>
+              <td>同じ種類のミスが減る</td>
             </tr>
           </tbody>
         </table>
       </div>
-      <p>
-        <strong>飛ばさないでください。</strong>第1段階が曖昧なまま発展問題に進むと、
-        「難しいから解けない」のではなく「添字がずれているから解けない」という状態になり、
-        原因が分からないまま時間だけが過ぎます。
-      </p>
+      <div class="it1-tip">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3 2 20h20L12 3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v4M12 17h.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <p>
+          <strong>飛ばさないでください。</strong>第1段階が曖昧なまま発展問題に進むと、
+          「難しいから解けない」のではなく「添字がずれているから解けない」という状態になり、
+          原因が分からないまま時間だけが過ぎます。
+        </p>
+      </div>
+    </section>
 
-      <h2 class="text-lg font-bold mt-6 mb-2">本番での解き方</h2>
-      <p class="mb-3">
+    <section class="it1-panel it1-read">
+      <p class="it1-compare__kicker">06 ／ EXAM</p>
+      <h2 class="it1-compare__title">本番での解き方</h2>
+      <p>
         第3問は問題文が長く、読むだけで時間を使いがちです。次の順番で進めると、迷う時間を減らせます。
       </p>
-      <ol class="space-y-2 list-decimal pl-5 mb-3">
-        <li><strong>設問を先に見る</strong> … 何を答えるのか（実行結果か、回数か、空欄か）を確認する</li>
-        <li><strong>プログラムの変数を書き出す</strong> … 配列名と、集計用の変数を余白にメモする</li>
-        <li><strong>表を作って追う</strong> … 選択肢は見ずに、自分で値を出す</li>
-        <li><strong>最後に選択肢と照合する</strong> … 先に選択肢を見ると、それらしいものに引っ張られる</li>
+      <ol class="it1-trace-steps it1-guide-steps">
+        <li><strong>設問を先に見る</strong><span>何を答えるのか（実行結果か、回数か、空欄か）を確認する</span></li>
+        <li><strong>プログラムの変数を書き出す</strong><span>配列名と、集計用の変数を余白にメモする</span></li>
+        <li><strong>表を作って追う</strong><span>選択肢は見ずに、自分で値を出す</span></li>
+        <li><strong>最後に選択肢と照合する</strong><span>先に選択肢を見ると、それらしいものに引っ張られる</span></li>
       </ol>
-      <p class="mb-3">
+      <p>
         特に <strong>4</strong> が重要です。選択肢には、添字を1つずらした値や、繰り返しを1回多く数えた値が
         <strong>わざと並べられています</strong>。自分の答えを出してから照合すれば、この罠にかかりません。
       </p>
@@ -214,23 +274,18 @@ i を 0 から 2 まで 1 ずつ増やしながら繰り返す:
         また、途中で分からなくなったら<strong>行を戻さず、表を1行目から書き直す</strong>ほうが早いことが多いです。
         どこでずれたか探すより、確実な位置からやり直すほうが結果的に速く終わります。
       </p>
+      <a href="index.html" class="it1-start it1-guide-cta">クイズで練習する</a>
+    </section>
 
-      <div class="mt-6">
-        <a href="index.html" class="themed-btn-primary block w-full py-3 text-center font-bold">クイズで練習する</a>
-      </div>
-
-      <section class="themed-card p-4 mt-5">
-        <h2 class="text-lg font-bold mb-3">関連する学習ページ</h2>
-        <div class="grid grid-cols-1 gap-2">
-          <a href="question-examples.html" class="themed-btn-secondary block w-full py-3 px-4 text-sm font-bold">3言語で比べる問題例と詳しい解き方</a>
-          <a href="reading.html" class="themed-btn-secondary block w-full py-3 px-4 text-sm font-bold">プログラムの読み方（トレース練習）</a>
-          <a href="python-guide.html" class="themed-btn-secondary block w-full py-3 px-4 text-sm font-bold">Pythonで押さえる基礎文法</a>
-          <a href="javascript-guide.html" class="themed-btn-secondary block w-full py-3 px-4 text-sm font-bold">JavaScriptの配列・条件分岐・繰り返し</a>
-          <a href="dncl-guide.html" class="themed-btn-secondary block w-full py-3 px-4 text-sm font-bold">DNCL表記の読み方</a>
-          <a href="algorithms.html" class="themed-btn-secondary block w-full py-3 px-4 text-sm font-bold">重要アルゴリズム解説</a>
-        </div>
-      </section>
-    </article>
+    <section class="it1-panel">
+      <h2 class="it1-card__title">あわせて使うページ</h2>
+      <nav class="it1-linklist it1-linklist--2col" aria-label="あわせて使うページ">
+        <a href="reading.html" class="it1-row">プログラムの読み方（トレースの練習）</a>
+        <a href="notation.html" class="it1-row">共通テスト用プログラム表記の解説</a>
+        <a href="algorithms.html" class="it1-row">重要アルゴリズム解説</a>
+        <a href="index.html" class="it1-row it1-row--pc">情報Ⅰ 対策TOPへ戻る</a>
+      </nav>
+    </section>
   </main>
   <div id="site-footer">
     <footer class="site-footer">

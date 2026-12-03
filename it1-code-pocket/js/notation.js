@@ -80,21 +80,52 @@ function applySavedTheme() {
   document.body.setAttribute("data-theme", theme);
 }
 
-function runExample(key) {
-  const example = notationExamples[key];
-  const output = document.getElementById(`output-${key}`);
-  if (!example || !output) return;
+function buildResult(example) {
+  const fragment = document.createDocumentFragment();
 
-  output.textContent = [
-    "処理の流れ:",
-    ...example.steps.map((step, index) => `${index + 1}. ${step}`),
-    "",
-    "出力:",
-    example.output
-  ].join("\n");
-  output.classList.add("show");
+  const stepsLabel = document.createElement("p");
+  stepsLabel.className = "it1-syntax__label";
+  stepsLabel.textContent = "処理の流れ";
+  const steps = document.createElement("ol");
+  steps.className = "it1-syntax__steps";
+  example.steps.forEach((step) => {
+    const item = document.createElement("li");
+    item.textContent = step;
+    steps.appendChild(item);
+  });
+
+  const outputLabel = document.createElement("p");
+  outputLabel.className = "it1-syntax__label";
+  outputLabel.textContent = "出力";
+  const output = document.createElement("pre");
+  output.className = "it1-syntax__output";
+  output.textContent = example.output;
+
+  fragment.append(stepsLabel, steps, outputLabel, output);
+  return fragment;
+}
+
+function toggleExample(button) {
+  const key = button.dataset.notationRun;
+  const example = notationExamples[key];
+  const result = document.getElementById(`output-${key}`);
+  const card = button.closest(".it1-syntax");
+  if (!example || !result || !card) return;
+
+  const open = button.getAttribute("aria-expanded") !== "true";
+  if (open && !result.hasChildNodes()) {
+    result.appendChild(buildResult(example));
+  }
+  result.hidden = !open;
+  card.classList.toggle("is-active", open);
+  button.classList.toggle("is-open", open);
+  button.setAttribute("aria-expanded", String(open));
+  button.textContent = open ? "結果を閉じる" : "実行して確認";
 }
 
 (function initNotation() {
   applySavedTheme();
+  document.querySelectorAll("[data-notation-run]").forEach((button) => {
+    button.addEventListener("click", () => toggleExample(button));
+  });
 })();

@@ -787,88 +787,45 @@ body.is-quiz-screen #screen-quiz {
 
 .site-footer {
   width: 100%;
-  margin: 2rem 0 0;
-  padding: 1.6rem 1rem calc(1.6rem + var(--safe-bottom, 0px));
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
-  background: linear-gradient(180deg, #111827 0%, #030712 100%);
-  box-shadow: 0 -10px 28px rgba(0, 0, 0, 0.18);
-  color: rgba(255, 255, 255, 0.72);
-  text-align: center;
+  margin: 2.5rem 0 0;
+  padding: 18px 16px calc(18px + var(--safe-bottom, 0px));
+  border-top: 1px solid #c9d3e3;
+  background: #eef1f6;
+  color: #4b5160;
 }
 
-.site-footer-share {
+.site-footer-inner {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  margin-bottom: 1rem;
-}
-
-.site-footer-share-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid transparent;
-  border-radius: 0.45rem;
-  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.22);
-  color: #fff;
-  font-size: 0.74rem;
-  font-weight: 800;
-  line-height: 1;
-  width: 6.4rem;
-  padding: 0.58rem 0.7rem;
-  text-decoration: none;
-  transition: transform 0.15s ease, filter 0.15s ease, box-shadow 0.15s ease;
-}
-
-.site-footer-share-btn:hover {
-  color: #fff;
-  filter: brightness(1.08);
-  transform: translateY(-1px);
-  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.28);
-}
-
-.share-x {
-  background: #111;
-  border-color: rgba(255, 255, 255, 0.3);
-}
-
-.share-line {
-  background: #06c755;
-}
-
-.share-facebook {
-  background: #1877f2;
+  justify-content: space-between;
+  gap: 8px 20px;
+  max-width: 1032px;
+  margin: 0 auto;
 }
 
 .site-footer-links {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.55rem 1.25rem;
-  max-width: 25rem;
-  margin-left: auto;
-  margin-right: auto;
-  margin-bottom: 0.75rem;
+  gap: 6px 20px;
 }
 
 .site-footer-links a {
-  color: rgba(255, 255, 255, 0.78);
-  font-size: 0.78rem;
-  font-weight: 700;
+  color: #1b1f27;
+  font-size: 0.76rem;
   text-decoration: none;
 }
 
 .site-footer-links a:hover {
-  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 
 .site-footer-copy {
-  color: rgba(255, 255, 255, 0.52);
-  font-size: 0.72rem;
+  margin: 0;
+  color: #1b1f27;
+  font-size: 0.74rem;
 }
-
 body.is-quiz-screen .site-footer {
   display: none;
 }

@@ -508,7 +508,7 @@
   function bindDefaultStateView(player, refs) {
     player.onStateChange = function (p) {
       if (refs.playBtn) {
-        refs.playBtn.textContent = p.playing ? '⏸ 停止' : '▶ 自動再生';
+        refs.playBtn.textContent = p.playing ? '‖ 一時停止' : '▶ 自動再生';
       }
       if (refs.prevBtn) refs.prevBtn.disabled = p.atStart;
       if (refs.nextBtn) refs.nextBtn.disabled = p.atEnd;

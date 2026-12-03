@@ -118,8 +118,9 @@
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/simulation.css">
   <link rel="stylesheet" href="css/tailwind.css">
+  <link rel="stylesheet" href="css/top.css">
 </head>
-<body data-theme="simple">
+<body data-theme="simple" class="it1-top-page it1-sub-page it1-sim-page">
 
   <header class="themed-header sticky top-0 z-50 px-4 py-3 flex items-center justify-between gap-2">
     <div class="header-brand flex items-center gap-2 min-w-0">
@@ -128,7 +129,7 @@
     </div>
   </header>
 
-  <main class="notation-shell max-w-5xl mx-auto px-4 pb-8 pt-4">
+  <main class="it1-page it1-sim">
 
     <nav class="sim-breadcrumb" aria-label="パンくずリスト">
       <a href="index.html">トップ</a>
@@ -138,17 +139,18 @@
       <span aria-current="page">モンテカルロ法シミュレーター</span>
     </nav>
 
-    <section class="themed-card p-4 mb-4">
-      <h1 class="text-xl font-bold mb-2">モンテカルロ法シミュレーター</h1>
-      <p class="themed-text-muted text-sm leading-relaxed">
+    <section class="it1-panel it1-page-hero sim-hero">
+      <p class="sim-hero__badge"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 8.5v7l5.5-3.5z" fill="currentColor"/></svg>アルゴリズム・シミュレーター</p>
+      <h1 class="it1-page-hero__title">モンテカルロ法シミュレーター</h1>
+      <p class="it1-page-hero__lead">
         モンテカルロ法は、<strong>乱数で試行を繰り返し、条件を満たした割合から答えを近似する</strong>方法です。
         正方形に点を打ち、円の内側に入った割合から円周率が求まっていく様子を確認できます。
       </p>
     </section>
 
     <!-- ============ シミュレーター ============ -->
-    <section class="themed-card sim-panel mb-4" aria-labelledby="sim-heading">
-      <h2 id="sim-heading" class="sim-panel-title">動きを1ステップずつ確認する</h2>
+    <section class="it1-panel sim-panel" aria-labelledby="sim-heading">
+      <h2 id="sim-heading" class="sim-panel-title"><span class="sim-panel-title__icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 4l12 8-12 8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span>動きを1ステップずつ確認する</h2>
 
       <div class="sim-setup">
         <div class="sim-setup-row sim-setup-row-stack">
@@ -164,15 +166,8 @@
         </div>
       </div>
 
-      <div class="sim-view-tabs" data-sim-view-tabs role="tablist" aria-label="表示を切り替え">
-        <button type="button" class="sim-view-tab" role="tab" id="viewtab-array"
-                aria-controls="view-array" aria-selected="true">点の散らばり</button>
-        <button type="button" class="sim-view-tab" role="tab" id="viewtab-code"
-                aria-controls="view-code" aria-selected="false">実行中のコード</button>
-      </div>
-
       <div class="sim-view">
-        <div class="sim-view-panel" id="view-array" role="tabpanel" aria-labelledby="viewtab-array">
+        <div class="sim-view-panel" id="view-array">
           <div class="sim-board">
             <div class="sim-board-head">
               <span class="sim-board-title">1辺1の正方形と四分円</span>
@@ -195,7 +190,7 @@
           </div>
         </div>
 
-        <div class="sim-view-panel" id="view-code" role="tabpanel" aria-labelledby="viewtab-code" hidden>
+        <div class="sim-view-panel" id="view-code">
           <pre class="sim-code" id="sim-code" aria-label="実行中の擬似コード"></pre>
         </div>
       </div>
@@ -255,7 +250,7 @@
     </section>
 
     <!-- ============ 解説 ============ -->
-    <section class="themed-card p-4 mb-4 sim-doc">
+    <section class="it1-panel sim-doc">
       <p class="sim-kicker">ALGORITHM</p>
       <h2>モンテカルロ法とは何をしているか</h2>
       <p>
@@ -367,7 +362,7 @@
     </section>
 
     <!-- ============ コード ============ -->
-    <section class="themed-card p-4 mb-4 sim-doc">
+    <section class="it1-panel sim-doc">
       <p class="sim-kicker">CODE</p>
       <h2>3つの書き方で見るモンテカルロ法</h2>
 
@@ -432,7 +427,7 @@ console.log(pi);</pre>
     </section>
 
     <!-- ============ 出題ポイント ============ -->
-    <section class="themed-card p-4 mb-4 sim-doc">
+    <section class="it1-panel sim-doc">
       <p class="sim-kicker">EXAM POINT</p>
       <h2>共通テスト「情報Ⅰ」での出題ポイント</h2>
       <ol>
@@ -447,54 +442,53 @@ console.log(pi);</pre>
         「1から6までの整数の乱数」と書かれているかで、判定式が変わります。
         <strong>範囲に1が含まれるかどうか</strong>を必ず確認してください。
       </div>
-    </section>
 
-    <!-- ============ よくある間違い ============ -->
-    <section class="themed-card p-4 mb-4 sim-doc">
-      <p class="sim-kicker">MISTAKES</p>
-      <h2>よくある間違い</h2>
-      <div class="sim-table-wrap">
-        <table class="sim-table">
-          <thead>
-            <tr>
-              <th scope="col">間違い</th>
-              <th scope="col">何が起きるか</th>
-              <th scope="col">正しくは</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <th scope="row">4 を掛け忘れる</th>
-              <td data-label="何が起きるか">0.785 前後（π/4）になる</td>
-              <td data-label="正しくは">面積比が π/4 なので4倍する</td>
-            </tr>
-            <tr>
-              <th scope="row">inside の初期化を忘れる</th>
-              <td data-label="何が起きるか">数え始めの値が定まらない</td>
-              <td data-label="正しくは">繰り返しの前に inside = 0 とする</td>
-            </tr>
-            <tr>
-              <th scope="row">条件を &lt; 1 と書く</th>
-              <td data-label="何が起きるか">ちょうど円周上の点を外側と数える</td>
-              <td data-label="正しくは">&lt;= 1（境界を含む）にする</td>
-            </tr>
-            <tr>
-              <th scope="row">毎回同じ答えになると思う</th>
-              <td data-label="何が起きるか">「近似」という性質を答えられない</td>
-              <td data-label="正しくは">乱数なので実行のたびに変わる</td>
-            </tr>
-            <tr>
-              <th scope="row">回数を増やせば必ず正確になると思う</th>
-              <td data-label="何が起きるか">「必ず」を含む選択肢を選んでしまう</td>
-              <td data-label="正しくは">近づきやすくなるだけで保証はない</td>
-            </tr>
-          </tbody>
-        </table>
+      <div class="sim-doc-sub">
+        <p class="sim-kicker">MISTAKES</p>
+        <h3 class="sim-doc-subtitle">よくある間違い</h3>
+        <div class="sim-table-wrap">
+          <table class="sim-table">
+            <thead>
+              <tr>
+                <th scope="col">間違い</th>
+                <th scope="col">何が起きるか</th>
+                <th scope="col">正しくは</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">4 を掛け忘れる</th>
+                <td data-label="何が起きるか">0.785 前後（π/4）になる</td>
+                <td data-label="正しくは">面積比が π/4 なので4倍する</td>
+              </tr>
+              <tr>
+                <th scope="row">inside の初期化を忘れる</th>
+                <td data-label="何が起きるか">数え始めの値が定まらない</td>
+                <td data-label="正しくは">繰り返しの前に inside = 0 とする</td>
+              </tr>
+              <tr>
+                <th scope="row">条件を &lt; 1 と書く</th>
+                <td data-label="何が起きるか">ちょうど円周上の点を外側と数える</td>
+                <td data-label="正しくは">&lt;= 1（境界を含む）にする</td>
+              </tr>
+              <tr>
+                <th scope="row">毎回同じ答えになると思う</th>
+                <td data-label="何が起きるか">「近似」という性質を答えられない</td>
+                <td data-label="正しくは">乱数なので実行のたびに変わる</td>
+              </tr>
+              <tr>
+                <th scope="row">回数を増やせば必ず正確になると思う</th>
+                <td data-label="何が起きるか">「必ず」を含む選択肢を選んでしまう</td>
+                <td data-label="正しくは">近づきやすくなるだけで保証はない</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </div>
     </section>
 
     <!-- ============ 理解度チェック ============ -->
-    <section class="themed-card p-4 mb-4 sim-doc">
+    <section class="it1-panel sim-doc">
       <p class="sim-kicker">CHECK</p>
       <h2>理解度チェック</h2>
       <div class="sim-quiz">
@@ -534,9 +528,9 @@ console.log(pi);</pre>
     </section>
 
     <!-- ============ 関連ページ ============ -->
-    <section class="themed-card p-4">
-      <h2 class="text-lg font-bold mb-3">次に確認したいアルゴリズム</h2>
-      <div class="sim-next-grid mb-3">
+    <section class="it1-panel sim-related">
+      <h2 class="sim-related__title">次に確認したいアルゴリズム</h2>
+      <div class="sim-next-grid">
         <a href="sim-queue.html" class="sim-next-card">
           <span class="sim-next-title">待ち行列シミュレーション</span>
           <span class="sim-next-desc">到着・開始・終了の時刻を順に求める。表を埋める形で問われる</span>
@@ -546,12 +540,12 @@ console.log(pi);</pre>
           <span class="sim-next-desc">最小値を探して1回だけ交換する整列</span>
         </a>
       </div>
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-        <a href="algorithms.html" class="themed-btn-secondary block w-full py-3 px-4 text-sm font-bold">重要アルゴリズム解説の一覧</a>
-        <a href="study-guide.html" class="themed-btn-secondary block w-full py-3 px-4 text-sm font-bold">情報Ⅰ 第3問の勉強法</a>
-        <a href="dncl-guide.html" class="themed-btn-secondary block w-full py-3 px-4 text-sm font-bold">DNCL表記の読み方</a>
-        <a href="index.html" class="themed-btn-secondary block w-full py-3 px-4 text-sm font-bold">問題を解いて確認する</a>
-      </div>
+      <nav class="it1-linklist it1-linklist--2col sim-related__links" aria-label="関連ページ">
+        <a href="algorithms.html" class="it1-row">重要アルゴリズム解説の一覧</a>
+        <a href="study-guide.html" class="it1-row">情報Ⅰ 第3問の勉強法</a>
+        <a href="dncl-guide.html" class="it1-row">DNCL表記の読み方</a>
+        <a href="index.html" class="it1-row">問題を解いて確認する</a>
+      </nav>
     </section>
   </main>
 

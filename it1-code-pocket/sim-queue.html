@@ -118,8 +118,9 @@
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/simulation.css">
   <link rel="stylesheet" href="css/tailwind.css">
+  <link rel="stylesheet" href="css/top.css">
 </head>
-<body data-theme="simple">
+<body data-theme="simple" class="it1-top-page it1-sub-page it1-sim-page">
 
   <header class="themed-header sticky top-0 z-50 px-4 py-3 flex items-center justify-between gap-2">
     <div class="header-brand flex items-center gap-2 min-w-0">
@@ -128,7 +129,7 @@
     </div>
   </header>
 
-  <main class="notation-shell max-w-5xl mx-auto px-4 pb-8 pt-4">
+  <main class="it1-page it1-sim">
 
     <nav class="sim-breadcrumb" aria-label="パンくずリスト">
       <a href="index.html">トップ</a>
@@ -138,17 +139,18 @@
       <span aria-current="page">待ち行列シミュレーター</span>
     </nav>
 
-    <section class="themed-card p-4 mb-4">
-      <h1 class="text-xl font-bold mb-2">待ち行列シミュレーター</h1>
-      <p class="themed-text-muted text-sm leading-relaxed">
+    <section class="it1-panel it1-page-hero sim-hero">
+      <p class="sim-hero__badge"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 8.5v7l5.5-3.5z" fill="currentColor"/></svg>アルゴリズム・シミュレーター</p>
+      <h1 class="it1-page-hero__title">待ち行列シミュレーター</h1>
+      <p class="it1-page-hero__lead">
         レジや窓口の行列を、<strong>到着・開始・終了・待ち時間の4つの数字</strong>で表すシミュレーションです。
         「開始時刻 = 最大値(到着時刻, 前の人の終了時刻)」の式で待ちが決まる様子を確認できます。
       </p>
     </section>
 
     <!-- ============ シミュレーター ============ -->
-    <section class="themed-card sim-panel mb-4" aria-labelledby="sim-heading">
-      <h2 id="sim-heading" class="sim-panel-title">動きを1ステップずつ確認する</h2>
+    <section class="it1-panel sim-panel" aria-labelledby="sim-heading">
+      <h2 id="sim-heading" class="sim-panel-title"><span class="sim-panel-title__icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 4l12 8-12 8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span>動きを1ステップずつ確認する</h2>
 
       <div class="sim-setup">
         <div class="sim-setup-row">
@@ -184,17 +186,8 @@
         </div>
       </div>
 
-      <div class="sim-view-tabs" data-sim-view-tabs role="tablist" aria-label="表示を切り替え">
-        <button type="button" class="sim-view-tab" role="tab" id="viewtab-chart"
-                aria-controls="view-chart" aria-selected="true">時間の流れ</button>
-        <button type="button" class="sim-view-tab" role="tab" id="viewtab-table"
-                aria-controls="view-table" aria-selected="false">表</button>
-        <button type="button" class="sim-view-tab" role="tab" id="viewtab-code"
-                aria-controls="view-code" aria-selected="false">コード</button>
-      </div>
-
       <div class="sim-view sim-view-3">
-        <div class="sim-view-panel" id="view-chart" role="tabpanel" aria-labelledby="viewtab-chart">
+        <div class="sim-view-panel" id="view-chart">
           <div class="sim-board">
             <div class="sim-board-head">
               <span class="sim-board-title">時間の流れ（分）</span>
@@ -208,7 +201,7 @@
           </div>
         </div>
 
-        <div class="sim-view-panel" id="view-table" role="tabpanel" aria-labelledby="viewtab-table" hidden>
+        <div class="sim-view-panel" id="view-table">
           <div class="sim-board">
             <div class="sim-board-head">
               <span class="sim-board-title">求めた時刻（分）</span>
@@ -230,7 +223,7 @@
           </div>
         </div>
 
-        <div class="sim-view-panel" id="view-code" role="tabpanel" aria-labelledby="viewtab-code" hidden>
+        <div class="sim-view-panel" id="view-code">
           <pre class="sim-code" id="sim-code" aria-label="実行中の擬似コード"></pre>
         </div>
       </div>
@@ -294,7 +287,7 @@
     </section>
 
     <!-- ============ 解説 ============ -->
-    <section class="themed-card p-4 mb-4 sim-doc">
+    <section class="it1-panel sim-doc">
       <p class="sim-kicker">ALGORITHM</p>
       <h2>待ち行列シミュレーションとは何をしているか</h2>
       <p>
@@ -364,7 +357,7 @@
     </section>
 
     <!-- ============ コード ============ -->
-    <section class="themed-card p-4 mb-4 sim-doc">
+    <section class="it1-panel sim-doc">
       <p class="sim-kicker">CODE</p>
       <h2>3つの書き方で見る待ち行列</h2>
 
@@ -432,7 +425,7 @@ console.log(start, finish);</pre>
     </section>
 
     <!-- ============ 出題ポイント ============ -->
-    <section class="themed-card p-4 mb-4 sim-doc">
+    <section class="it1-panel sim-doc">
       <p class="sim-kicker">EXAM POINT</p>
       <h2>共通テスト「情報Ⅰ」での出題ポイント</h2>
       <ol>
@@ -444,57 +437,56 @@ console.log(start, finish);</pre>
       </ol>
       <div class="sim-note sim-note-warn">
         <strong>表を埋めるコツ：</strong>1行ずつ「到着 → 前の人の終了と比べる → 遅いほうが開始 → 開始 + 対応時間が終了」の順に埋めます。
-        シミュレーターの「表」タブは、まさにこの手順で1マスずつ埋まっていきます。
+        シミュレーターの「求めた時刻」の表は、まさにこの手順で1マスずつ埋まっていきます。
         自分で表を書いてから、答え合わせに使ってください。
       </div>
-    </section>
 
-    <!-- ============ よくある間違い ============ -->
-    <section class="themed-card p-4 mb-4 sim-doc">
-      <p class="sim-kicker">MISTAKES</p>
-      <h2>よくある間違い</h2>
-      <div class="sim-table-wrap">
-        <table class="sim-table">
-          <thead>
-            <tr>
-              <th scope="col">間違い</th>
-              <th scope="col">何が起きるか</th>
-              <th scope="col">正しくは</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <th scope="row">最小値で計算する</th>
-              <td data-label="何が起きるか">前の人が終わる前に開始してしまう</td>
-              <td data-label="正しくは">最大値（遅いほう）を使う</td>
-            </tr>
-            <tr>
-              <th scope="row">開始時刻をいつも到着時刻にする</th>
-              <td data-label="何が起きるか">待ち時間が常に0になる</td>
-              <td data-label="正しくは">前の人の終了と比べる</td>
-            </tr>
-            <tr>
-              <th scope="row">前の人の「開始」と比べる</th>
-              <td data-label="何が起きるか">対応時間ぶんだけ早く始まってしまう</td>
-              <td data-label="正しくは">前の人の「終了」Finish[i - 1] と比べる</td>
-            </tr>
-            <tr>
-              <th scope="row">繰り返しを i = 0 から始める</th>
-              <td data-label="何が起きるか">Finish[-1] という存在しない要素を参照する</td>
-              <td data-label="正しくは">最初の人は別に計算し、i = 1 から回す</td>
-            </tr>
-            <tr>
-              <th scope="row">待ち時間を到着 - 開始で計算する</th>
-              <td data-label="何が起きるか">符号が逆になり負の数になる</td>
-              <td data-label="正しくは">開始 - 到着</td>
-            </tr>
-          </tbody>
-        </table>
+      <div class="sim-doc-sub">
+        <p class="sim-kicker">MISTAKES</p>
+        <h3 class="sim-doc-subtitle">よくある間違い</h3>
+        <div class="sim-table-wrap">
+          <table class="sim-table">
+            <thead>
+              <tr>
+                <th scope="col">間違い</th>
+                <th scope="col">何が起きるか</th>
+                <th scope="col">正しくは</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">最小値で計算する</th>
+                <td data-label="何が起きるか">前の人が終わる前に開始してしまう</td>
+                <td data-label="正しくは">最大値（遅いほう）を使う</td>
+              </tr>
+              <tr>
+                <th scope="row">開始時刻をいつも到着時刻にする</th>
+                <td data-label="何が起きるか">待ち時間が常に0になる</td>
+                <td data-label="正しくは">前の人の終了と比べる</td>
+              </tr>
+              <tr>
+                <th scope="row">前の人の「開始」と比べる</th>
+                <td data-label="何が起きるか">対応時間ぶんだけ早く始まってしまう</td>
+                <td data-label="正しくは">前の人の「終了」Finish[i - 1] と比べる</td>
+              </tr>
+              <tr>
+                <th scope="row">繰り返しを i = 0 から始める</th>
+                <td data-label="何が起きるか">Finish[-1] という存在しない要素を参照する</td>
+                <td data-label="正しくは">最初の人は別に計算し、i = 1 から回す</td>
+              </tr>
+              <tr>
+                <th scope="row">待ち時間を到着 - 開始で計算する</th>
+                <td data-label="何が起きるか">符号が逆になり負の数になる</td>
+                <td data-label="正しくは">開始 - 到着</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </div>
     </section>
 
     <!-- ============ 理解度チェック ============ -->
-    <section class="themed-card p-4 mb-4 sim-doc">
+    <section class="it1-panel sim-doc">
       <p class="sim-kicker">CHECK</p>
       <h2>理解度チェック</h2>
       <div class="sim-quiz">
@@ -536,9 +528,9 @@ console.log(start, finish);</pre>
     </section>
 
     <!-- ============ 関連ページ ============ -->
-    <section class="themed-card p-4">
-      <h2 class="text-lg font-bold mb-3">次に確認したいアルゴリズム</h2>
-      <div class="sim-next-grid mb-3">
+    <section class="it1-panel sim-related">
+      <h2 class="sim-related__title">次に確認したいアルゴリズム</h2>
+      <div class="sim-next-grid">
         <a href="sim-monte-carlo.html" class="sim-next-card">
           <span class="sim-next-title">モンテカルロ法</span>
           <span class="sim-next-desc">乱数で試行を繰り返して答えを近似する。もうひとつのシミュレーション</span>
@@ -548,12 +540,12 @@ console.log(start, finish);</pre>
           <span class="sim-next-desc">位置と速度を順番に更新する。更新の順序が結果を変える</span>
         </a>
       </div>
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-        <a href="algorithms.html" class="themed-btn-secondary block w-full py-3 px-4 text-sm font-bold">重要アルゴリズム解説の一覧</a>
-        <a href="study-guide.html" class="themed-btn-secondary block w-full py-3 px-4 text-sm font-bold">情報Ⅰ 第3問の勉強法</a>
-        <a href="dncl-guide.html" class="themed-btn-secondary block w-full py-3 px-4 text-sm font-bold">DNCL表記の読み方</a>
-        <a href="index.html" class="themed-btn-secondary block w-full py-3 px-4 text-sm font-bold">問題を解いて確認する</a>
-      </div>
+      <nav class="it1-linklist it1-linklist--2col sim-related__links" aria-label="関連ページ">
+        <a href="algorithms.html" class="it1-row">重要アルゴリズム解説の一覧</a>
+        <a href="study-guide.html" class="it1-row">情報Ⅰ 第3問の勉強法</a>
+        <a href="dncl-guide.html" class="it1-row">DNCL表記の読み方</a>
+        <a href="index.html" class="it1-row">問題を解いて確認する</a>
+      </nav>
     </section>
   </main>
 

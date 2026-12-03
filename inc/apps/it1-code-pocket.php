@@ -108,18 +108,22 @@ function mytheme_it1_hp_config(): array {
     ];
 }
 
-function mytheme_it1_hp_bar_html(): string {
+function mytheme_it1_hp_bar_html(string $app_title = 'IT1-CODE-POCKET'): string {
     $hp = mytheme_it1_hp_config();
-    return '<div class="it1-hp-head">'
-        . '<a class="it1-hp-head__site" href="' . esc_url($hp['siteHome']) . '">' . esc_html($hp['siteName']) . '</a>'
-        . '<a class="it1-hp-head__tool" href="' . esc_url($hp['quizHome']) . '">IT1-CODE-POCKET</a>'
-        . '</div>'
-        . '<nav class="it1-hp-tools" aria-label="学習ツール">'
-        . '<a class="it1-hp-tools__btn it1-hp-tools__btn--home" href="' . esc_url($hp['quizHome']) . '" data-it1-home>問題選択</a>'
-        . '<a class="it1-hp-tools__btn it1-hp-tools__btn--science" href="' . esc_url($hp['science']) . '">理科</a>'
-        . '<a class="it1-hp-tools__btn it1-hp-tools__btn--japanese" href="' . esc_url($hp['japanese']) . '">国語</a>'
-        . '<a class="it1-hp-tools__btn" href="' . esc_url($hp['siteHome']) . '">ホーム</a>'
-        . '</nav>';
+    return '<a class="it1-brand" href="' . esc_url($hp['quizHome']) . '" data-it1-home>'
+        . '<svg class="it1-brand__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m8 7-5 5 5 5M16 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+        . '<span class="it1-brand__text">'
+        . '<span class="it1-brand__site">' . esc_html($hp['siteName']) . '</span>'
+        . '<span class="it1-brand__sub">IT1-CODE-POCKET ／ 共通テスト「情報Ⅰ」対策</span>'
+        . '</span>'
+        . '<span class="it1-brand__app">' . esc_html($app_title) . '</span>'
+        . '</a>'
+        . '<nav class="it1-subjects" aria-label="学習ツールの切り替え">'
+        . '<a class="it1-subjects__item" href="' . esc_url($hp['science']) . '">中学理科</a>'
+        . '<a class="it1-subjects__item" href="' . esc_url($hp['japanese']) . '">国語クイズ</a>'
+        . '<a class="it1-subjects__item is-current" href="' . esc_url($hp['quizHome']) . '" aria-current="page" data-it1-home>情報Ⅰ</a>'
+        . '</nav>'
+        . '<a class="it1-home" href="' . esc_url($hp['siteHome']) . '">ホーム</a>';
 }
 
 function mytheme_it1_hp_bar_css(): string {
@@ -128,22 +132,25 @@ html,body{margin:0!important}
 :root{--it1-header-h:0px}
 html{scroll-padding-top:var(--it1-header-h)}
 body{--header-bg:#fff!important;--header-text:#1e3a5f!important;padding-top:var(--it1-header-h)!important}
-body .themed-header{position:fixed!important;top:0!important;left:0!important;right:0!important;z-index:70;display:flex!important;flex-flow:row wrap!important;align-items:center!important;justify-content:flex-start!important;gap:6px 8px!important;width:100%!important;min-height:0!important;padding:8px 12px!important;background:#fff!important;background-image:none!important;color:#1e3a5f!important;border:0!important;border-bottom:1px solid #e2e8f0!important;outline:0!important;box-shadow:none!important;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans JP",sans-serif}
+body .themed-header{position:fixed!important;top:0!important;left:0!important;right:0!important;z-index:70;display:flex!important;flex-flow:row wrap!important;align-items:center!important;justify-content:flex-start!important;gap:8px 12px!important;width:100%!important;min-height:64px!important;padding:10px max(16px,calc((100% - 1032px) / 2))!important;background:#faf7f1!important;background-image:none!important;color:#1b1f27!important;border:0!important;border-bottom:1px solid #e6e0d4!important;outline:0!important;box-shadow:none!important;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Sans","Noto Sans JP",sans-serif}
 body .themed-header::before,body .themed-header::after{content:none!important;display:none!important}
 body .themed-header+main,body main.app-shell{padding-top:.75rem!important}
 body.is-quiz-screen .quiz-progress{position:relative!important;top:auto!important;left:auto!important;right:auto!important;z-index:auto!important;margin:0 0 .65rem!important;border-radius:2px!important}
 .themed-header .header-brand{display:contents!important}
 .themed-header .app-title{display:none!important}
-.it1-hp-head{order:1;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:1px;min-width:0;flex:0 1 auto;max-width:min(100%,22rem);line-height:1.2}
-.it1-hp-head__site{display:inline-block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.68rem;font-weight:700;color:#64748b;text-decoration:none}
-.it1-hp-head__tool{display:inline-block;font-size:.95rem;font-weight:800;color:#0f62fe;letter-spacing:.02em;text-decoration:none;white-space:nowrap}
-.it1-hp-tools{order:2;display:flex!important;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:6px;margin-left:auto}
-.themed-header .header-back-btn{order:0;flex:0 0 auto;width:32px;height:32px;min-height:32px;padding:0;border-radius:8px;border:1px solid rgba(31,26,20,.16);background:#fff;color:#2563eb}
+.it1-brand{order:1;flex:1 1 auto;display:flex;align-items:center;gap:10px;min-width:0;color:#1b1f27;text-decoration:none}
+.it1-brand__icon{flex:0 0 auto;width:20px;height:20px;color:#10264a}
+.it1-brand__text{display:flex;flex-direction:column;min-width:0;line-height:1.3}
+.it1-brand__site{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:"Hiragino Mincho ProN","Yu Mincho",YuMincho,"Noto Serif JP",serif;font-size:1rem;font-weight:700}
+.it1-brand__sub{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#4b5160;font-size:.7rem}
+.it1-brand__app{display:none;font-family:"Hiragino Mincho ProN","Yu Mincho",YuMincho,"Noto Serif JP",serif;font-size:1.02rem;font-weight:700;white-space:nowrap}
+.it1-subjects{order:2;display:flex;align-items:center;gap:6px}
+.it1-subjects__item,.it1-home{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:0 14px;border:1px solid #e6e0d4;border-radius:999px;background:#fff;color:#1b1f27;font-size:.78rem;font-weight:700;line-height:1;text-decoration:none;white-space:nowrap}
+.it1-subjects__item:hover{border-color:#cfc8b9}
+.it1-subjects__item.is-current{background:#4f5d73;border-color:#4f5d73;color:#fff}
+.it1-home{order:3;margin-left:6px;border-color:#1b1f27;border-radius:8px}
+.themed-header .header-back-btn{order:0;flex:0 0 auto;width:32px;height:32px;min-height:32px;padding:0;border-radius:8px;border:1px solid #e6e0d4;background:#fff;color:#10264a}
 .themed-header .header-back-btn::before{margin:0}
-.themed-header .it1-hp-tools__btn{flex:0 0 auto!important;width:auto!important;min-width:0;min-height:32px;display:inline-flex!important;align-items:center;justify-content:center;padding:5px 11px;border-radius:8px;border:1px solid rgba(31,26,20,.16)!important;background:#fff!important;color:#2563eb!important;font-size:.75rem;font-weight:700;line-height:1.2;text-decoration:none;white-space:nowrap}
-.themed-header .it1-hp-tools__btn--home{color:#fff!important;background:#0f62fe!important;border-color:#0f62fe!important}
-.themed-header .it1-hp-tools__btn--science{color:#fff!important;background:#1f6b4a!important;border-color:#1f6b4a!important}
-.themed-header .it1-hp-tools__btn--japanese{color:#fff!important;background:#9a3b32!important;border-color:#9a3b32!important}
 .it1-ad{margin:20px auto 0;width:min(640px,100%)}
 .it1-ad--bottom{overflow:hidden}
 .it1-ad--bottom .adsbygoogle{display:block;max-height:90px;overflow:hidden}
@@ -151,8 +158,14 @@ body.is-quiz-screen .quiz-progress{position:relative!important;top:auto!importan
 .it1-ad--bottom:not(.is-filled){margin:0 auto;min-height:0}
 .it1-ad--bottom:not(.is-filled) .adsbygoogle{min-height:0}
 @media(max-width:640px){
-.it1-hp-tools{gap:4px;width:100%;justify-content:flex-start;margin-left:0}
-.themed-header .it1-hp-tools__btn{min-height:30px;padding:4px 8px;font-size:.7rem}
+body .themed-header{min-height:0!important;padding:8px 12px 0!important;gap:8px!important}
+.it1-brand{flex:1 1 0}
+.it1-brand__text{display:none}
+.it1-brand__app{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.it1-home{order:2;margin-left:0}
+.it1-subjects{order:4;flex:0 0 calc(100% + 24px);margin:0 -12px;padding:8px 12px;overflow-x:auto;scrollbar-width:none;background:#f2efe8;border-top:1px solid #e6e0d4}
+.it1-subjects::-webkit-scrollbar{display:none}
+.it1-subjects__item{min-height:32px;padding:0 12px;font-size:.76rem}
 }
 @media(max-width:1099px){
 body{padding-bottom:120px!important}
@@ -166,7 +179,7 @@ body{padding-bottom:120px!important}
 function mytheme_it1_rewrite_html_links(string $html): string {
     $legal = mytheme_it1_legal_redirects();
     return (string) preg_replace_callback(
-        '#\b(href|content|src)="(?:\./)?([a-z0-9-]+)\.html(\#[^"]*)?"#i',
+        '#\b(href|content|src)="(?:\./)?([a-z0-9-]+)\.html((?:\?[^"\#]*)?(?:\#[^"]*)?)"#i',
         static function (array $m) use ($legal): string {
             $slug = strtolower($m[2]);
             $hash = $m[3] ?? '';
@@ -281,16 +294,21 @@ function mytheme_it1_inject_chrome(string $html, string $slug = 'index'): string
         );
     }
     $html = str_replace('</head>', $inject_head . '</head>', $html);
+    $app_title = 'IT1-CODE-POCKET';
+    if ( $slug !== 'index' && preg_match('#<title>\s*([^|｜<]+?)\s*[|｜]#u', $html, $m) ) {
+        $app_title = html_entity_decode($m[1], ENT_QUOTES, 'UTF-8');
+    }
+    $bar = str_replace(['\\', '$'], ['\\\\', '\\$'], mytheme_it1_hp_bar_html($app_title));
     $replaced = 0;
     $html = preg_replace(
         '/(<header\b[^>]*class="[^"]*\bthemed-header\b[^"]*"[^>]*>)/i',
-        '$1' . mytheme_it1_hp_bar_html(),
+        '$1' . $bar,
         $html,
         1,
         $replaced
     );
     if ( ! $replaced ) {
-        $html = preg_replace('/<body([^>]*)>/', '<body$1>' . mytheme_it1_hp_bar_html(), $html, 1);
+        $html = preg_replace('/<body([^>]*)>/', '<body$1>' . $bar, $html, 1);
     }
     if ( ! mytheme_it1_skip_ads($slug) ) {
         $ad = mytheme_it1_bottom_ad_html();
@@ -312,10 +330,8 @@ function mytheme_it1_transform_footer(string $html): string {
     $nav = '<nav class="site-footer-links" aria-label="サイト情報">'
         . '<a href="' . esc_url($hp['examples']) . '">問題例と解き方</a>'
         . '<a href="' . esc_url($hp['guide']) . '">学習ガイド</a>'
-        . '<a href="' . esc_url($hp['about']) . '">このサイトについて</a>'
         . '<a href="' . esc_url($hp['privacy']) . '">プライバシーポリシー</a>'
-        . '<a href="' . esc_url($hp['contact']) . '">お問い合わせ</a>'
-        . '<a href="' . esc_url($hp['disclaimer']) . '">利用規約・免責事項</a>'
+        . '<a href="' . esc_url($hp['disclaimer']) . '">免責事項 / 広告表記</a>'
         . '</nav>';
     $html = preg_replace('#<nav class="site-footer-links"[\s\S]*?</nav>#', $nav, $html, 1);
     $copy = '© ' . esc_html($hp['year']) . ' ' . esc_html($hp['siteName']);

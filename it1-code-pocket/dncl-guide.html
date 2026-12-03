@@ -73,8 +73,9 @@
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/simulation.css">
   <link rel="stylesheet" href="css/tailwind.css">
+  <link rel="stylesheet" href="css/top.css">
 </head>
-<body data-theme="simple">
+<body data-theme="simple" class="it1-top-page it1-sub-page">
   <header class="themed-header sticky top-0 z-50 px-4 py-3 flex items-center justify-between gap-2">
     <div class="header-brand flex items-center gap-2 min-w-0">
       <a href="index.html" class="header-back-btn" aria-label="トップへ戻る" title="トップへ戻る">‹</a>
@@ -82,177 +83,242 @@
     </div>
   </header>
 
-  <main class="max-w-3xl mx-auto px-4 pb-8 pt-4">
-    <article class="themed-card p-5 leading-relaxed sim-doc">
-      <h1 class="text-2xl font-bold mb-3">DNCL表記の読み方</h1>
-      <p class="themed-text-muted text-sm mb-5">
+  <main class="it1-page">
+    <a href="index.html" class="it1-backlink">← 情報Ⅰ 対策TOPへ戻る</a>
+
+    <section class="it1-panel it1-page-hero">
+      <p class="it1-page-hero__kicker">IT1-CODE-POCKET ／ DNCL</p>
+      <h1 class="it1-page-hero__title">DNCL表記の読み方</h1>
+      <p class="it1-page-hero__lead it1-guide-lead">
         DNCLは、共通テスト「情報Ⅰ」で使われる日本語寄りのプログラム表記です。実際のプログラミング言語とは少し違いますが、処理の考え方は同じです。
       </p>
+    </section>
 
-      <h2 class="text-lg font-bold mt-6 mb-2">DNCLは「処理の流れ」を読むための表記</h2>
-      <p class="mb-3">
-        DNCLでは、特定のプログラミング言語に依存しすぎないように、「表示する」「もし」「繰り返す」など、日本語に近い表現が使われます。PythonやJavaScriptの文法を知らなくても、変数に値を入れる、条件を判定する、同じ処理を繰り返す、配列の値を取り出す、といった基本動作を読み取れることが大切です。
-      </p>
-      <p>
-        問題を解くときは、記号を暗記するよりも、各行が何をしているかを短い日本語に直してみましょう。「合計に加える」「条件を満たしたら個数を1増やす」「今までの最大値より大きければ更新する」と読めるようになると、長い問題でも落ち着いて対応できます。
-      </p>
+    <div class="it1-doc">
+      <aside class="it1-doc__side">
+        <details class="it1-toc" data-guide-toc>
+          <summary class="it1-toc__summary">このページの目次</summary>
+          <ol class="it1-toc__list">
+            <li><a href="#flow">「処理の流れ」を読む表記</a></li>
+            <li><a href="#array">配列と添字</a></li>
+            <li><a href="#control">条件分岐と繰り返し</a></li>
+            <li><a href="#mistakes">よくある読み間違い</a></li>
+            <li><a href="#symbols">記号の意味を一覧で覚える</a></li>
+            <li><a href="#compare">3つの表記の対応表</a></li>
+            <li><a href="#practice">1行ずつ日本語に直す練習</a></li>
+          </ol>
+        </details>
+        <div class="it1-doc-tip">
+          <p class="it1-doc-tip__title">読解のコツ</p>
+          <p>
+            DNCLは日本語に近い表記です。各行を<strong>「合計に加える」「個数を1増やす」</strong>のような短い言葉に直しながら読むと迷いません。
+          </p>
+        </div>
+      </aside>
 
-      <h2 class="text-lg font-bold mt-6 mb-2">配列と添字</h2>
-      <p class="mb-3">
-        DNCLでも、複数の値をまとめたものとして配列が出てきます。特に説明がない場合、IT1-CODE-POCKETでは添字を0から始める形で扱っています。例えば <code>Nums[0]</code> は最初の値、<code>Nums[1]</code> は2番目の値です。
-      </p>
-      <p>
-        添字を使う問題では、配列の中身と添字を書き出すことが効果的です。「iを0から要素数-1まで増やす」という繰り返しなら、配列の全要素を順に見ていると判断できます。「i+1」を使う場合は、最後の添字まで進めてよいかを必ず確認しましょう。
-      </p>
+      <article class="it1-panel it1-read it1-doc__body">
+        <section class="it1-doc__section" id="flow">
+          <h2 class="it1-doc__h2">
+            <span class="it1-doc__icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 4v16M5 8h10l4 4-4 4H5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            DNCLは「処理の流れ」を読むための表記
+          </h2>
+          <p>
+            DNCLでは、特定のプログラミング言語に依存しすぎないように、「表示する」「もし」「繰り返す」など、日本語に近い表現が使われます。PythonやJavaScriptの文法を知らなくても、変数に値を入れる、条件を判定する、同じ処理を繰り返す、配列の値を取り出す、といった基本動作を読み取れることが大切です。
+          </p>
+          <p>
+            問題を解くときは、記号を暗記するよりも、各行が何をしているかを短い日本語に直してみましょう。「合計に加える」「条件を満たしたら個数を1増やす」「今までの最大値より大きければ更新する」と読めるようになると、長い問題でも落ち着いて対応できます。
+          </p>
+        </section>
 
-      <h2 class="text-lg font-bold mt-6 mb-2">条件分岐と繰り返し</h2>
-      <p class="mb-3">
-        「もし 条件 ならば」は、条件を満たす場合だけ処理を実行します。条件には、等しいか、大きいか、小さいか、余りがいくつか、といった比較がよく使われます。例えば「n ÷ 2 の余りが0」は偶数判定です。
-      </p>
-      <p>
-        「繰り返す」は、同じ処理を何度も行うための表現です。回数が決まっている繰り返しでは、変数がどの値から始まり、どの値まで増えるのかを確認します。条件を満たす間だけ続く繰り返しでは、どの行で条件が変化するかを見ることが重要です。
-      </p>
+        <section class="it1-doc__section" id="array">
+          <h2 class="it1-doc__h2">
+            <span class="it1-doc__icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="3" y="8" width="5" height="8" rx="1" fill="none" stroke="currentColor" stroke-width="2"/><rect x="9.5" y="8" width="5" height="8" rx="1" fill="none" stroke="currentColor" stroke-width="2"/><rect x="16" y="8" width="5" height="8" rx="1" fill="none" stroke="currentColor" stroke-width="2"/></svg></span>
+            配列と添字
+          </h2>
+          <p>
+            DNCLでも、複数の値をまとめたものとして配列が出てきます。特に説明がない場合、IT1-CODE-POCKETでは添字を0から始める形で扱っています。例えば <code>Nums[0]</code> は最初の値、<code>Nums[1]</code> は2番目の値です。
+          </p>
+          <p>
+            添字を使う問題では、配列の中身と添字を書き出すことが効果的です。「iを0から要素数-1まで増やす」という繰り返しなら、配列の全要素を順に見ていると判断できます。「i+1」を使う場合は、最後の添字まで進めてよいかを必ず確認しましょう。
+          </p>
+        </section>
 
-      <h2 class="text-lg font-bold mt-6 mb-2">よくある読み間違い</h2>
-      <p class="mb-3">
-        DNCLで多い読み間違いは、添字を1から数えてしまうこと、条件の「以上」「より大きい」を取り違えること、繰り返しの最後の値を含めるかどうかを見落とすことです。これらは、答えの選択肢を見る前に小さな表を作るだけでかなり防げます。
-      </p>
-      <p>
-        また、変数名には意味があります。<code>count</code> は個数、<code>total</code> は合計、<code>max</code> や <code>best</code> は最大値や最良値を表すことが多いです。変数名から役割を推測し、更新されるタイミングを追うと、プログラム全体の目的が見えやすくなります。
-      </p>
+        <section class="it1-doc__section" id="control">
+          <h2 class="it1-doc__h2">
+            <span class="it1-doc__icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M17 2l3 3-3 3M4 11V9a4 4 0 0 1 4-4h12M7 22l-3-3 3-3M20 13v2a4 4 0 0 1-4 4H4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            条件分岐と繰り返し
+          </h2>
+          <p>
+            「もし 条件 ならば」は、条件を満たす場合だけ処理を実行します。条件には、等しいか、大きいか、小さいか、余りがいくつか、といった比較がよく使われます。例えば「n ÷ 2 の余りが0」は偶数判定です。
+          </p>
+          <p>
+            「繰り返す」は、同じ処理を何度も行うための表現です。回数が決まっている繰り返しでは、変数がどの値から始まり、どの値まで増えるのかを確認します。条件を満たす間だけ続く繰り返しでは、どの行で条件が変化するかを見ることが重要です。
+          </p>
+        </section>
 
-      <h2 class="text-lg font-bold mt-6 mb-2">記号の意味を一覧で覚える</h2>
-      <p class="mb-3">
-        DNCLで使われる記号は多くありません。この表の分だけ覚えれば、まず困りません。
-      </p>
-      <div class="sim-table-wrap">
-        <table class="sim-table">
-          <thead>
-            <tr>
-              <th scope="col">記号</th>
-              <th scope="col">意味</th>
-              <th scope="col">例</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <th scope="row">｜ ⎿</th>
-              <td data-label="意味">処理のまとまり（字下げの代わり）</td>
-              <td data-label="例">繰り返しや条件の内側を示す</td>
-            </tr>
-            <tr>
-              <th scope="row">÷</th>
-              <td data-label="意味">割り算（整数どうしは商だけ）</td>
-              <td data-label="例">23 ÷ 4 は 5</td>
-            </tr>
-            <tr>
-              <th scope="row">％</th>
-              <td data-label="意味">割った余り</td>
-              <td data-label="例">23 ％ 4 は 3</td>
-            </tr>
-            <tr>
-              <th scope="row">==　!=</th>
-              <td data-label="意味">等しい／等しくない</td>
-              <td data-label="例">score == 100</td>
-            </tr>
-            <tr>
-              <th scope="row">かつ　または</th>
-              <td data-label="意味">2つの条件の組み合わせ</td>
-              <td data-label="例">a &gt;= 15 かつ b &gt;= 40</td>
-            </tr>
-            <tr>
-              <th scope="row">要素数( )</th>
-              <td data-label="意味">配列の個数を返す</td>
-              <td data-label="例">要素数(Nums) - 1 が最後の添字</td>
-            </tr>
-            <tr>
-              <th scope="row">最大値( )</th>
-              <td data-label="意味">2つ以上の値のうち大きいほう</td>
-              <td data-label="例">最大値(到着, 前の終了)</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="sim-note">
-        <strong>÷ と ％ はセットで覚えてください。</strong>
-        「23個のカードを4人で分ける」なら、1人あたりが <code>23 ÷ 4 = 5</code> 枚、
-        余りが <code>23 ％ 4 = 3</code> 枚です。偶数判定の <code>n ％ 2 == 0</code> も、この余りの考え方です。
-      </div>
+        <section class="it1-doc__section" id="mistakes">
+          <h2 class="it1-doc__h2">
+            <span class="it1-doc__icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 3 2 20h20L12 3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v4M12 17h.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+            よくある読み間違い
+          </h2>
+          <p>
+            DNCLで多い読み間違いは、添字を1から数えてしまうこと、条件の「以上」「より大きい」を取り違えること、繰り返しの最後の値を含めるかどうかを見落とすことです。これらは、答えの選択肢を見る前に小さな表を作るだけでかなり防げます。
+          </p>
+          <p>
+            また、変数名には意味があります。<code>count</code> は個数、<code>total</code> は合計、<code>max</code> や <code>best</code> は最大値や最良値を表すことが多いです。変数名から役割を推測し、更新されるタイミングを追うと、プログラム全体の目的が見えやすくなります。
+          </p>
+        </section>
 
-      <h2 class="text-lg font-bold mt-6 mb-2">3つの表記の対応表</h2>
-      <p class="mb-3">
-        同じ処理を DNCL・Python・JavaScript でどう書くかを並べると、
-        <strong>違うのは書き方だけで、考え方は同じ</strong>だとはっきりします。
-      </p>
-      <div class="sim-table-wrap">
-        <table class="sim-table">
-          <thead>
-            <tr>
-              <th scope="col">やること</th>
-              <th scope="col">DNCL</th>
-              <th scope="col">Python</th>
-              <th scope="col">JavaScript</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <th scope="row">表示</th>
-              <td data-label="DNCL">表示する(x)</td>
-              <td data-label="Python">print(x)</td>
-              <td data-label="JavaScript">console.log(x)</td>
-            </tr>
-            <tr>
-              <th scope="row">要素数</th>
-              <td data-label="DNCL">要素数(Nums)</td>
-              <td data-label="Python">len(nums)</td>
-              <td data-label="JavaScript">nums.length</td>
-            </tr>
-            <tr>
-              <th scope="row">条件分岐</th>
-              <td data-label="DNCL">もし 〜 ならば:</td>
-              <td data-label="Python">if 〜:</td>
-              <td data-label="JavaScript">if (〜) { }</td>
-            </tr>
-            <tr>
-              <th scope="row">回数の繰り返し</th>
-              <td data-label="DNCL">i を 0 から 3 まで</td>
-              <td data-label="Python">for i in range(4)</td>
-              <td data-label="JavaScript">for (i = 0; i &lt;= 3; i++)</td>
-            </tr>
-            <tr>
-              <th scope="row">条件の繰り返し</th>
-              <td data-label="DNCL">〜 の間繰り返す:</td>
-              <td data-label="Python">while 〜:</td>
-              <td data-label="JavaScript">while (〜) { }</td>
-            </tr>
-            <tr>
-              <th scope="row">余り</th>
-              <td data-label="DNCL">n ％ 2</td>
-              <td data-label="Python">n % 2</td>
-              <td data-label="JavaScript">n % 2</td>
-            </tr>
-            <tr>
-              <th scope="row">まとまり</th>
-              <td data-label="DNCL">｜ と ⎿</td>
-              <td data-label="Python">字下げ</td>
-              <td data-label="JavaScript">波かっこ { }</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-      <p>
-        <strong>いちばん注意すべきは「回数の繰り返し」の行</strong>です。
-        DNCL の「0 から 3 まで」は<strong>両端を含んで4回</strong>、
-        Python の <code>range(4)</code> も4回ですが、書かれている数字の意味が違います
-        （DNCLは「3まで」、Pythonは「4の手前まで」）。
-        <strong>数字をそのまま読み替えると1回ずれます。</strong>
-      </p>
+        <section class="it1-doc__section" id="symbols">
+          <h2 class="it1-doc__h2">
+            <span class="it1-doc__icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M9 10v10" fill="none" stroke="currentColor" stroke-width="2"/></svg></span>
+            記号の意味を一覧で覚える
+          </h2>
+          <p>DNCLで使われる記号は多くありません。この表の分だけ覚えれば、まず困りません。</p>
+          <div class="it1-table-wrap">
+            <table class="it1-table it1-table--wide">
+              <thead>
+                <tr>
+                  <th scope="col">記号</th>
+                  <th scope="col">意味</th>
+                  <th scope="col">例</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row"><code>｜</code> <code>⎿</code></th>
+                  <td>処理のまとまり（字下げの代わり）</td>
+                  <td>繰り返しや条件の内側を示す</td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>÷</code></th>
+                  <td>割り算（整数どうしは商だけ）</td>
+                  <td><code>23 ÷ 4</code> は 5</td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>％</code></th>
+                  <td>割った余り</td>
+                  <td><code>23 ％ 4</code> は 3</td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>==</code> <code>!=</code></th>
+                  <td>等しい／等しくない</td>
+                  <td><code>score == 100</code></td>
+                </tr>
+                <tr>
+                  <th scope="row">かつ　または</th>
+                  <td>2つの条件の組み合わせ</td>
+                  <td><code>a &gt;= 15 かつ b &gt;= 40</code></td>
+                </tr>
+                <tr>
+                  <th scope="row">要素数( )</th>
+                  <td>配列の個数を返す</td>
+                  <td><code>要素数(Nums) - 1</code> が最後の添字</td>
+                </tr>
+                <tr>
+                  <th scope="row">最大値( )</th>
+                  <td>2つ以上の値のうち大きいほう</td>
+                  <td><code>最大値(到着, 前の終了)</code></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="it1-scroll-hint" aria-hidden="true">表は横にスクロールできます</p>
+          <div class="it1-note">
+            <p>
+              <strong>÷ と ％ はセットで覚えてください。</strong>
+              「23個のカードを4人で分ける」なら、1人あたりが <code>23 ÷ 4 = 5</code> 枚、
+              余りが <code>23 ％ 4 = 3</code> 枚です。偶数判定の <code>n ％ 2 == 0</code> も、この余りの考え方です。
+            </p>
+          </div>
+        </section>
 
-      <h2 class="text-lg font-bold mt-6 mb-2">1行ずつ日本語に直す練習</h2>
-      <p class="mb-3">
-        DNCLは日本語に近い表記なので、<strong>各行を短い日本語に言い換える</strong>のが有効です。
-      </p>
-      <pre class="code-block">Nums = [3, 8, 5]
+        <section class="it1-doc__section" id="compare">
+          <h2 class="it1-doc__h2">
+            <span class="it1-doc__icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="2" y="5" width="6" height="14" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="9" y="5" width="6" height="14" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="16" y="5" width="6" height="14" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/></svg></span>
+            3つの表記の対応表
+          </h2>
+          <p>
+            同じ処理を DNCL・Python・JavaScript でどう書くかを並べると、
+            <strong>違うのは書き方だけで、考え方は同じ</strong>だとはっきりします。
+          </p>
+          <div class="it1-table-wrap">
+            <table class="it1-table it1-table--wide it1-table--langs">
+              <thead>
+                <tr>
+                  <th scope="col">やること</th>
+                  <th scope="col">DNCL</th>
+                  <th scope="col">Python</th>
+                  <th scope="col">JavaScript</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">表示</th>
+                  <td><code>表示する(x)</code></td>
+                  <td><code>print(x)</code></td>
+                  <td><code>console.log(x)</code></td>
+                </tr>
+                <tr>
+                  <th scope="row">要素数</th>
+                  <td><code>要素数(Nums)</code></td>
+                  <td><code>len(nums)</code></td>
+                  <td><code>nums.length</code></td>
+                </tr>
+                <tr>
+                  <th scope="row">条件分岐</th>
+                  <td><code>もし 〜 ならば:</code></td>
+                  <td><code>if 〜:</code></td>
+                  <td><code>if (〜) { }</code></td>
+                </tr>
+                <tr class="is-key">
+                  <th scope="row">回数の繰り返し</th>
+                  <td><code>i を 0 から 3 まで</code></td>
+                  <td><code>for i in range(4)</code></td>
+                  <td><code>for (i = 0; i &lt;= 3; i++)</code></td>
+                </tr>
+                <tr>
+                  <th scope="row">条件の繰り返し</th>
+                  <td><code>〜 の間繰り返す:</code></td>
+                  <td><code>while 〜:</code></td>
+                  <td><code>while (〜) { }</code></td>
+                </tr>
+                <tr>
+                  <th scope="row">余り</th>
+                  <td><code>n ％ 2</code></td>
+                  <td><code>n % 2</code></td>
+                  <td><code>n % 2</code></td>
+                </tr>
+                <tr>
+                  <th scope="row">まとまり</th>
+                  <td><code>｜</code> と <code>⎿</code></td>
+                  <td>字下げ</td>
+                  <td>波かっこ <code>{ }</code></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="it1-scroll-hint" aria-hidden="true">表は横にスクロールできます</p>
+          <div class="it1-note it1-note--alert">
+            <p>
+              <strong>いちばん注意すべきは「回数の繰り返し」の行</strong>です。
+              DNCL の「0 から 3 まで」は<strong>両端を含んで4回</strong>、
+              Python の <code>range(4)</code> も4回ですが、書かれている数字の意味が違います
+              （DNCLは「3まで」、Pythonは「4の手前まで」）。
+              <strong>数字をそのまま読み替えると1回ずれます。</strong>
+            </p>
+          </div>
+        </section>
+
+        <section class="it1-doc__section" id="practice">
+          <h2 class="it1-doc__h2">
+            <span class="it1-doc__icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M4 20h4L19 9l-4-4L4 16v4Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m13.5 6.5 4 4" fill="none" stroke="currentColor" stroke-width="2"/></svg></span>
+            1行ずつ日本語に直す練習
+          </h2>
+          <p>
+            DNCLは日本語に近い表記なので、<strong>各行を短い日本語に言い換える</strong>のが有効です。
+          </p>
+          <pre class="it1-code it1-guide-code">Nums = [3, 8, 5]
 count = 0
 
 i を 0 から 要素数(Nums) - 1 まで 1 ずつ増やしながら繰り返す:
@@ -260,59 +326,34 @@ i を 0 から 要素数(Nums) - 1 まで 1 ずつ増やしながら繰り返す
 ⎿⎿ count = count + 1
 
 表示する(count)</pre>
-      <div class="sim-table-wrap">
-        <table class="sim-table">
-          <thead>
-            <tr>
-              <th scope="col">行</th>
-              <th scope="col">日本語に直すと</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <th scope="row">Nums = [3, 8, 5]</th>
-              <td data-label="日本語に直すと">3個の数を用意する</td>
-            </tr>
-            <tr>
-              <th scope="row">count = 0</th>
-              <td data-label="日本語に直すと">数える箱を0にしておく</td>
-            </tr>
-            <tr>
-              <th scope="row">i を 0 から …</th>
-              <td data-label="日本語に直すと">全部の要素を先頭から1つずつ見る</td>
-            </tr>
-            <tr>
-              <th scope="row">もし Nums[i] &gt; 4</th>
-              <td data-label="日本語に直すと">いま見ている値が4より大きければ</td>
-            </tr>
-            <tr>
-              <th scope="row">count = count + 1</th>
-              <td data-label="日本語に直すと">箱を1増やす</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-      <p>
-        通して読むと「<strong>4より大きい値が何個あるかを数えるプログラム</strong>」だと分かります（答えは2）。
-        <strong>プログラム全体の目的を言葉にできれば、選択肢の絞り込みが一気に楽になります。</strong>
-        テーマ別の練習は<a href="reading.html" class="font-bold" style="color: var(--accent);">プログラムの読み方</a>にまとめています。
-      </p>
+          <ol class="it1-trans">
+            <li class="it1-trans__head" aria-hidden="true"><span>行</span><span>日本語に直すと</span></li>
+            <li><code class="it1-trans__code">Nums = [3, 8, 5]</code><span class="it1-trans__ja">3個の数を用意する</span></li>
+            <li><code class="it1-trans__code">count = 0</code><span class="it1-trans__ja">数える箱を0にしておく</span></li>
+            <li><code class="it1-trans__code">i を 0 から …</code><span class="it1-trans__ja">全部の要素を先頭から1つずつ見る</span></li>
+            <li><code class="it1-trans__code">もし Nums[i] &gt; 4</code><span class="it1-trans__ja">いま見ている値が4より大きければ</span></li>
+            <li><code class="it1-trans__code">count = count + 1</code><span class="it1-trans__ja">箱を1増やす</span></li>
+          </ol>
+          <p>
+            通して読むと「<strong>4より大きい値が何個あるかを数えるプログラム</strong>」だと分かります（答えは2）。
+            <strong>プログラム全体の目的を言葉にできれば、選択肢の絞り込みが一気に楽になります。</strong>
+            テーマ別の練習は<a href="reading.html" class="it1-inline-link">プログラムの読み方</a>にまとめています。
+          </p>
+          <a href="notation.html" class="it1-outline-btn it1-guide-more">表記解説ページも見る</a>
+        </section>
 
-      <div class="mt-6">
-        <a href="notation.html" class="themed-btn-secondary block w-full py-3 text-center font-bold">表記解説ページも見る</a>
-      </div>
-
-      <section class="themed-card p-4 mt-5">
-        <h2 class="text-lg font-bold mb-3">次に読むページ</h2>
-        <div class="grid grid-cols-1 gap-2">
-          <a href="reading.html" class="themed-btn-secondary block w-full py-3 px-4 text-sm font-bold">プログラムの読み方（トレース練習）</a>
-          <a href="study-guide.html" class="themed-btn-secondary block w-full py-3 px-4 text-sm font-bold">情報Ⅰ 第3問の勉強法</a>
-          <a href="python-guide.html" class="themed-btn-secondary block w-full py-3 px-4 text-sm font-bold">Pythonで押さえる基礎文法</a>
-          <a href="javascript-guide.html" class="themed-btn-secondary block w-full py-3 px-4 text-sm font-bold">JavaScriptの配列・条件分岐・繰り返し</a>
-          <a href="index.html?lang=dncl" class="themed-btn-primary block w-full py-3 px-4 text-sm font-bold text-center">DNCLモードで練習する</a>
-        </div>
-      </section>
-    </article>
+        <section class="it1-doc__next">
+          <h2 class="it1-card__title">次に読むページ</h2>
+          <nav class="it1-linklist" aria-label="次に読むページ">
+            <a href="reading.html" class="it1-row">プログラムの読み方（トレース練習）</a>
+            <a href="study-guide.html" class="it1-row">情報Ⅰ 第3問の勉強法</a>
+            <a href="python-guide.html" class="it1-row">Pythonで押さえる基礎文法</a>
+            <a href="javascript-guide.html" class="it1-row">JavaScriptの配列・条件分岐・繰り返し</a>
+          </nav>
+          <a href="index.html?lang=dncl" class="it1-start it1-guide-cta">▶ DNCLモードで練習する</a>
+        </section>
+      </article>
+    </div>
   </main>
   <div id="site-footer">
     <footer class="site-footer">
@@ -328,5 +369,6 @@ i を 0 から 要素数(Nums) - 1 まで 1 ずつ増やしながら繰り返す
     </footer>
   </div>
   <script src="js/footer.js"></script>
+  <script src="js/guide.js"></script>
 </body>
 </html>
