@@ -285,6 +285,8 @@ $axes = [
         <?php endif; ?>
     </section>
 
+    <?php if ( function_exists('mytheme_videos_render_home_section') ) mytheme_videos_render_home_section(); ?>
+
     <?php if ( ! empty($featured_work_ids) && function_exists('mytheme_render_work_tile') ) : ?>
     <!-- 開発作品 -->
     <section class="home-section" aria-labelledby="home-works-title">
