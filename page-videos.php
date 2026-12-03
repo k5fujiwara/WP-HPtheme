@@ -21,7 +21,7 @@ $position = ($paged - 1) * $per_page;
 
     <header class="page-header k5v-page__header">
         <h1 class="page-title">動画で学ぶ</h1>
-        <p class="k5v-page__lead">数学・情報Ⅰ・プログラミングの「なぜ？」を、1分前後の短い動画で解説しています。図形の動きやクイズを通して、公式やアルゴリズム、技術の仕組みを確かめてみてください。</p>
+        <p class="k5v-page__lead">数学・情報Ⅰ・プログラミングの「なぜ？」を、短い動画で解説しています。すべて30秒未満の動画です。図形の動きやクイズを通して、公式やアルゴリズム、技術の仕組みを確かめてみてください。</p>
         <p class="k5v-page__channel">
             <a class="home-textlink" href="<?php echo esc_url($channel_url); ?>" target="_blank" rel="noopener noreferrer external">YouTubeチャンネル「<?php echo esc_html((string) mytheme_videos_config_value('channel_name')); ?>」を見る</a>
         </p>
