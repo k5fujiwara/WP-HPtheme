@@ -68,7 +68,7 @@ function mytheme_assets() {
     $theme_dir = get_template_directory();
 
     if ( function_exists('mytheme_is_quiz_page') && mytheme_is_quiz_page() ) {
-        $sq_css_rel  = mytheme_get_theme_asset_rel_path('/assets/css/pages/science-quiz', '.css');
+        $sq_css_rel  = mytheme_get_theme_asset_rel_path(is_page('science-quiz') ? '/assets/css/pages/science-quiz-app' : '/assets/css/pages/science-quiz', '.css');
         $sq_css_path = $theme_dir . $sq_css_rel;
         if ( file_exists($sq_css_path) ) {
             $sq_css_ver = (string) filemtime($sq_css_path);

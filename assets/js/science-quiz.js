@@ -22,6 +22,14 @@
   const reviewEl = root.querySelector('[data-sq-review]');
   const retryBtn = root.querySelector('[data-sq-retry]');
   const againBtn = document.querySelector('[data-sq-again]');
+  const isV2 = root.getAttribute('data-sq-layout') === 'v2';
+  const summaryEl = root.querySelector('[data-sq-summary]');
+  const barEl = root.querySelector('[data-sq-bar]');
+  const changeBtn = root.querySelector('[data-sq-change]');
+  const filterBtns = root.querySelectorAll('[data-sq-filter]');
+  const sumContextEl = root.querySelector('[data-sq-summary-context]');
+  const sumTitleEl = root.querySelector('[data-sq-summary-title]');
+  const sumNoteEl = root.querySelector('[data-sq-summary-note]');
   const marks = ['ア', 'イ', 'ウ', 'エ'];
   const waitEl = document.createElement('div');
   waitEl.className = 'sq-wait';
@@ -39,6 +47,7 @@
     session: '',
     waiting: false,
     finishedCurrent: false,
+    contextLabel: '',
   };
 
   function adBoxVisible(box) {
@@ -114,7 +123,7 @@
     root.classList.toggle('is-busy', el !== setupEl);
     if (againBtn) {
       againBtn.hidden = el === setupEl;
-      againBtn.textContent = el === resultEl ? 'もう一度' : '選びなおす';
+      if (!isV2) againBtn.textContent = el === resultEl ? 'もう一度' : '選びなおす';
     }
   }
 
@@ -232,6 +241,13 @@
 
   function syncStart() {
     startBtn.disabled = !(state.grade && state.unit && state.count > 0) || state.waiting;
+    if (summaryEl) {
+      const grade = currentGrade();
+      const unit = currentUnit();
+      summaryEl.textContent = grade && unit
+        ? '選択中：' + (grade.short || grade.label) + ' ／ ' + unit.label + ' ／ ' + state.count + '問'
+        : '';
+    }
   }
 
   const soundOk = cfg.sounds && cfg.sounds.ok ? new Audio(cfg.sounds.ok) : null;
@@ -308,7 +324,93 @@
     });
   }
 
+  function setFilter(mode) {
+    Array.prototype.forEach.call(filterBtns, function (btn) {
+      const on = btn.getAttribute('data-sq-filter') === mode;
+      btn.classList.toggle('is-on', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    reviewEl.classList.toggle('is-ng-only', mode === 'ng');
+  }
+
+  function summaryMessage(rate) {
+    if (rate === 100) return ['全問正解！', 'よくできました'];
+    if (rate >= 80) return ['よくできました！', 'あと少しで満点'];
+    if (rate >= 50) return ['もう一息！', '復習して再挑戦'];
+    return ['復習しよう！', '正解を確認しよう'];
+  }
+
+  function el(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  function paintReviewV2(items, score, total) {
+    const rate = total ? Math.round((score / total) * 100) : 0;
+    const msg = summaryMessage(rate);
+    const wrong = (items || []).filter(function (item) { return !item.ok; }).length;
+
+    sumContextEl.textContent = '';
+    sumContextEl.appendChild(document.createTextNode((state.contextLabel ? state.contextLabel + ' ／ ' : '')));
+    sumContextEl.appendChild(el('span', 'sq-only-pc', '演習'));
+    sumContextEl.appendChild(document.createTextNode('結果'));
+
+    sumTitleEl.textContent = '';
+    sumTitleEl.appendChild(el('span', '', msg[0]));
+    sumTitleEl.appendChild(el('span', 'sq-only-pc', msg[1]));
+
+    sumNoteEl.textContent = '';
+    sumNoteEl.appendChild(el('span', 'sq-only-pc', '回答内容と正解を下のリストで確認できます。'));
+    sumNoteEl.appendChild(el('span', 'sq-only-sp', '正答率 ' + rate + '%'));
+
+    scoreEl.textContent = '';
+    scoreEl.classList.toggle('is-perfect', rate === 100);
+    scoreEl.appendChild(el('span', 'sq-score__num', score + ' / ' + total));
+    scoreEl.appendChild(el('span', 'sq-score__rate sq-only-pc', '（' + rate + '%）'));
+
+    filterBtns.forEach(function (btn) {
+      const mode = btn.getAttribute('data-sq-filter');
+      btn.textContent = (mode === 'ng' ? '不正解のみ' : 'すべて') + '（' + (mode === 'ng' ? wrong : (items || []).length) + '）';
+    });
+    setFilter('all');
+
+    reviewEl.innerHTML = '';
+    (items || []).forEach(function (item, n) {
+      const article = el('article', 'sq-review-item ' + (item.ok ? 'is-ok' : 'is-ng'));
+      const head = el('p', 'sq-review-head');
+      const badge = el('span', 'sq-review-badge');
+      badge.appendChild(el('span', 'sq-only-sp', '第' + (n + 1) + '問・'));
+      badge.appendChild(document.createTextNode(item.ok ? '正解' : '不正解'));
+      head.appendChild(badge);
+      head.appendChild(el('span', 'sq-review-num sq-only-pc', '第' + (n + 1) + '問'));
+      article.appendChild(head);
+
+      const q = el('p', 'sq-review-q', (n + 1) + '. ' + (item.prompt ? item.prompt + '　' + item.question : item.question));
+      article.appendChild(q);
+
+      const choiceText = function (i) {
+        return (marks[i] || '') + ' ' + ((item.choices || [])[i] || '');
+      };
+      if (item.ok) {
+        article.appendChild(el('p', 'sq-review-answer', '選択・正解：' + choiceText(item.correct)));
+      } else {
+        if (typeof item.selected === 'number' && item.selected >= 0) {
+          article.appendChild(el('p', 'sq-review-answer is-wrong', '選択：' + choiceText(item.selected)));
+        }
+        article.appendChild(el('p', 'sq-review-answer', '正解：' + choiceText(item.correct)));
+      }
+      reviewEl.appendChild(article);
+    });
+    reviewEl.appendChild(el('p', 'sq-review-empty', '不正解の問題はありません。'));
+  }
+
   function paintReview(items, score, total) {
+    if (isV2) {
+      paintReviewV2(items, score, total);
+      return;
+    }
     scoreEl.textContent = score + ' / ' + total;
     scoreEl.classList.remove('is-write');
     void scoreEl.offsetWidth;
@@ -357,7 +459,9 @@
   function paintQuestion(q) {
     state.finishedCurrent = false;
     progressEl.textContent = q.index + ' / ' + q.total;
-    contextEl.textContent = [q.grade_label, q.unit_label].filter(Boolean).join('　');
+    state.contextLabel = [q.grade_label, q.unit_label].filter(Boolean).join('・');
+    contextEl.textContent = [q.grade_label, q.unit_label].filter(Boolean).join(isV2 ? '・' : '　');
+    if (barEl) barEl.style.width = (q.total ? Math.round((q.index / q.total) * 100) : 0) + '%';
     questionEl.textContent = '';
     if (q.prompt) {
       const prompt = document.createElement('span');
@@ -413,12 +517,13 @@
         Array.prototype.forEach.call(choicesEl.querySelectorAll('button'), function (btn, i) {
           if (i === data.correct_index) btn.classList.add('is-correct');
           if (btn === clicked && !data.correct) btn.classList.add('is-wrong');
+          if (btn === clicked) btn.classList.add('is-picked');
         });
         showStamp(!!data.correct);
         playJudgeSound(!!data.correct);
         feedbackEl.textContent = data.correct ? '正解' : '不正解';
         if (data.finished) {
-          setNextReady(true, '結果');
+          setNextReady(true, isV2 ? '結果を見る' : '結果');
           nextBtn.onclick = function () {
             paintReview(data.review, data.score, data.total);
             show(resultEl);
@@ -447,6 +552,11 @@
 
   startBtn.addEventListener('click', function () {
     if (startBtn.disabled || state.waiting) return;
+    startQuiz();
+  });
+
+  function startQuiz() {
+    if (state.waiting) return;
     state.waiting = true;
     startBtn.disabled = true;
     startBtn.textContent = '出題を用意しています…';
@@ -476,13 +586,27 @@
         startBtn.textContent = 'クイズを始める';
         syncStart();
       });
-  });
+  }
 
   if (retryBtn) {
     retryBtn.addEventListener('click', function () {
+      if (isV2) {
+        startQuiz();
+        return;
+      }
       resetToSetup(false);
     });
   }
+  if (changeBtn) {
+    changeBtn.addEventListener('click', function () {
+      resetToSetup(false);
+    });
+  }
+  Array.prototype.forEach.call(filterBtns, function (btn) {
+    btn.addEventListener('click', function () {
+      setFilter(btn.getAttribute('data-sq-filter'));
+    });
+  });
   if (againBtn) {
     againBtn.addEventListener('click', function () {
       resetToSetup(!playEl.hidden);

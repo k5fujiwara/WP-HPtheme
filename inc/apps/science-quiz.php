@@ -429,6 +429,63 @@ function mytheme_quiz_tools_nav(string $current): void {
     echo '</nav>';
 }
 
+/**
+ * 学習ツール共通の上部ナビ（PC：右寄せの科目ピル＋ホーム、SP：タイトル＋横スクロールの科目チップ）
+ */
+function mytheme_render_quiz_app_header(string $current, string $app_title): void {
+    $page_url = function (string $slug): string {
+        return function_exists('mytheme_get_page_url_by_path')
+            ? mytheme_get_page_url_by_path($slug, home_url('/' . $slug . '/'))
+            : home_url('/' . $slug . '/');
+    };
+    $items = [
+        'science-quiz'    => ['label' => '中学理科', 'url' => $page_url('science-quiz')],
+        'japanese-quiz'   => ['label' => '国語クイズ', 'url' => $page_url('japanese-quiz')],
+        'it1-code-pocket' => ['label' => '情報Ⅰ', 'url' => function_exists('mytheme_it1_home_url') ? mytheme_it1_home_url() : home_url('/it1-code-pocket/')],
+    ];
+    ?>
+    <div class="site-header-shell qz-header-shell">
+        <header class="qz-header" role="banner">
+            <div class="qz-header__inner">
+                <a class="qz-brand" href="<?php echo esc_url(home_url('/')); ?>" rel="home">
+                    <svg class="qz-brand__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 3h6M10 3v6.2L4.6 18.4A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.4-2.6L14 9.2V3M7.4 15h9.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <span class="qz-brand__text">
+                        <span class="qz-brand__site"><?php bloginfo('name'); ?></span>
+                        <span class="qz-brand__sub">学習ツール ／ 4択演習</span>
+                    </span>
+                    <span class="qz-brand__app"><?php echo esc_html($app_title); ?></span>
+                </a>
+                <nav class="qz-subjects" aria-label="学習ツールの切り替え">
+                    <?php foreach ( $items as $key => $item ) : ?>
+                        <a class="qz-subjects__item<?php echo $key === $current ? ' is-current' : ''; ?>" href="<?php echo esc_url($item['url']); ?>"<?php echo $key === $current ? ' aria-current="page"' : ''; ?>><?php echo esc_html($item['label']); ?></a>
+                    <?php endforeach; ?>
+                </nav>
+                <a class="qz-home" href="<?php echo esc_url(home_url('/')); ?>">ホーム</a>
+            </div>
+        </header>
+    </div>
+    <?php
+}
+
+function mytheme_render_quiz_app_footer(): void {
+    $links = [
+        'privacy-policy' => 'プライバシーポリシー',
+        'disclaimer'     => '免責事項 / 広告表記',
+    ];
+    ?>
+    <footer class="qz-footer" role="contentinfo">
+        <div class="qz-footer__inner">
+            <p class="qz-footer__copy">&copy; <?php echo esc_html(date('Y')); ?> <?php bloginfo('name'); ?></p>
+            <nav class="qz-footer__links" aria-label="サイト情報">
+                <?php foreach ( $links as $slug => $label ) : ?>
+                    <a href="<?php echo esc_url(function_exists('mytheme_get_page_url_by_path') ? mytheme_get_page_url_by_path($slug, home_url('/' . $slug . '/')) : home_url('/' . $slug . '/')); ?>"><?php echo esc_html($label); ?></a>
+                <?php endforeach; ?>
+            </nav>
+        </div>
+    </footer>
+    <?php
+}
+
 function mytheme_science_quiz_body_class(array $classes): array {
     if ( is_page('science-quiz') ) {
         $classes[] = 'science-quiz-app';
