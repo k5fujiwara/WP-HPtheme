@@ -100,6 +100,26 @@ function mytheme_videos_render_modal(): void {
 }
 add_action('wp_footer', 'mytheme_videos_render_modal', 5);
 
+/**
+ * 廃止した「学習おすすめ動画」（/youtube-learning/ ほか）の旧URLを動画一覧へ恒久転送する。
+ * WordPressの404推測リダイレクトより先に処理するため優先度1。
+ */
+function mytheme_videos_redirect_retired_urls(): void {
+    if ( ! is_404() ) return;
+
+    $path = (string) wp_parse_url(isset($_SERVER['REQUEST_URI']) ? wp_unslash($_SERVER['REQUEST_URI']) : '', PHP_URL_PATH);
+    $base = rtrim((string) wp_parse_url(home_url('/'), PHP_URL_PATH), '/');
+    if ( $base !== '' && strpos($path, $base) === 0 ) {
+        $path = substr($path, strlen($base));
+    }
+
+    if ( preg_match('#^/(youtube-learning|youtube-topic|youtube-channel)(/|$)#', $path) ) {
+        wp_safe_redirect(mytheme_videos_page_url(), 301);
+        exit;
+    }
+}
+add_action('template_redirect', 'mytheme_videos_redirect_retired_urls', 1);
+
 function mytheme_videos_enqueue_assets(): void {
     if ( is_admin() || ! ( is_front_page() || mytheme_videos_is_list_page() ) ) return;
     if ( ! function_exists('mytheme_get_theme_asset_rel_path') ) return;

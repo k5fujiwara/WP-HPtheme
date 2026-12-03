@@ -45,8 +45,6 @@ mytheme/
 - `news.php` お知らせ
 - `beengineer-news.php` BeEngineer通信
 - `works.php` 開発作品（初期データは `work-seed-content.php`）
-- `youtube-learning.php` YouTube学習（他チャンネルの動画を紹介する記事。下の videos/ とは別物）
-
 ### videos/ — 自分のYouTubeチャンネルの自動連携（動画で学ぶ）
 YouTube公式のRSS（Atom）フィードを WP-Cron（`k5_youtube_sync_event`、1時間ごと）で取得し、非公開の投稿タイプ `k5_video` に保存する。動画を公開すれば、TOPと `/videos/` に自動で並ぶ。
 - `video-config.php` チャンネルID・URL・表示件数などの設定（チャンネル変更はここだけ）

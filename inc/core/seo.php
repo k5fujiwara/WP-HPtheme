@@ -161,17 +161,11 @@ function mytheme_seo_get_description(): string {
     return mytheme_seo_clean_text($site_desc);
 }
 
-function mytheme_seo_is_youtube_learning(): bool {
-    return is_post_type_archive('youtube_learning')
-        || is_singular('youtube_learning')
-        || is_tax(['yt_topic', 'yt_channel']);
-}
-
 function mytheme_seo_get_robots_content(): string {
     $index = true;
     $follow = true;
 
-    if ( is_404() || is_search() || is_feed() || is_attachment() || mytheme_seo_is_learning_filter_url() || is_author() || is_date() || is_tag() || mytheme_seo_is_youtube_learning() ) {
+    if ( is_404() || is_search() || is_feed() || is_attachment() || mytheme_seo_is_learning_filter_url() || is_author() || is_date() || is_tag() ) {
         $index = false;
     }
 
@@ -480,25 +474,6 @@ function mytheme_get_breadcrumb_schema_data(): array {
             'name'     => get_the_title($post_id),
             'item'     => get_permalink($post_id),
         ];
-    } elseif ( is_singular('youtube_learning') ) {
-        $youtube_learning_archive_url = get_post_type_archive_link('youtube_learning');
-        if ( $youtube_learning_archive_url ) {
-            $breadcrumbs['itemListElement'][] = [
-                '@type'    => 'ListItem',
-                'position' => $position,
-                'name'     => '学習おすすめ動画',
-                'item'     => $youtube_learning_archive_url,
-            ];
-            $position++;
-        }
-
-        $post_id = get_queried_object_id();
-        $breadcrumbs['itemListElement'][] = [
-            '@type'    => 'ListItem',
-            'position' => $position,
-            'name'     => get_the_title($post_id),
-            'item'     => get_permalink($post_id),
-        ];
     } elseif ( is_singular() ) {
         $post_id = get_queried_object_id();
         $breadcrumbs['itemListElement'][] = [
@@ -603,10 +578,6 @@ function mytheme_filter_sitemap_post_types($post_types) {
     if ( isset($post_types['attachment']) ) {
         unset($post_types['attachment']);
     }
-    if ( isset($post_types['youtube_learning']) ) {
-        unset($post_types['youtube_learning']);
-    }
-
     foreach ( ['dictionary', 'news', 'beengineer-news', 'work'] as $post_type ) {
         $object = get_post_type_object($post_type);
         if ( $object && ! empty($object->public) && ! empty($object->publicly_queryable) ) {
@@ -634,7 +605,7 @@ add_filter('wp_sitemaps_add_provider', 'mytheme_disable_users_sitemap_provider',
  * タグアーカイブはサイトマップから外す（検出済み未登録の主因になりやすい）
  */
 function mytheme_filter_sitemap_taxonomies($taxonomies) {
-    unset($taxonomies['post_tag'], $taxonomies['yt_topic'], $taxonomies['yt_channel']);
+    unset($taxonomies['post_tag']);
     return $taxonomies;
 }
 add_filter('wp_sitemaps_taxonomies', 'mytheme_filter_sitemap_taxonomies');

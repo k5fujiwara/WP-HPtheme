@@ -77,9 +77,7 @@ function mytheme_add_dns_prefetch($urls, $relation_type) {
         return $urls;
     }
 
-    $needs_youtube = is_singular('youtube_learning')
-        || is_post_type_archive('youtube_learning')
-        || is_singular('work')
+    $needs_youtube = is_singular('work')
         || is_page(['works', 'loto6', 'auto-typing', 'quest4']);
 
     if ( $needs_youtube ) {
