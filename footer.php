@@ -29,6 +29,10 @@
                     'url'   => $learning_column_url,
                 ],
                 [
+                    'label' => '動画で学ぶ',
+                    'url'   => function_exists('mytheme_videos_page_url') ? mytheme_videos_page_url() : home_url('/videos/'),
+                ],
+                [
                     'label' => '開発作品',
                     'url'   => $works_url,
                 ],

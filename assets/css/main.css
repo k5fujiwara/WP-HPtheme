@@ -10383,6 +10383,13 @@ body.admin-bar .site-header-shell {
     }
 }
 
+/* この幅ではPCナビに全項目が収まらないため、動画一覧への導線はTOPとフッターに任せる */
+@media (min-width: 901px) and (max-width: 1239px) {
+    .site-nav__item--wide-only {
+        display: none;
+    }
+}
+
 @media (max-width: 900px) {
     .site-header-bar {
         display: block;

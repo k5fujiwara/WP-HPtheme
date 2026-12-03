@@ -697,7 +697,10 @@
             const link = target.closest('a');
             if (link) {
                 const href = link.getAttribute('href') || '';
-                if (href.startsWith('http') && !link.href.includes(window.location.hostname)) {
+                // 動画カードは通常クリックだとサイト内のモーダルで再生するため、外部リンクとして数えない
+                const opensVideoModal = link.hasAttribute('data-k5v-open')
+                    && !(event.metaKey || event.ctrlKey || event.shiftKey || event.altKey);
+                if (href.startsWith('http') && !link.href.includes(window.location.hostname) && !opensVideoModal) {
                     sendToGA4('click', {
                         link_domain: new URL(link.href).hostname,
                         link_url: link.href,

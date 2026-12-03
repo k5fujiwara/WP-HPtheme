@@ -79,6 +79,13 @@ $mytheme_modules = [
     'post-types/works',
     'post-types/youtube-learning',
 
+    // videos: 自分のYouTubeチャンネルの自動取得と「動画で学ぶ」の表示
+    'videos/video-config',
+    'videos/video-store',
+    'videos/video-sync',
+    'videos/video-admin',
+    'videos/video-display',
+
     // apps: サイト内アプリ（クイズ・情報Ⅰコードポケット）
     'apps/science-quiz',
     'apps/japanese-quiz',

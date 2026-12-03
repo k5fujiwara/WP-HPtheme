@@ -37,6 +37,11 @@ function mytheme_get_primary_menu_items() {
             'url'   => $learning_column_url,
         ],
         [
+            'label' => '動画で学ぶ',
+            'url'   => function_exists('mytheme_videos_page_url') ? mytheme_videos_page_url() : home_url('/videos/'),
+            'class' => 'site-nav__item--wide-only',
+        ],
+        [
             'label' => '学習ツール',
             'children' => [
                 [
@@ -133,6 +138,10 @@ function mytheme_is_primary_menu_item_current(string $label): bool {
         }
 
         return is_page('learning-column') || is_home() || is_singular('post') || is_search() || is_category() || is_tag() || is_tax();
+    }
+
+    if ( $label === '動画で学ぶ' ) {
+        return is_page('videos');
     }
 
     if ( $label === '学習ツール' ) {
@@ -252,6 +261,9 @@ function mytheme_render_primary_menu_item(array $it): void {
 
     $is_current = mytheme_is_primary_menu_item_current($label);
     $classes = ['menu-item', 'site-nav__item'];
+    if ( ! empty($it['class']) ) {
+        $classes[] = (string) $it['class'];
+    }
 
     if ( $has_children ) {
         $classes[] = 'menu-item-has-children';
