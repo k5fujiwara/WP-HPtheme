@@ -198,6 +198,13 @@ function mytheme_videos_admin_columns(array $columns): array {
 }
 add_filter('manage_k5_video_posts_columns', 'mytheme_videos_admin_columns');
 
+// 作成者は取得した経路（手動＝管理者、自動＝なし）で変わるだけなので、「所有」の絞り込みは出さない。
+function mytheme_videos_admin_views(array $views): array {
+    unset($views['mine']);
+    return $views;
+}
+add_filter('views_edit-k5_video', 'mytheme_videos_admin_views');
+
 function mytheme_videos_admin_column_content(string $column, int $post_id): void {
     $video = mytheme_videos_get($post_id);
     if ( ! $video ) return;
