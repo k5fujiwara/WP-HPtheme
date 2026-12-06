@@ -49,6 +49,7 @@ mytheme/
 YouTube公式のRSS（Atom）フィードを WP-Cron（`k5_youtube_sync_event`、1時間ごと）で取得し、非公開の投稿タイプ `k5_video` に保存する。動画を公開すれば、TOPと `/videos/` に自動で並ぶ。
 - `video-config.php` チャンネルID・URL・表示件数などの設定（チャンネル変更はここだけ）
 - `video-store.php` 投稿タイプ `k5_video`（公開＝表示、下書き＝非表示）、保存・更新、表示用キャッシュの削除
+- `video-api.php` YouTube Data API v3 での全動画取得（管理画面でAPIキーを設定したときだけ使う。RSSは最新15件しか返さないため）
 - `video-sync.php` フィードの取得と解析、二重実行の防止、取得状態の記録、WP-Cron登録
 - `video-admin.php` 管理画面「YouTube連携」（状態表示・今すぐ取得）と動画ごとの表示・種類設定
 - `video-display.php` 動画カード、TOPの「動画で学ぶ」、再生モーダル、`videos.css` / `videos.js` の読み込み

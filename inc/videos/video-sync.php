@@ -168,8 +168,27 @@ function mytheme_videos_sync(string $trigger = 'cron'): array {
     mytheme_videos_record_status(['last_attempt' => time(), 'last_trigger' => $trigger]);
 
     try {
-        $body = mytheme_videos_fetch_feed_body((string) $config['feed_url']);
-        $videos = is_wp_error($body) ? $body : mytheme_videos_parse_feed($body, (string) $config['channel_id']);
+        $source = 'RSSフィード';
+        $api_error = '';
+        $api_key = mytheme_videos_api_key();
+        $videos = null;
+        if ( $api_key !== '' ) {
+            $videos = mytheme_videos_fetch_api_videos((string) $config['channel_id'], $api_key);
+            if ( is_wp_error($videos) ) {
+                // APIが使えないときも新着だけは取り込めるよう、RSSで続ける。
+                $api_error = $videos->get_error_message();
+                $videos = null;
+            } else {
+                $source = 'YouTube API';
+            }
+        }
+        if ( $videos === null ) {
+            $body = mytheme_videos_fetch_feed_body((string) $config['feed_url']);
+            $videos = is_wp_error($body) ? $body : mytheme_videos_parse_feed($body, (string) $config['channel_id']);
+        }
+        if ( $api_error !== '' ) {
+            mytheme_videos_record_status([], $api_error . '（RSSフィードで取得を続けます）', 'error');
+        }
 
         if ( is_wp_error($videos) ) {
             $message = $videos->get_error_message();
@@ -204,14 +223,18 @@ function mytheme_videos_sync(string $trigger = 'cron'): array {
         }
 
         $message = sprintf(
-            'フィード%d件を確認：新規%d件・更新%d件・変更なし%d件%s',
+            '%s%d件を確認：新規%d件・更新%d件・変更なし%d件%s',
+            $source,
             count($videos),
             $counts['inserted'],
             $counts['updated'],
             $counts['unchanged'],
             $counts['error'] > 0 ? '・保存失敗' . $counts['error'] . '件' : ''
         );
-        $result = $counts['error'] > 0 ? 'warning' : 'success';
+        if ( $api_error !== '' ) {
+            $message .= '（YouTube APIでの取得に失敗したため、RSSフィードの最新15件だけを確認しました）';
+        }
+        $result = ( $counts['error'] > 0 || $api_error !== '' ) ? 'warning' : 'success';
         mytheme_videos_record_status([
             'last_result'     => $result,
             'last_message'    => $message,

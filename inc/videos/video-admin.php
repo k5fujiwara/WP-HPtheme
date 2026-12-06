@@ -59,7 +59,13 @@ function mytheme_videos_render_admin_page(): void {
             <tbody>
                 <tr><th style="width:200px;">YouTubeチャンネル</th><td><a href="<?php echo esc_url($config['channel_url']); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html($config['channel_name'] . '（' . $config['channel_url'] . '）'); ?></a></td></tr>
                 <tr><th>Channel ID</th><td><code><?php echo esc_html($config['channel_id']); ?></code></td></tr>
-                <tr><th>取得元フィード</th><td><code><?php echo esc_html($config['feed_url']); ?></code></td></tr>
+                <tr><th>取得方法</th><td>
+                    <?php if ( mytheme_videos_api_key() !== '' ) : ?>
+                        YouTube API（チャンネルの全公開動画）<br><span class="description">APIで取得できないときは、RSSフィード（最新15件）で取得します。</span>
+                    <?php else : ?>
+                        RSSフィード（最新15件のみ）<code><?php echo esc_html($config['feed_url']); ?></code><br><span class="description">それより古い動画を取り込むには、下の「YouTube APIキー」を設定してください。</span>
+                    <?php endif; ?>
+                </td></tr>
                 <tr><th>最終取得試行</th><td><?php echo esc_html(mytheme_videos_format_time($status['last_attempt'] ?? 0)); ?><?php echo ! empty($status['last_trigger']) ? esc_html('（' . ($status['last_trigger'] === 'manual' ? '手動' : '自動') . '）') : ''; ?></td></tr>
                 <tr><th>最終正常取得</th><td><?php echo esc_html(mytheme_videos_format_time($status['last_success'] ?? 0)); ?></td></tr>
                 <tr><th>次回取得予定</th><td>
@@ -87,6 +93,26 @@ function mytheme_videos_render_admin_page(): void {
                 <tr><th>連続失敗回数</th><td><?php echo esc_html((string) (int) ($status['fail_count'] ?? 0)); ?> 回</td></tr>
             </tbody>
         </table>
+
+        <h2 style="margin-top:28px;">YouTube APIキー</h2>
+        <p style="max-width:960px;">RSSフィードは最新15件しか返さないため、APIキーを設定するとYouTube Data API v3でチャンネルの全公開動画を取得し、公開日時・概要・動画の長さも正確に取り込みます。キーは無料で作成でき、1時間ごとの取得で使う量は無料枠の1%未満です。</p>
+        <?php if ( mytheme_videos_api_key_is_constant() ) : ?>
+            <p><strong>wp-config.php の MYTHEME_YOUTUBE_API_KEY で設定済みです。</strong></p>
+        <?php else : ?>
+            <?php $saved_key = mytheme_videos_api_key(); ?>
+            <form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>">
+                <input type="hidden" name="action" value="mytheme_videos_save_api_key">
+                <?php wp_nonce_field('mytheme_videos_save_api_key'); ?>
+                <p>
+                    <input type="password" name="k5_api_key" value="" class="regular-text" autocomplete="off" placeholder="<?php echo esc_attr($saved_key !== '' ? '設定済み（末尾 ' . substr($saved_key, -4) . '）' : 'AIza で始まるキー'); ?>">
+                    <?php submit_button('保存して今すぐ取得', 'secondary', 'submit', false); ?>
+                    <?php if ( $saved_key !== '' ) : ?>
+                        <label style="margin-left:12px;"><input type="checkbox" name="k5_api_key_delete" value="1"> キーを削除してRSSフィードに戻す</label>
+                    <?php endif; ?>
+                </p>
+            </form>
+            <p class="description" style="max-width:960px;">キーの制限は「APIの制限：YouTube Data API v3」にしてください。「ウェブサイト」の制限を付けると、サーバーからの取得が拒否されます。</p>
+        <?php endif; ?>
 
         <h2 style="margin-top:28px;">取得ログ（新しい順・最大20件）</h2>
         <?php if ( $log ) : ?>
@@ -128,6 +154,34 @@ function mytheme_videos_handle_sync_now(): void {
     exit;
 }
 add_action('admin_post_mytheme_videos_sync_now', 'mytheme_videos_handle_sync_now');
+
+function mytheme_videos_handle_save_api_key(): void {
+    if ( ! current_user_can('manage_options') ) {
+        wp_die('権限がありません。', '', ['response' => 403]);
+    }
+    check_admin_referer('mytheme_videos_save_api_key');
+
+    $notice_key = 'mytheme_videos_notice_' . get_current_user_id();
+    if ( ! empty($_POST['k5_api_key_delete']) ) {
+        delete_option(MYTHEME_VIDEOS_API_KEY_OPTION);
+        set_transient($notice_key, ['result' => 'success', 'message' => 'APIキーを削除しました。今後はRSSフィード（最新15件）で取得します。'], 5 * MINUTE_IN_SECONDS);
+    } else {
+        $key = isset($_POST['k5_api_key']) ? trim(sanitize_text_field(wp_unslash($_POST['k5_api_key']))) : '';
+        if ( $key === '' ) {
+            $result = mytheme_videos_sync('manual');
+        } elseif ( ! mytheme_videos_is_valid_api_key($key) ) {
+            $result = ['result' => 'error', 'message' => 'APIキーの形式が正しくありません。保存していません。'];
+        } else {
+            update_option(MYTHEME_VIDEOS_API_KEY_OPTION, $key, false);
+            $result = mytheme_videos_sync('manual');
+            $result['message'] = 'APIキーを保存しました。' . $result['message'];
+        }
+        set_transient($notice_key, $result, 5 * MINUTE_IN_SECONDS);
+    }
+    wp_safe_redirect(admin_url('admin.php?page=mytheme-youtube-sync'));
+    exit;
+}
+add_action('admin_post_mytheme_videos_save_api_key', 'mytheme_videos_handle_save_api_key');
 
 /* ----- 取得済み動画の一覧 ----- */
 

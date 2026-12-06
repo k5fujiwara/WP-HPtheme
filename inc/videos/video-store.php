@@ -92,6 +92,7 @@ function mytheme_videos_upsert(array $video): string {
         'thumbnail_url' => (string) ($video['thumbnail_url'] ?? ''),
         'video_url'     => (string) ($video['video_url'] ?? ''),
         'video_type'    => (string) ($video['video_type'] ?? 'unknown'),
+        'duration'      => (string) ($video['duration'] ?? ''),
     ];
     $title = (string) ($video['title'] ?? '');
     $published_ts = $meta['published_at'] !== '' ? strtotime($meta['published_at']) : false;
@@ -114,7 +115,6 @@ function mytheme_videos_upsert(array $video): string {
         foreach ( $meta as $key => $value ) {
             update_post_meta((int) $post_id, MYTHEME_VIDEOS_META[$key], wp_slash($value));
         }
-        update_post_meta((int) $post_id, MYTHEME_VIDEOS_META['duration'], '');
         update_post_meta((int) $post_id, MYTHEME_VIDEOS_META['synced_at'], $now);
         return 'inserted';
     }
@@ -138,7 +138,11 @@ function mytheme_videos_upsert(array $video): string {
 
     foreach ( $meta as $key => $value ) {
         $meta_key = MYTHEME_VIDEOS_META[$key];
-        if ( $value === '' && in_array($key, ['description', 'thumbnail_url', 'updated_at'], true) ) {
+        if ( $value === '' && in_array($key, ['description', 'thumbnail_url', 'updated_at', 'duration'], true) ) {
+            continue;
+        }
+        // 取得元によって判定できないことがあるため、判定済みの種類を「未分類」で上書きしない。
+        if ( in_array($key, ['video_type', 'video_url'], true) && $meta['video_type'] === 'unknown' ) {
             continue;
         }
         if ( (string) get_post_meta($post_id, $meta_key, true) !== $value ) {

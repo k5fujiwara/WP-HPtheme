@@ -81,6 +81,7 @@ $mytheme_modules = [
     // videos: 自分のYouTubeチャンネルの自動取得と「動画で学ぶ」の表示
     'videos/video-config',
     'videos/video-store',
+    'videos/video-api',
     'videos/video-sync',
     'videos/video-admin',
     'videos/video-display',
