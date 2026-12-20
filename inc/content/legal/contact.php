@@ -24,8 +24,13 @@ function mytheme_contact_form_config(): array {
             '仕事・開発のご依頼・ご相談',
             '取材・掲載のご相談',
             'サイト内容に関するご質問',
+            'Angle Lab（アプリ）',
             '不具合のご報告',
             'その他',
+        ],
+        // ?inquiry=キー で開いたときに初期選択する種別（Angle Lab のサポートページなどからの導線）
+        'type_presets'  => [
+            'angle-lab' => 'Angle Lab（アプリ）',
         ],
         'established'   => '2026.01.16',
         'updated'       => '2026.01.16',
@@ -35,6 +40,8 @@ function mytheme_contact_form_config(): array {
 function mytheme_render_contact_page(): void {
     $config = mytheme_contact_form_config();
     $fields = $config['fields'];
+    $preset_key = isset($_GET['inquiry']) ? sanitize_key(wp_unslash($_GET['inquiry'])) : '';
+    $preset_type = (string) ($config['type_presets'][$preset_key] ?? '');
     $privacy_url = function_exists('mytheme_get_page_url_by_path')
         ? mytheme_get_page_url_by_path('privacy-policy', home_url('/privacy-policy/'))
         : home_url('/privacy-policy/');
@@ -66,7 +73,7 @@ function mytheme_render_contact_page(): void {
                         <select class="contact-field__control" id="contact-type" name="<?php echo esc_attr($fields['type']); ?>" required aria-describedby="contact-type-error">
                             <option value="">選択してください</option>
                             <?php foreach ( $config['types'] as $type ) : ?>
-                                <option value="<?php echo esc_attr($type); ?>"><?php echo esc_html($type); ?></option>
+                                <option value="<?php echo esc_attr($type); ?>"<?php selected($type, $preset_type); ?>><?php echo esc_html($type); ?></option>
                             <?php endforeach; ?>
                         </select>
                     </div>

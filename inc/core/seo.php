@@ -116,6 +116,13 @@ function mytheme_seo_get_description(): string {
         return '教育現場での実践、AI・プログラミング、情報Ⅰ、資格・継続学習、個人開発の記録を整理する藤原圭吾の個人Webサイトです。';
     }
 
+    if ( function_exists('mytheme_angle_lab_seo_description') ) {
+        $angle_lab_desc = mytheme_angle_lab_seo_description();
+        if ( $angle_lab_desc !== '' ) {
+            return mytheme_seo_clean_text($angle_lab_desc);
+        }
+    }
+
     if ( is_singular() ) {
         $post_id = get_queried_object_id();
         $post_slug = get_post_field('post_name', $post_id);
@@ -476,6 +483,18 @@ function mytheme_get_breadcrumb_schema_data(): array {
         ];
     } elseif ( is_singular() ) {
         $post_id = get_queried_object_id();
+        if ( is_page() ) {
+            foreach ( array_reverse(get_post_ancestors($post_id)) as $ancestor_id ) {
+                if ( get_post_status($ancestor_id) !== 'publish' ) continue;
+                $breadcrumbs['itemListElement'][] = [
+                    '@type'    => 'ListItem',
+                    'position' => $position,
+                    'name'     => get_the_title($ancestor_id),
+                    'item'     => get_permalink($ancestor_id),
+                ];
+                $position++;
+            }
+        }
         $breadcrumbs['itemListElement'][] = [
             '@type' => 'ListItem',
             'position' => $position,
