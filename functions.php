@@ -94,6 +94,9 @@ $mytheme_modules = [
     // content: 法務ページ
     'content/legal-content',
 
+    // content: アプリ「Angle Lab」の公式・プライバシーポリシー・サポート
+    'content/angle-lab',
+
     // core: SEO / パフォーマンス / 画像
     'core/seo',
     'core/performance-optimizations',

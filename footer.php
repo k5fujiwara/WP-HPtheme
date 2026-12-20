@@ -132,6 +132,7 @@
 <?php endif; ?>
 
 <?php wp_footer(); ?>
+<?php if ( ! ( function_exists('mytheme_is_angle_lab_page') && mytheme_is_angle_lab_page() ) ) : // Angle Lab の3ページは広告を読み込まない ?>
 <?php
 $mytheme_adsense_client = 'ca-pub-6924336257757707';
 ?>
@@ -176,5 +177,6 @@ $mytheme_adsense_client = 'ca-pub-6924336257757707';
     }, { once: true });
 })();
 </script>
+<?php endif; ?>
 </body>
 </html>

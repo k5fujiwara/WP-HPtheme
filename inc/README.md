@@ -39,6 +39,7 @@ mytheme/
 - `internal-links.php` パンくず、関連ページ、次に読む提案
 - `navigation-maintenance.php` メニュー整備、電子書籍ページ
 - `legal-content.php` お問い合わせ・プライバシーポリシー・免責事項（本文は `legal/`）
+- `angle-lab.php` アプリ「Angle Lab」の `/angle-lab/`・`/angle-lab/privacy/`・`/angle-lab/support/`（テンプレートは `page-angle-lab.php`、CSSは `pages/angle-lab.css`。広告は読み込まない）
 
 ### post-types/ — カスタム投稿タイプ
 - `dictionary.php` 用語辞書
