@@ -56,6 +56,12 @@ function mytheme_angle_lab_body_class(array $classes): array {
 }
 add_filter('body_class', 'mytheme_angle_lab_body_class');
 
+// 本番の AdSense はテーマ（footer.php）とは別に Site Kit からも出力されるため、こちらも3ページだけ止める。
+function mytheme_angle_lab_block_sitekit_adsense($blocked) {
+    return $blocked || mytheme_is_angle_lab_page();
+}
+add_filter('googlesitekit_adsense_tag_blocked', 'mytheme_angle_lab_block_sitekit_adsense');
+
 function mytheme_angle_lab_enqueue_assets(): void {
     if ( is_admin() || ! mytheme_is_angle_lab_page() ) return;
     if ( ! function_exists('mytheme_get_theme_asset_rel_path') ) return;
